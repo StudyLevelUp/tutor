@@ -1,0 +1,210 @@
+/*
+ * Sisu design system (shared by the Student App and the Tutor App).
+ * "Clear daylight study desk": cool neutral ground, white work surfaces, deep
+ * ink text and one indigo for actions and progress. The content (video, text,
+ * questions) leads; the interface recedes. Every text colour passes WCAG AA on
+ * the background and on white.
+ *
+ * src/app/globals.css imports this file. Tailwind scans the
+ * UI kit and shared components through the @source lines below.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source '../';
+@source '../../shared';
+
+@theme {
+  /* ---- Neutrals ------------------------------------------------------------ */
+  --color-background: #f5f6f8; /* page background (cool, quiet) */
+  --color-surface: #ffffff; /* cards, sheets, dialogs, the reading column */
+  --color-surface-muted: #eef0f4; /* side panels, hovers, inactive tabs, skeletons */
+  --color-border: #dfe3ea; /* dividers, card and input borders */
+  --color-border-strong: #c5ccd8; /* input borders on hover, emphasised rules */
+  --color-text: #151c2b; /* main text (ink) */
+  --color-text-muted: #545e6f; /* secondary text, captions (6.1:1 on background) */
+
+  /* ---- Action / progress (deep indigo) -------------------------------------- */
+  --color-primary: #2f45c5; /* buttons, links, active states, progress */
+  --color-primary-hover: #23349c;
+  --color-primary-soft: #eceffd; /* selected rows, progress track, info boxes */
+  --color-chart: #3d56d6; /* the one data colour of single-series charts (validated) */
+  --color-on-primary: #ffffff;
+  --color-stage: #0d1220; /* the dark field around the lesson video */
+
+  /* Ratings and small highlights only. Never text on light backgrounds. */
+  --color-accent: #f0a20f;
+  --color-accent-dark: #8a4a05; /* accent-coloured text */
+  --color-accent-soft: #fdf3e1;
+
+  /* ---- Status (always with an icon or a label, never colour alone) ---------- */
+  --color-success: #13774a;
+  --color-success-soft: #e6f4ec;
+  --color-warning: #8a4a05;
+  --color-warning-soft: #fdf3e1;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fcebea;
+
+  /* ---- Subject covers (each cover also shows the subject name and icon) ---- */
+  --color-subject-maths: #2f45c5;
+  --color-subject-physics: #0b6584;
+  --color-subject-chemistry: #8a3270;
+  --color-subject-biology: #2a6a3b;
+  --color-subject-other: #3a4558;
+
+  /* ---- shadcn/ui aliases (components added with the shadcn CLI) ----------
+   * shadcn's own `accent` (subtle hover) is NOT aliased: here `accent` is the
+   * brand amber. Use `surface-muted` for hover backgrounds instead. */
+  --color-foreground: var(--color-text);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-text);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-text);
+  --color-primary-foreground: var(--color-on-primary);
+  --color-secondary: var(--color-primary-soft);
+  --color-secondary-foreground: var(--color-primary-hover);
+  --color-muted: var(--color-surface-muted);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-primary);
+
+  /* ---- Type ---------------------------------------------------------------
+   * The apps load Noto Sans (Latin) and Noto Sans Sinhala with next/font and
+   * expose them as CSS variables. Latin first, so mixed text uses Noto Sans for
+   * Latin letters and falls through to Noto Sans Sinhala for Sinhala ones. */
+  --font-sans:
+    var(--font-noto-sans), var(--font-noto-sinhala), 'Noto Sans Sinhala', 'Iskoola Pota',
+    ui-sans-serif, system-ui, sans-serif;
+
+  /* Interface text (buttons, menus, tabs, inputs, navigation) on desktop: one
+   * step below body text, as in most professional apps. Phones keep 16 px. */
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.5;
+
+  /* ---- Shape -------------------------------------------------------------- */
+  --radius-control: 8px; /* buttons, inputs */
+  --radius-card: 12px; /* cards, dialogs */
+  --radius-chip: 6px; /* badges, tags */
+  /* Cards sit on a border, not a cloud: shadows are for things that float. */
+  --shadow-soft: 0 1px 2px rgb(21 28 43 / 0.05);
+  --shadow-raised: 0 2px 6px rgb(21 28 43 / 0.06), 0 12px 28px rgb(21 28 43 / 0.1);
+
+  /* ---- Motion: subtle, 150-200 ms ----------------------------------------- */
+  --ease-calm: cubic-bezier(0.2, 0, 0, 1);
+  --animate-check-pop: check-pop 200ms var(--ease-calm) both;
+
+  @keyframes check-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-text antialiased;
+    font-size: 1rem;
+    /* Sinhala vowel signs above and below the line get clipped at tight line
+     * heights: 1.7 for Sinhala pages. Never use fixed-height text boxes. */
+    line-height: 1.7;
+  }
+
+  /* English pages can sit a little tighter. */
+  html:lang(en) body {
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-text;
+    line-height: 1.4;
+    letter-spacing: -0.011em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply font-bold;
+    letter-spacing: -0.02em;
+  }
+
+  /* Numbers that change or line up (timers, scores, counts) do not jiggle. */
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-text;
+  }
+
+  ::placeholder {
+    @apply text-text-muted;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  html {
+    accent-color: var(--color-primary);
+    caret-color: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---- Graph paper ----------------------------------------------------------
+ * The square-ruled page of an A/L exercise book: the ground of the landing
+ * page's hero and closing band. Minor squares every 24 px, a heavier rule
+ * every fifth square. Use on a dark field (bg-primary-hover). */
+@utility graph-paper {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.11) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: -1px -1px;
+}
+
+/* The landing hero's subject orbit: a formula travels once round its orbit,
+   starting from its own --from point. On a closed path, past 100% wraps. */
+@keyframes orbit {
+  from {
+    offset-distance: var(--from);
+  }
+  to {
+    offset-distance: calc(var(--from) + 100%);
+  }
+}

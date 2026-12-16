@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+**/.next/
+**/.turbo/
+**/coverage/
+**/playwright-report/
+**/test-results/
+# Generated from the API's OpenAPI document
+openapi/openapi.json
+src/api/core/generated/
+# Written by `next dev`/`next build`
+**/AGENTS.md

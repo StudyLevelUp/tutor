@@ -1,0 +1,217 @@
+'use client';
+
+import { type SubjectDto, useSubjects } from '@/api/catalog';
+import { FormField } from '@/shared/components/form-field';
+import { subjectName } from '@/shared/lib/format';
+import { Button } from '@/ui/components/button';
+import { Input, Label, Select, Textarea } from '@/ui/components/form-controls';
+import { cn } from '@/ui/lib/utils';
+import { Plus, Trash2 } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+import { useFieldArray, useWatch, type UseFormReturn } from 'react-hook-form';
+import { COURSE_LIMITS, MEDIUMS, STREAMS, type CourseValues } from './course-form';
+
+function Counter({ length, max }: { length: number; max: number }) {
+  const t = useTranslations('courses.form');
+  return (
+    <span className={cn('text-sm', length > max ? 'text-danger' : 'text-text-muted')}>
+      {t('counter', { count: length, max })}
+    </span>
+  );
+}
+
+/** Step 1 of Create course, and the top of the editor: title, subject, short description. */
+export function BasicsFields({
+  form,
+  disabled = false,
+  savedSubject,
+}: {
+  form: UseFormReturn<CourseValues>;
+  disabled?: boolean;
+  /** The course's subject, shown until the list loads so the select keeps its value. */
+  savedSubject?: SubjectDto;
+}) {
+  const t = useTranslations('courses.form');
+  const locale = useLocale();
+  const subjects = useSubjects();
+  const { errors } = form.formState;
+  const short = useWatch({ control: form.control, name: 'shortDescription' });
+  return (
+    <>
+      <FormField id="title" label={t('title')} hint={t('titleHint')} error={errors.title?.message}>
+        {(field) => (
+          <Input
+            {...field}
+            {...form.register('title')}
+            maxLength={COURSE_LIMITS.title}
+            disabled={disabled}
+          />
+        )}
+      </FormField>
+      <FormField id="subjectId" label={t('subject')} error={errors.subjectId?.message}>
+        {(field) => (
+          <Select {...field} {...form.register('subjectId')} disabled={disabled}>
+            <option value="">{t('subjectPlaceholder')}</option>
+            {(subjects.data ?? (savedSubject ? [savedSubject] : [])).map((subject) => (
+              <option key={subject.id} value={subject.id}>
+                {subjectName(subject, locale)}
+              </option>
+            ))}
+          </Select>
+        )}
+      </FormField>
+      <FormField
+        id="shortDescription"
+        label={t('shortDescription')}
+        hint={t('shortDescriptionHint')}
+        error={errors.shortDescription?.message}
+      >
+        {(field) => (
+          <div className="flex flex-col gap-1">
+            <Textarea
+              {...field}
+              {...form.register('shortDescription')}
+              rows={2}
+              disabled={disabled}
+            />
+            <Counter length={short.length} max={COURSE_LIMITS.shortDescription} />
+          </div>
+        )}
+      </FormField>
+    </>
+  );
+}
+
+/** Step 2: full description, learning outcomes, audience and language. */
+export function DetailsFields({
+  form,
+  disabled = false,
+}: {
+  form: UseFormReturn<CourseValues>;
+  disabled?: boolean;
+}) {
+  const t = useTranslations('courses.form');
+  const ts = useTranslations('stream');
+  const tm = useTranslations('medium');
+  const { errors } = form.formState;
+  const outcomes = useFieldArray({ control: form.control, name: 'learningOutcomes' });
+  const full = useWatch({ control: form.control, name: 'fullDescription' });
+
+  return (
+    <>
+      <FormField
+        id="fullDescription"
+        label={t('fullDescription')}
+        hint={t('fullDescriptionHint')}
+        error={errors.fullDescription?.message}
+      >
+        {(field) => (
+          <div className="flex flex-col gap-1">
+            <Textarea
+              {...field}
+              {...form.register('fullDescription')}
+              rows={8}
+              disabled={disabled}
+            />
+            <Counter length={full.length} max={COURSE_LIMITS.fullDescription} />
+          </div>
+        )}
+      </FormField>
+
+      <fieldset className="flex flex-col gap-3" disabled={disabled}>
+        <legend className="mb-1 font-medium">{t('outcomes')}</legend>
+        <p className="text-sm text-text-muted">{t('outcomesHint')}</p>
+        <ol className="flex flex-col gap-2">
+          {outcomes.fields.map((outcome, index) => {
+            const error = errors.learningOutcomes?.[index]?.value?.message;
+            return (
+              <li key={outcome.id} className="flex items-start gap-2">
+                <span className="mt-3 w-6 shrink-0 text-right text-text-muted">{index + 1}.</span>
+                <div className="flex flex-1 flex-col gap-1">
+                  <Input
+                    aria-label={t('outcomeLabel', { number: index + 1 })}
+                    aria-invalid={error ? true : undefined}
+                    maxLength={COURSE_LIMITS.outcome}
+                    {...form.register(`learningOutcomes.${index}.value`)}
+                  />
+                  {error ? <p className="text-sm text-danger">{error}</p> : null}
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t('outcomeRemove', { number: index + 1 })}
+                  onClick={() => {
+                    outcomes.remove(index);
+                  }}
+                >
+                  <Trash2 aria-hidden="true" className="size-5" />
+                </Button>
+              </li>
+            );
+          })}
+        </ol>
+        {outcomes.fields.length < COURSE_LIMITS.outcomes ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => {
+              outcomes.append({ value: '' });
+            }}
+          >
+            <Plus aria-hidden="true" className="size-4" />
+            {t('outcomeAdd')}
+          </Button>
+        ) : null}
+      </fieldset>
+
+      <div className="flex flex-col gap-3">
+        <Label asChild>
+          <span>{t('audience')}</span>
+        </Label>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <FormField id="targetStream" label={t('stream')}>
+            {(field) => (
+              <Select {...field} {...form.register('targetStream')} disabled={disabled}>
+                {STREAMS.map((stream) => (
+                  <option key={stream} value={stream}>
+                    {ts(stream)}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </FormField>
+          <FormField
+            id="targetExamYear"
+            label={t('examYear')}
+            hint={t('examYearHint')}
+            error={errors.targetExamYear?.message}
+          >
+            {(field) => (
+              <Input
+                {...field}
+                {...form.register('targetExamYear')}
+                inputMode="numeric"
+                maxLength={4}
+                disabled={disabled}
+              />
+            )}
+          </FormField>
+          <FormField id="medium" label={t('medium')}>
+            {(field) => (
+              <Select {...field} {...form.register('medium')} disabled={disabled}>
+                {MEDIUMS.map((medium) => (
+                  <option key={medium} value={medium}>
+                    {tm(medium)}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </FormField>
+        </div>
+      </div>
+    </>
+  );
+}

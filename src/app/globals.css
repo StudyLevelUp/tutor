@@ -1,0 +1,4 @@
+@import '../ui/styles/globals.css';
+
+/* Scan this app's own components too. */
+@source '../';
