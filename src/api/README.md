@@ -41,6 +41,7 @@ src/api/
 | `quizzes`        | quizzes, questions, images, CSV import, preview                       |
 | `publishing`     | readiness checklist, submissions, submit/withdraw/unpublish/republish |
 | `insights`       | course and lesson statistics, hardest questions                       |
+| `pricing`        | course list price, sales, price history, tutor earnings               |
 | `reviews`        | course reviews and replies                                            |
 | `reports`        | content reports from students                                         |
 | `profile`        | own profile, photo, public preview                                    |

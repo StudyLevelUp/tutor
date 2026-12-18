@@ -51,7 +51,12 @@ function fakeApi(refresh: () => Response) {
 
 function setup(refresh: () => Response) {
   const { calls, fetchMock } = fakeApi(refresh);
-  const session = new SessionManager({ apiUrl: API, app: 'student', fetch: fetchMock });
+  const session = new SessionManager({
+    apiUrl: API,
+    app: 'student',
+    fetch: fetchMock,
+    retryDelays: [0, 0],
+  });
   const onSessionLost = vi.fn();
   const api = createApiClient({ apiUrl: API, session, onSessionLost, fetch: fetchMock });
   return { api, session, calls, onSessionLost };
@@ -87,6 +92,37 @@ describe('API client auth', () => {
     expect(onSessionLost).toHaveBeenCalledOnce();
     expect(session.accessToken).toBeNull();
     expect(() => unwrap(result)).toThrow(ApiError);
+  });
+
+  it('keeps the session when the refresh fails for a temporary reason (5xx)', async () => {
+    const { api, session, calls, onSessionLost } = setup(() =>
+      json(500, { statusCode: 500, code: 'INTERNAL_ERROR', message: 'busy' }),
+    );
+    session.setFromAuthResponse(authBody('expired') as never);
+
+    const result = await api.GET('/api/v1/auth/me');
+
+    expect(result.response.status).toBe(401);
+    expect(calls.refresh).toBe(3);
+    expect(onSessionLost).not.toHaveBeenCalled();
+    expect(session.accessToken).toBe('expired');
+  });
+
+  it('retries a temporary refresh failure and then succeeds', async () => {
+    const answers = [
+      json(503, { statusCode: 503 }),
+      json(429, { statusCode: 429 }),
+      json(200, authBody('fresh')),
+    ];
+    const { api, session, calls, onSessionLost } = setup(() => answers.shift() ?? json(500, {}));
+    session.setFromAuthResponse(authBody('expired') as never);
+
+    const result = await api.GET('/api/v1/auth/me');
+
+    expect(result.response.status).toBe(200);
+    expect(calls.refresh).toBe(3);
+    expect(onSessionLost).not.toHaveBeenCalled();
+    expect(session.accessToken).toBe('fresh');
   });
 
   it('refuses a session of another role (tutor on the Student App)', async () => {

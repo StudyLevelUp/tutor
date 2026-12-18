@@ -6,6 +6,7 @@ import { curriculumKeys } from './curriculum/curriculum.keys';
 import { insightKeys } from './insights/insights.keys';
 import { lessonKeys } from './lessons/lessons.keys';
 import { pastPaperKeys } from './past-papers/past-papers.keys';
+import { pricingKeys } from './pricing/pricing.keys';
 import { profileKeys } from './profile/profile.keys';
 import { publishingKeys } from './publishing/publishing.keys';
 import { qualificationKeys } from './qualifications/qualifications.keys';
@@ -27,6 +28,7 @@ export const queryKeys = {
   ...publishingKeys,
   ...reviewKeys,
   ...insightKeys,
+  ...pricingKeys,
   ...videoKeys,
   ...curriculumKeys,
   ...lessonKeys,

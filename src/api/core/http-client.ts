@@ -29,8 +29,9 @@ function skipsRefresh(url: string): boolean {
  * Typed API client for one app. Every request:
  * - carries `Authorization: Bearer <access token>` when signed in;
  * - on 401, refreshes the session once (shared by parallel requests) and
- *   retries; if that fails, calls `onSessionLost` so the app can send the
- *   user to the login page.
+ *   retries; if the API rejects the refresh, calls `onSessionLost` so the
+ *   app can send the user to the login page (a temporary failure keeps the
+ *   session).
  */
 export function createApiClient(options: {
   apiUrl: string;
@@ -60,7 +61,9 @@ export function createApiClient(options: {
     // 401: the access token expired (or there was none yet). One refresh, one retry.
     const refreshed = await session.refresh();
     if (!refreshed) {
-      if (hadToken) options.onSessionLost?.();
+      // Only when the API rejected the refresh token. After a temporary
+      // failure the session is kept and the request simply fails this time.
+      if (hadToken && session.getSnapshot().accessToken === null) options.onSessionLost?.();
       return response;
     }
     return send(retry);

@@ -31,7 +31,7 @@ export function useEditRules(): EditRules {
 }
 
 type SectionKey =
-  'details' | 'curriculum' | 'quizzes' | 'publish' | 'insights' | 'reviews' | 'reports';
+  'details' | 'pricing' | 'curriculum' | 'quizzes' | 'publish' | 'insights' | 'reviews' | 'reports';
 
 /**
  * Sections of the course editor (§7.3 course nav). `also` is a deeper path
@@ -39,6 +39,7 @@ type SectionKey =
  */
 const SECTIONS: { key: SectionKey; path: string; also?: string }[] = [
   { key: 'details', path: '' },
+  { key: 'pricing', path: '/pricing' },
   { key: 'curriculum', path: '/curriculum', also: '/lessons/' },
   { key: 'quizzes', path: '/quizzes', also: '/quizzes/' },
   { key: 'publish', path: '/publish' },

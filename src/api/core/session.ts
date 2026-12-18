@@ -19,6 +19,9 @@ export interface SessionSnapshot {
 
 type Listener = (snapshot: SessionSnapshot) => void;
 
+/** Retries of a refresh that failed for a temporary reason: after 1 s, then 3 s. */
+const DEFAULT_RETRY_DELAYS = [1000, 3000];
+
 /** Where the "this browser had a session" hint is kept (localStorage in browsers). */
 export type HintStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -54,6 +57,8 @@ export class SessionManager {
       fetch?: typeof fetch;
       /** null disables the hint (every restore calls the API). */
       hintStorage?: HintStorage | null;
+      /** Waits before retrying a refresh that failed for a temporary reason (network, 429, 5xx). */
+      retryDelays?: number[];
     },
   ) {
     this.hintStorage =
@@ -124,7 +129,10 @@ export class SessionManager {
 
   /**
    * Gets a new access token with the refresh cookie. Resolves true on
-   * success; false (and a cleared session) when there is no valid session.
+   * success. Resolves false with a cleared session only when the API rejects
+   * the refresh token (401/403). A temporary failure (offline, 429, 5xx, e.g.
+   * a busy or restarting API) is retried a few times and then resolves false
+   * with the session left as it was, so a hiccup never signs the user out.
    */
   refresh(): Promise<boolean> {
     this.inFlight ??= this.doRefresh().finally(() => {
@@ -134,6 +142,17 @@ export class SessionManager {
   }
 
   private async doRefresh(): Promise<boolean> {
+    const delays = this.options.retryDelays ?? DEFAULT_RETRY_DELAYS;
+    for (let attempt = 0; ; attempt += 1) {
+      const outcome = await this.tryRefresh();
+      if (outcome !== 'retry') return outcome === 'ok';
+      const delay = delays[attempt];
+      if (delay === undefined) return false;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+
+  private async tryRefresh(): Promise<'ok' | 'rejected' | 'retry'> {
     const doFetch = this.options.fetch ?? globalThis.fetch.bind(globalThis);
     let res: Response;
     try {
@@ -144,22 +163,28 @@ export class SessionManager {
         body: '{}',
       });
     } catch {
-      // Offline: keep the current state; the caller sees the original error.
-      return false;
+      // Offline or the API is unreachable: keep the current state.
+      return 'retry';
     }
-    if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
       this.clear();
       this.writeHint(false);
-      return false;
+      return 'rejected';
     }
-    const auth = (await res.json()) as AuthResponseDto;
+    if (!res.ok) return 'retry';
+    let auth: AuthResponseDto;
+    try {
+      auth = (await res.json()) as AuthResponseDto;
+    } catch {
+      return 'retry';
+    }
     if (auth.user.role !== APP_ROLE[this.options.app]) {
       this.clear();
       this.writeHint(false);
-      return false;
+      return 'rejected';
     }
     this.setFromAuthResponse(auth);
-    return true;
+    return 'ok';
   }
 
   private update(next: SessionSnapshot): void {

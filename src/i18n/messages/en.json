@@ -771,6 +771,48 @@
       "title": "Recent reviews",
       "empty": "No reviews yet. They appear here when students rate your courses.",
       "stars": "{count, plural, one {# star} other {# stars}}"
+    },
+    "earnings": {
+      "title": "Income",
+      "subtitle": "What students paid for your courses, after discounts.",
+      "year": "Year",
+      "loadError": "We couldn't load your income.",
+      "footnote": "Paid orders only; refunded orders are not counted. Months follow Sri Lanka time.",
+      "thisMonth": "Income this month",
+      "thisYear": "Income this year",
+      "allTime": "Income (all time)",
+      "salesThisMonth": "Courses sold this month",
+      "salesThisYear": "{count, plural, one {# sold this year} other {# sold this year}}",
+      "soldCount": "{count, plural, one {# course sold} other {# courses sold}}",
+      "lastMonthShort": "last month",
+      "lastYearShort": "last year",
+      "change": "{change}% vs {period}",
+      "noComparison": "No income {period} to compare",
+      "chart": {
+        "title": "Income by month, {year}",
+        "subtitle": "{total} in total · amounts in LKR",
+        "tooltip": "{month}: {income} · {sales, plural, one {# sale} other {# sales}}",
+        "showTable": "Show as a table",
+        "month": "Month",
+        "sales": "Sold",
+        "income": "Income"
+      },
+      "top": {
+        "title": "Most bought in {year}",
+        "empty": "No courses sold in this year yet.",
+        "sold": "{count, plural, one {# sold} other {# sold}}"
+      },
+      "byCourse": {
+        "title": "Income by course, {year}",
+        "empty": "Create a course to see its income here.",
+        "course": "Course",
+        "price": "Price",
+        "sales": "Sold in {year}",
+        "income": "Income in {year}",
+        "share": "Share",
+        "allTime": "All time",
+        "free": "Free"
+      }
     }
   },
   "courseStatus": {
@@ -1007,11 +1049,13 @@
       "stepsLabel": "Steps",
       "steps": {
         "basics": "Basics",
-        "details": "Details"
+        "details": "Details",
+        "price": "Price"
       },
       "submit": "Create course",
       "created": "Course created. Now add a thumbnail and a preview video.",
-      "laterHint": "The course stays a draft. Students see it only after you submit it and our team publishes it."
+      "laterHint": "The course stays a draft. Students see it only after you submit it and our team publishes it.",
+      "priceIntro": "Set what students pay for this course. You can change the price at any time from the course's Pricing page."
     },
     "list": {
       "title": "Courses",
@@ -1047,7 +1091,8 @@
       "delete": "Delete",
       "deleteTitle": "Delete \"{title}\"?",
       "deleteText": "The course and everything in it are deleted. This can't be undone.",
-      "deleted": "Course deleted."
+      "deleted": "Course deleted.",
+      "free": "Free"
     }
   },
   "courseEditor": {
@@ -1056,6 +1101,7 @@
     "nav": {
       "label": "Course sections",
       "details": "Details",
+      "pricing": "Pricing",
       "curriculum": "Curriculum",
       "quizzes": "Quizzes",
       "publish": "Publish",
@@ -2291,6 +2337,61 @@
       "rating": "Rated {rating} out of 5",
       "page": "Sent from: {page}",
       "empty": "No feedback yet."
+    }
+  },
+  "pricing": {
+    "field": {
+      "legend": "Course price",
+      "paid": "Paid course",
+      "paidHint": "Students buy the course before they can enrol.",
+      "free": "Free course",
+      "freeHint": "Anyone can enrol without paying.",
+      "amount": "Price (LKR)",
+      "amountHint": "The full price before any sale or promo code from our team.",
+      "problems": {
+        "required": "Enter a price above zero, or choose Free course.",
+        "invalid": "Enter a number, for example 2500 or 2499.50.",
+        "tooHigh": "The price can be at most LKR {max}."
+      }
+    },
+    "course": {
+      "metaTitle": "Pricing",
+      "loadError": "We couldn't load the price of this course.",
+      "priceTitle": "Course price",
+      "priceHint": "You decide the price. Our team may run sales and promo codes on top of it.",
+      "current": "Students pay now",
+      "notSet": "No price set yet: the course is free",
+      "free": "Free",
+      "onSale": "{label}: {value} until {end}",
+      "saleFallback": "Sale",
+      "save": "Save price",
+      "saveHint": "A new price applies to new orders only. Students who already bought the course keep it.",
+      "saved": "Price saved: {price}",
+      "savedFree": "Saved: the course is now free",
+      "incomeTitle": "Sales of this course",
+      "incomeUnavailable": "Sales figures are not available right now.",
+      "salesAllTime": "Sold (all time)",
+      "incomeAllTime": "Income (all time)",
+      "salesThisYear": "Sold this year",
+      "incomeThisYear": "Income this year"
+    },
+    "sales": {
+      "title": "Sales by our team",
+      "hint": "Discounts our team runs on this course. Your income is what students actually pay.",
+      "empty": "No sales are running or planned.",
+      "running": "Running now",
+      "upcoming": "Upcoming",
+      "fallback": "Sale",
+      "percentOff": "{value}% off",
+      "amountOff": "{amount} off"
+    },
+    "history": {
+      "title": "Price history",
+      "price": "Price",
+      "from": "From",
+      "until": "Until",
+      "free": "Free",
+      "current": "Current"
     }
   }
 }

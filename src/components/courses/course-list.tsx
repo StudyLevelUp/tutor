@@ -32,6 +32,7 @@ import { useState } from 'react';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { COURSE_STATUSES, type CourseStatus } from '@/lib/course-status';
 import { routes } from '@/lib/routes';
+import { useMoney } from '@/lib/use-money';
 import { CourseStatusBadge } from './status-badge';
 
 interface Action {
@@ -123,6 +124,17 @@ function Rating({ course }: { course: TutorCourseSummaryDto }) {
         })}
       />
       <span className="text-sm text-text-muted">({format.number(course.ratingCount)})</span>
+    </span>
+  );
+}
+
+/** The list price, or "Free". */
+function CoursePrice({ price }: { price: number }) {
+  const t = useTranslations('courses.list');
+  const money = useMoney();
+  return (
+    <span className="font-medium whitespace-nowrap text-text tabular-nums">
+      {price > 0 ? money(price) : t('free')}
     </span>
   );
 }
@@ -295,7 +307,8 @@ export function CourseList() {
                               </Link>
                               <span className="text-sm text-text-muted">
                                 {subjectName(course.subject, locale)} ·{' '}
-                                {t('lessons', { count: course.lessonCount })}
+                                {t('lessons', { count: course.lessonCount })} ·{' '}
+                                <CoursePrice price={course.price} />
                               </span>
                             </div>
                           </div>
@@ -347,7 +360,8 @@ export function CourseList() {
                         </Link>
                         <p className="text-sm text-text-muted">
                           {subjectName(course.subject, locale)} ·{' '}
-                          {t('lessons', { count: course.lessonCount })}
+                          {t('lessons', { count: course.lessonCount })} ·{' '}
+                          <CoursePrice price={course.price} />
                         </p>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                           <span className="inline-flex items-center gap-1">

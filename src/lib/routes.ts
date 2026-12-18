@@ -12,6 +12,7 @@ export const routes = {
   lesson: (courseId: string, lessonId: string) => `/courses/${courseId}/lessons/${lessonId}`,
   quizzes: (courseId: string) => `/courses/${courseId}/quizzes`,
   quiz: (courseId: string, quizId: string) => `/courses/${courseId}/quizzes/${quizId}`,
+  pricing: (courseId: string) => `/courses/${courseId}/pricing`,
   publish: (courseId: string) => `/courses/${courseId}/publish`,
   insights: (courseId: string) => `/courses/${courseId}/insights`,
   reviews: (courseId: string) => `/courses/${courseId}/reviews`,

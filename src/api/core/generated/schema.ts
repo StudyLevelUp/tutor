@@ -4,4677 +4,5638 @@
  */
 
 export interface paths {
-  '/api/v1/media/playback/{token}/{path}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * HLS playlist with signed segment URLs (S-PLY-06, S-PLY-13, S-CRS-02)
-     * @description Returns the master or a variant playlist. Segment lines are presigned storage URLs; playlist references stay relative to this endpoint.
-     */
-    get: operations['PlaybackController_playlist_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/video-uploads': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Start a resumable video upload (T-VID-01)
-     * @description Creates the video (UPLOADING) and an S3 multipart upload. Request part URLs, PUT each part directly to storage, then complete. Attach the video to a lesson or as the course preview afterwards.
-     */
-    post: operations['TutorVideosController_initiate_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/video-uploads/{uploadId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Upload state with the parts already received, to resume (T-VID-03) */
-    get: operations['TutorVideosController_get_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/video-uploads/{uploadId}/part-urls': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Presigned URLs for up to 100 parts (T-VID-01) */
-    post: operations['TutorVideosController_partUrls_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/video-uploads/{uploadId}/complete': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Finish the upload and start processing (T-VID-02, T-VID-06)
-     * @description Safe to retry: after success it returns the video status again.
-     */
-    post: operations['TutorVideosController_complete_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/video-uploads/{uploadId}/abort': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Cancel the upload; the uploaded parts and the video are deleted */
-    post: operations['TutorVideosController_abort_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/videos/{videoId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Processing status of a video (T-VID-06, T-VID-09) */
-    get: operations['TutorVideosController_status_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/videos/{videoId}/playback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Watch my processed video, e.g. to place chapter marks (T-VID-04) */
-    get: operations['TutorVideosController_playback_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/media/video-webhook': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Transcoding status callback (T-VID-06)
-     * @description For the processing pipeline, not the apps. Sign `<timestamp>.<raw body>` with HMAC-SHA-256 and VIDEO_WEBHOOK_SECRET; send `x-signature: sha256=<hex>` and `x-signature-timestamp: <unix seconds>` (±300 s). Output keys must be under `videos/<videoId>/`. Idempotent.
-     */
-    post: operations['VideoWebhookController_receive_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/student/register': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Register a student account and sign in [S-AUTH-01, S-AUTH-06] */
-    post: operations['AuthController_registerStudent_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/student/login': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Student login with email or mobile [S-AUTH-02, S-AUTH-05] */
-    post: operations['AuthController_studentLogin_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/tutor/login': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Tutor login [T-AUTH-02] */
-    post: operations['AuthController_tutorLogin_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/backoffice/login': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Back-office (team) login [§8.6] */
-    post: operations['AuthController_backofficeLogin_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/tutor/accept-invite': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Accept a tutor invitation, set a password and sign in [T-AUTH-01] */
-    post: operations['AuthController_acceptInvite_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/refresh': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Rotate the refresh token and get a new access token [S-AUTH-05]
-     * @description Every call revokes the presented refresh token and issues a new one in the same family. Presenting a revoked token again (outside a short grace window for parallel tabs) revokes the whole family.
-     */
-    post: operations['AuthController_refresh_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/logout': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Log out of this device only [S-AUTH-03, T-AUTH-03] */
-    post: operations['AuthController_logout_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/logout-all': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Log out of every device */
-    post: operations['AuthController_logoutAll_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/forgot-password': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Request a password reset code (SMS) or link [S-AUTH-04, T-AUTH-04]
-     * @description Always returns 200 with the same message, whether or not the account exists.
-     */
-    post: operations['AuthController_forgotPassword_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/reset-password': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Set a new password with a reset link token or SMS code; signs out all devices [S-AUTH-04, T-AUTH-04] */
-    post: operations['AuthController_resetPassword_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/change-password': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    /** Change password; other devices are signed out [S-AUTH-07, T-AUTH-05] */
-    patch: operations['AuthController_changePassword_v1'];
-    trace?: never;
-  };
-  '/api/v1/auth/account': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete my account with all personal data and progress [S-AUTH-08] */
-    delete: operations['AuthController_deleteAccount_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/auth/me': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Current user, role and tutor approval status */
-    get: operations['AuthController_me_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/subjects': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Active subjects for the catalogue filter (S-CAT-02) */
-    get: operations['SubjectsController_listSubjects_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/subjects/{subjectId}/syllabus': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** National syllabus units and subunits of a subject (S-PLY-03, T-STR-05) */
-    get: operations['SubjectsController_getSyllabus_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/districts': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Districts for the registration and profile forms (S-AUTH-01, S-PRO-02) */
-    get: operations['SubjectsController_listDistricts_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/schools': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** School name suggestions in a district (S-AUTH-01, S-PRO-02) */
-    get: operations['SubjectsController_searchSchools_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/courses': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Browse, filter, search and sort published courses (S-CAT-01, 02, 03, 04) */
-    get: operations['CatalogueController_listCourses_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/courses/{courseRef}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Course page: overview, preview video, tutor, outline, rating (S-CRS-01..05, S-ENR-03)
-     * @description Send the access token (optional) to get `isEnrolled` and unlocked lessons for the student.
-     */
-    get: operations['CatalogueController_getCourse_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/courses/{courseId}/reviews': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Reviews of a course, newest first (S-CRS-05) */
-    get: operations['CatalogueController_listReviews_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/lessons/{lessonId}/preview-playback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Watch a free preview lesson without enrolling (T-STR-07) */
-    get: operations['CatalogueController_getFreePreviewPlayback_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/coming-soon': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** "Coming soon" courses and subjects (S-CAT-05) */
-    get: operations['CatalogueController_listComingSoon_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/quotes': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Motivational quotes for the home screen or empty states (S-CAT-06) */
-    get: operations['CatalogueController_listQuotes_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/public/tutors/{tutorId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Public tutor profile with published courses (T-PRO-04, T-QUA-07) */
-    get: operations['CatalogueController_getTutorProfile_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/profile': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My profile (S-PRO-01) */
-    get: operations['StudentsController_getProfile_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    /** Edit my profile and app language (S-PRO-02, S-PRO-04) */
-    patch: operations['StudentsController_updateProfile_v1'];
-    trace?: never;
-  };
-  '/api/v1/student/profile/photo': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Upload or replace my profile photo (S-PRO-03) */
-    put: operations['StudentsController_setPhoto_v1'];
-    post?: never;
-    /** Remove my profile photo (S-PRO-03) */
-    delete: operations['StudentsController_removePhoto_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/courses/{courseId}/enrolment': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Enrol in a course (S-ENR-01..03)
-     * @description Idempotent: 201 for a new enrolment, 200 when already (or re-)enrolled.
-     */
-    post: operations['EnrolmentsController_enrol_v1'];
-    /** Unenrol from a course; progress is kept (S-ENR-04) */
-    delete: operations['EnrolmentsController_unenrol_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/continue-learning': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Last course, lesson and resume position (S-CAT-07) */
-    get: operations['DashboardController_getContinueLearning_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/courses': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My courses with progress and status (S-DASH-01) */
-    get: operations['DashboardController_listMyCourses_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/courses/{courseId}/progress': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Progress in a course: units, quiz results, completion (S-DASH-02, S-DASH-03) */
-    get: operations['DashboardController_getCourseProgress_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/courses/{courseId}/weak-areas': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Weak areas from wrong quiz answers, with lessons to revise (S-DASH-04) */
-    get: operations['DashboardController_getWeakAreas_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/study-streak': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Study streak and study time (S-DASH-05) */
-    get: operations['DashboardController_getStudyStreak_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/courses/{courseId}/outline': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Course outline with lesson and quiz status (S-PLY-01, S-PLY-09) */
-    get: operations['PlayerController_getOutline_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/lessons/{lessonId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Lesson: syllabus labels, chapters, past-paper questions, attachments, previous/next (S-PLY-02, 03, 04, 08, 12; S-PPQ-01..03) */
-    get: operations['PlayerController_getLesson_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/lessons/{lessonId}/playback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Signed HLS playback URL with quality variants (S-PLY-06, S-PLY-13) */
-    get: operations['PlayerController_getPlayback_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/lessons/{lessonId}/progress': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /**
-     * Progress heartbeat: resume position, auto-complete at the threshold (S-PLY-07, S-PLY-10)
-     * @description Idempotent; send every 15-60 seconds while playing and on pause. `watchedSeconds` counts towards study time (at most 120 seconds per heartbeat).
-     */
-    put: operations['PlayerController_recordHeartbeat_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/lessons/{lessonId}/completion': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Mark a lesson as complete (S-PLY-10) */
-    put: operations['PlayerController_markComplete_v1'];
-    post?: never;
-    /** Mark a lesson as not complete (S-PLY-10, S-PLY-11) */
-    delete: operations['PlayerController_markIncomplete_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/lessons/{lessonId}/notes': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My notes on a lesson (S-PLY-14) */
-    get: operations['NotesController_list_v1'];
-    put?: never;
-    /** Add a note to a lesson (S-PLY-14) */
-    post: operations['NotesController_create_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/notes/{noteId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete one of my notes (S-PLY-14) */
-    delete: operations['NotesController_remove_v1'];
-    options?: never;
-    head?: never;
-    /** Edit one of my notes (S-PLY-14) */
-    patch: operations['NotesController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/quizzes': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** All quizzes of a course, including practice quizzes on lessons */
-    get: operations['QuizBuilderController_list_v1'];
-    put?: never;
-    /** Create a course quiz (T-QZ-01, T-QZ-02) */
-    post: operations['QuizBuilderController_createForCourse_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}/quizzes': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Create a practice quiz on a lesson (T-QZ-10); never required */
-    post: operations['QuizBuilderController_createForLesson_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** A quiz with its questions and correct answers */
-    get: operations['QuizBuilderController_get_v1'];
-    put?: never;
-    post?: never;
-    /** Delete a quiz nobody has attempted (else 409 QUIZ_HAS_ATTEMPTS) */
-    delete: operations['QuizBuilderController_remove_v1'];
-    options?: never;
-    head?: never;
-    /**
-     * Edit quiz settings (T-QZ-02, T-QZ-09)
-     * @description Title and instructions are text edits. Pass mark, required flag, shuffle and time limit are structural edits (blocked while the course is in review).
-     */
-    patch: operations['QuizBuilderController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}/publish': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Publish a quiz (T-QZ-07)
-     * @description Problems are listed in `details` with 409 QUIZ_NOT_PUBLISHABLE.
-     */
-    post: operations['QuizBuilderController_publish_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}/unpublish': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Back to draft: hidden from students */
-    post: operations['QuizBuilderController_unpublish_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}/preview': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Preview as a student, without answers (T-QZ-06) */
-    get: operations['QuizBuilderController_preview_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}/questions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Add an MCQ: 2-5 options, exactly one correct (T-QZ-03, T-QZ-08) */
-    post: operations['QuizBuilderController_addQuestion_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}/questions/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder questions: send every question id in the new order */
-    put: operations['QuizBuilderController_reorder_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quizzes/{quizId}/questions/import': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Import questions from CSV (T-QZ-05)
-     * @description UTF-8 CSV with header `question,option_1,option_2,option_3,option_4,option_5,correct,explanation,review_lesson_id`; `correct` is 1-5 or A-E. At most 200 rows and 1 MB. All or nothing: on any problem nothing is imported and `details` lists `{ row, column?, message }`.
-     */
-    post: operations['QuizBuilderController_importCsv_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/quiz-questions/{questionId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete a question (archived if students answered it) */
-    delete: operations['QuizBuilderController_removeQuestion_v1'];
-    options?: never;
-    head?: never;
-    /**
-     * Edit a question (T-QZ-03, T-QZ-08)
-     * @description `options`, when sent, is the complete list. Once students have answered the question, only option texts can change (same ids, order and correct answer); otherwise 409 QUIZ_QUESTION_LOCKED.
-     */
-    patch: operations['QuizBuilderController_updateQuestion_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/quiz-questions/{questionId}/image': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Upload or replace the question image (T-QZ-04) */
-    put: operations['QuizBuilderController_setImage_v1'];
-    post?: never;
-    /** Remove the question image */
-    delete: operations['QuizBuilderController_removeImage_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/quizzes/{quizId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Quiz start screen with my results (S-QZ-01, S-QZ-11) */
-    get: operations['QuizAttemptsController_overview_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/quizzes/{quizId}/attempts': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My attempts at this quiz, newest first (S-QZ-11) */
-    get: operations['QuizAttemptsController_history_v1'];
-    put?: never;
-    /**
-     * Start an attempt, or resume the open one (S-QZ-02)
-     * @description 201 with a new attempt, 200 with the open one. An open attempt whose time ran out is submitted first. No attempt limit (S-QZ-12).
-     */
-    post: operations['QuizAttemptsController_start_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/attempts/{attemptId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Resume an open attempt (S-QZ-03, S-QZ-13)
-     * @description Questions in my order with saved answers; never the correct answers.
-     */
-    get: operations['QuizAttemptsController_get_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/attempts/{attemptId}/answers/{questionId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Autosave an answer; null clears it (S-QZ-03) */
-    put: operations['QuizAttemptsController_saveAnswer_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/attempts/{attemptId}/submit': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Submit and score (S-QZ-04..08)
-     * @description Idempotent: submitting again returns the same result.
-     */
-    post: operations['QuizAttemptsController_submit_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/attempts/{attemptId}/review': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Correct answers and explanations after submission (S-QZ-10) */
-    get: operations['QuizAttemptsController_review_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/courses/{courseId}/review': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My review of this course, and whether I can write one */
-    get: operations['ReviewsController_getMine_v1'];
-    put?: never;
-    /** Rate the course, 1-5 stars with an optional comment (S-RAT-01/02) */
-    post: operations['ReviewsController_create_v1'];
-    /** Delete my review (S-RAT-03) */
-    delete: operations['ReviewsController_remove_v1'];
-    options?: never;
-    head?: never;
-    /** Edit my review (S-RAT-03) */
-    patch: operations['ReviewsController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/student/reports': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My problem reports and their status */
-    get: operations['ReportsController_listMine_v1'];
-    put?: never;
-    /**
-     * Report a problem with a lesson or question (S-RAT-05)
-     * @description Send exactly one of lessonId, quizQuestionId, pastPaperQuestionId.
-     */
-    post: operations['ReportsController_createReport_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/student/feedback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Pilot feedback about the app (S-RAT-06) */
-    post: operations['ReportsController_studentFeedback_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/feedback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Pilot feedback about the tutor app */
-    post: operations['ReportsController_tutorFeedback_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/profile': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My tutor profile (T-PRO-01) */
-    get: operations['TutorsController_get_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    /** Edit my profile, subjects and social links (T-PRO-01..03, T-PRO-05) */
-    patch: operations['TutorsController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/profile/public-preview': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My public profile as students see it (T-PRO-04) */
-    get: operations['TutorsController_preview_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/profile/photo': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Upload or replace my profile photo (T-PRO-02) */
-    put: operations['TutorsController_setPhoto_v1'];
-    post?: never;
-    /** Remove my profile photo */
-    delete: operations['TutorsController_removePhoto_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/qualifications': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My qualifications in display order (T-QUA-01) */
-    get: operations['QualificationsController_list_v1'];
-    put?: never;
-    /** Add a qualification (T-QUA-02, T-QUA-08) */
-    post: operations['QualificationsController_create_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/qualifications/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder: send every qualification id in the new order (T-QUA-05) */
-    put: operations['QualificationsController_reorder_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/qualifications/{qualificationId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete a qualification and its documents (T-QUA-04) */
-    delete: operations['QualificationsController_remove_v1'];
-    options?: never;
-    head?: never;
-    /**
-     * Edit a qualification (T-QUA-03, T-QUA-08)
-     * @description Changing the facts of a verified qualification sends it back for verification.
-     */
-    patch: operations['QualificationsController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/qualifications/{qualificationId}/documents': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Upload a private supporting document (T-QUA-06)
-     * @description PDF or a photo of the certificate. Only you and the team can open it.
-     */
-    post: operations['QualificationsController_addDocument_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/qualifications/{qualificationId}/documents/{documentId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Remove a supporting document */
-    delete: operations['QualificationsController_removeDocument_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/achievements': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My achievements (T-QUA-09) */
-    get: operations['QualificationsController_listAchievements_v1'];
-    put?: never;
-    /** Add an achievement (T-QUA-09) */
-    post: operations['QualificationsController_createAchievement_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/achievements/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder achievements */
-    put: operations['QualificationsController_reorderAchievements_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/achievements/{achievementId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete an achievement */
-    delete: operations['QualificationsController_removeAchievement_v1'];
-    options?: never;
-    head?: never;
-    /** Edit an achievement */
-    patch: operations['QualificationsController_updateAchievement_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/courses': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** My courses with status, enrolments and rating (T-CRS-06) */
-    get: operations['CoursesController_list_v1'];
-    put?: never;
-    /** Create a draft course (T-CRS-01) */
-    post: operations['CoursesController_create_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** A course with everything the editor needs */
-    get: operations['CoursesController_get_v1'];
-    put?: never;
-    post?: never;
-    /**
-     * Delete a course that was never published (T-CRS-03)
-     * @description Published courses return 409 COURSE_DELETE_NOT_ALLOWED: unpublish them instead.
-     */
-    delete: operations['CoursesController_remove_v1'];
-    options?: never;
-    head?: never;
-    /**
-     * Edit course details (T-CRS-02)
-     * @description Title, descriptions and learning outcomes are text edits (allowed while published). Subject, exam year, stream, medium and past-paper display mode are structural.
-     */
-    patch: operations['CoursesController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/duplicate': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Duplicate as a new draft (T-CRS-07)
-     * @description Deep copy in one transaction. Videos are not copied; those lessons become drafts.
-     */
-    post: operations['CoursesController_duplicate_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/thumbnail': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Upload or replace the thumbnail (T-CRS-04) */
-    put: operations['CoursesController_setThumbnail_v1'];
-    post?: never;
-    /** Remove the thumbnail */
-    delete: operations['CoursesController_removeThumbnail_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/question-document': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Upload or replace the series question PDF (T-VID-08) */
-    put: operations['CoursesController_setQuestionDocument_v1'];
-    post?: never;
-    /** Remove the series question PDF */
-    delete: operations['CoursesController_removeQuestionDocument_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/preview-video': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /**
-     * Use an uploaded video as the course preview (T-CRS-05)
-     * @description Upload first with /tutor/video-uploads. A previous preview video is deleted.
-     */
-    put: operations['CoursesController_setPreviewVideo_v1'];
-    post?: never;
-    /** Remove and delete the preview video */
-    delete: operations['CoursesController_removePreviewVideo_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/readiness': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Publish checklist (T-PUB-01) */
-    get: operations['CoursesController_readiness_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/submit': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Submit for review (T-PUB-02)
-     * @description Approved tutors only. 409 COURSE_NOT_READY lists the failing checklist items; 409 COURSE_INVALID_STATUS_TRANSITION for a wrong status.
-     */
-    post: operations['CoursesController_submit_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/withdraw': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Withdraw a submission before the team decides */
-    post: operations['CoursesController_withdraw_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/unpublish': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Unpublish (T-PUB-04, T-CRS-03)
-     * @description Leaves the catalogue; enrolled students keep access. Structural edits become possible.
-     */
-    post: operations['CoursesController_unpublish_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/republish': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Publish an unpublished course again (T-PUB-05)
-     * @description Only without structural changes; otherwise submit it for review.
-     */
-    post: operations['CoursesController_republish_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/submissions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Submission history with the team's comments (T-PUB-03) */
-    get: operations['CoursesController_submissions_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/curriculum': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Units, subunits and lessons of a course */
-    get: operations['CurriculumController_tree_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/units': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Add a unit (T-STR-01) */
-    post: operations['CurriculumController_createUnit_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/units/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder units: every unit id in the new order (T-STR-04) */
-    put: operations['CurriculumController_reorderUnits_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/units/{unitId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /**
-     * Delete a unit with everything in it
-     * @description 409 CONTENT_HAS_STUDENT_ACTIVITY when students have attempted a quiz inside it.
-     */
-    delete: operations['CurriculumController_deleteUnit_v1'];
-    options?: never;
-    head?: never;
-    /** Rename or retag a unit (T-STR-01, T-STR-05) */
-    patch: operations['CurriculumController_updateUnit_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/units/{unitId}/subunits': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Add a subunit (T-STR-02) */
-    post: operations['CurriculumController_createSubunit_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/units/{unitId}/subunits/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder the subunits of a unit (T-STR-04) */
-    put: operations['CurriculumController_reorderSubunits_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/subunits/{subunitId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete a subunit with its lessons */
-    delete: operations['CurriculumController_deleteSubunit_v1'];
-    options?: never;
-    head?: never;
-    /** Rename or retag a subunit */
-    patch: operations['CurriculumController_updateSubunit_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/subunits/{subunitId}/lessons': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Add a lesson (T-STR-03) */
-    post: operations['CurriculumController_createLesson_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/subunits/{subunitId}/lessons/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder the lessons of a subunit (T-STR-04) */
-    put: operations['CurriculumController_reorderLessons_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** A lesson with its video and attachments */
-    get: operations['CurriculumController_lesson_v1'];
-    put?: never;
-    post?: never;
-    /** Delete a lesson with its video and attachments */
-    delete: operations['CurriculumController_deleteLesson_v1'];
-    options?: never;
-    head?: never;
-    /**
-     * Edit a lesson (T-STR-03, T-STR-06, T-STR-07, T-PPQ-01)
-     * @description Title and description are text edits. Visibility, free preview and past-paper display mode are structural (409 COURSE_STRUCTURE_LOCKED while published).
-     */
-    patch: operations['CurriculumController_updateLesson_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}/video': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /**
-     * Attach an uploaded video to the lesson (T-VID-01..03)
-     * @description Upload first with /tutor/video-uploads. A replaced video is deleted with its files.
-     */
-    put: operations['CurriculumController_setVideo_v1'];
-    post?: never;
-    /** Remove and delete the lesson video (T-VID-09) */
-    delete: operations['CurriculumController_removeVideo_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}/attachments': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Attach a PDF to a lesson (T-VID-07) */
-    post: operations['AttachmentsController_add_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}/attachments/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder the attachments of a lesson */
-    put: operations['AttachmentsController_reorder_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/attachments/{attachmentId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete an attachment */
-    delete: operations['AttachmentsController_remove_v1'];
-    options?: never;
-    head?: never;
-    /** Rename an attachment or change its kind */
-    patch: operations['AttachmentsController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/attachments/{attachmentId}/file': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Replace the PDF, keeping name, kind and position */
-    put: operations['AttachmentsController_replaceFile_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/videos/{videoId}/chapters': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Chapters of a video in time order */
-    get: operations['ChaptersController_list_v1'];
-    put?: never;
-    /**
-     * Add a chapter mark (T-VID-04, T-VID-05)
-     * @description The video must be READY; startSeconds must be less than its duration and unique (409 CHAPTER_TIME_TAKEN).
-     */
-    post: operations['ChaptersController_create_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/chapters/{chapterId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete a chapter; a linked past-paper question stays, unlinked */
-    delete: operations['ChaptersController_remove_v1'];
-    options?: never;
-    head?: never;
-    /** Edit a chapter */
-    patch: operations['ChaptersController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}/past-paper-questions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Past-paper questions of a lesson, in order */
-    get: operations['PastPaperQuestionsController_list_v1'];
-    put?: never;
-    /**
-     * Add a past-paper question (T-PPQ-02, T-PPQ-03)
-     * @description JSON, or multipart/form-data with an optional `file` image. Text, an image or both. 409 PAST_PAPER_QUESTION_EXISTS for the same year and number; 409 CHAPTER_ALREADY_LINKED.
-     */
-    post: operations['PastPaperQuestionsController_create_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/lessons/{lessonId}/past-paper-questions/order': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reorder the questions of a lesson (T-PPQ-04) */
-    put: operations['PastPaperQuestionsController_reorder_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/past-paper-questions/{ppqId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete a question */
-    delete: operations['PastPaperQuestionsController_remove_v1'];
-    options?: never;
-    head?: never;
-    /** Edit a question; null clears text, tag or chapter link */
-    patch: operations['PastPaperQuestionsController_update_v1'];
-    trace?: never;
-  };
-  '/api/v1/tutor/past-paper-questions/{ppqId}/image': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Upload or replace the question image */
-    put: operations['PastPaperQuestionsController_setImage_v1'];
-    post?: never;
-    /** Remove the image (the question must have text) */
-    delete: operations['PastPaperQuestionsController_removeImage_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/insights/courses': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Enrolments, completions, rating and open reports of every course (T-INS-02) */
-    get: operations['InsightsController_overview_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/insights': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** One course: enrolments, rating, quiz scores and pass rates (T-INS-02, T-INS-03) */
-    get: operations['InsightsController_course_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/insights/lessons': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Views and completions per lesson (T-INS-05) */
-    get: operations['InsightsController_lessons_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/insights/hardest-questions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Questions with the highest wrong-answer rate (T-INS-04)
-     * @description Submitted attempts only; unanswered counts as wrong. Includes the wrong option chosen most.
-     */
-    get: operations['InsightsController_hardestQuestions_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/reviews': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Reviews of a course with replies, newest first (T-INS-01) */
-    get: operations['InsightsController_reviews_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/reviews/{reviewId}/reply': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Reply publicly to a review, or edit the reply (T-INS-07) */
-    put: operations['InsightsController_saveReply_v1'];
-    post?: never;
-    /** Remove the reply */
-    delete: operations['InsightsController_deleteReply_v1'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/tutor/courses/{courseId}/reports': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * Problems students reported in a course (T-INS-06)
-     * @description Newest first. The reporting student is not revealed.
-     */
-    get: operations['InsightsController_reports_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/tutor-invites': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Invite a tutor
-     * @description Returns the single-use invite link (7 days) for the team to send to the tutor. Inviting the same address again replaces the previous link.
-     */
-    post: operations['BackofficeTutorsController_invite_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/tutors': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Tutors, filterable by approval status (PENDING: oldest first) */
-    get: operations['BackofficeTutorsController_list_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/tutors/{tutorId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** A tutor with contact details, qualifications (with documents) and courses */
-    get: operations['BackofficeTutorsController_detail_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/tutors/{tutorId}/approve': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Approve (or reinstate) a tutor (T-AUTH-06) */
-    post: operations['BackofficeTutorsController_approve_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/tutors/{tutorId}/suspend': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Suspend a tutor
-     * @description Their courses and public profile leave the catalogue and they cannot submit or publish. Enrolled students keep access.
-     */
-    post: operations['BackofficeTutorsController_suspend_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/qualifications/{qualificationId}/verification': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Verify or reject a qualification (T-QUA-07 badge) */
-    put: operations['BackofficeTutorsController_verifyQualification_v1'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/course-submissions': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Courses waiting for review, oldest first */
-    get: operations['BackofficeCoursesController_queue_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/courses/{courseId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** A course with its checklist, curriculum and submission history */
-    get: operations['BackofficeCoursesController_detail_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/courses/{courseId}/decision': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Approve and publish, request changes, or reject (T-PUB-03)
-     * @description Only for a SUBMITTED course (409 otherwise). A comment is required unless approving. Approving re-checks the publish checklist (409 COURSE_NOT_READY).
-     */
-    post: operations['BackofficeCoursesController_decide_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/videos/{videoId}/playback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Watch a processed video while reviewing a course */
-    get: operations['BackofficeCoursesController_playback_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/reviews': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Reviews, newest first; filter by hidden or course */
-    get: operations['BackofficeModerationController_reviews_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/reviews/{reviewId}/hide': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Hide a review from everyone; the rating summary is recomputed */
-    post: operations['BackofficeModerationController_hide_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/reviews/{reviewId}/unhide': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Show a hidden review again */
-    post: operations['BackofficeModerationController_unhide_v1'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/reports': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Problem reports from students, newest first */
-    get: operations['BackofficeModerationController_reports_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/backoffice/reports/{reportId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    /** Change the status of a report */
-    patch: operations['BackofficeModerationController_setReportStatus_v1'];
-    trace?: never;
-  };
-  '/api/v1/backoffice/feedback': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Pilot feedback (S-RAT-06), newest first; sender shown by role only */
-    get: operations['BackofficeModerationController_feedback_v1'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/health': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Liveness and database connectivity */
-    get: operations['HealthController_check'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/api/v1/media/playback/{token}/{path}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * HLS playlist with signed segment URLs (S-PLY-06, S-PLY-13, S-CRS-02)
+         * @description Returns the master or a variant playlist. Segment lines are presigned storage URLs; playlist references stay relative to this endpoint.
+         */
+        get: operations["PlaybackController_playlist_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a resumable video upload (T-VID-01)
+         * @description Creates the video (UPLOADING) and an S3 multipart upload. Request part URLs, PUT each part directly to storage, then complete. Attach the video to a lesson or as the course preview afterwards.
+         */
+        post: operations["TutorVideosController_initiate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/{uploadId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Upload state with the parts already received, to resume (T-VID-03) */
+        get: operations["TutorVideosController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/{uploadId}/part-urls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Presigned URLs for up to 100 parts (T-VID-01) */
+        post: operations["TutorVideosController_partUrls_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/{uploadId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finish the upload and start processing (T-VID-02, T-VID-06)
+         * @description Safe to retry: after success it returns the video status again.
+         */
+        post: operations["TutorVideosController_complete_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/{uploadId}/abort": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel the upload; the uploaded parts and the video are deleted */
+        post: operations["TutorVideosController_abort_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/videos/{videoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Processing status of a video (T-VID-06, T-VID-09) */
+        get: operations["TutorVideosController_status_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/videos/{videoId}/playback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Watch my processed video, e.g. to place chapter marks (T-VID-04) */
+        get: operations["TutorVideosController_playback_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/video-webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Transcoding status callback (T-VID-06)
+         * @description For the processing pipeline, not the apps. Sign `<timestamp>.<raw body>` with HMAC-SHA-256 and VIDEO_WEBHOOK_SECRET; send `x-signature: sha256=<hex>` and `x-signature-timestamp: <unix seconds>` (±300 s). Output keys must be under `videos/<videoId>/`. Idempotent.
+         */
+        post: operations["VideoWebhookController_receive_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/student/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register a student account and sign in [S-AUTH-01, S-AUTH-06] */
+        post: operations["AuthController_registerStudent_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/student/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Student login with email or mobile [S-AUTH-02, S-AUTH-05] */
+        post: operations["AuthController_studentLogin_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/tutor/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tutor login [T-AUTH-02] */
+        post: operations["AuthController_tutorLogin_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/backoffice/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Back-office (team) login [§8.6] */
+        post: operations["AuthController_backofficeLogin_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/tutor/accept-invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a tutor invitation, set a password and sign in [T-AUTH-01] */
+        post: operations["AuthController_acceptInvite_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rotate the refresh token and get a new access token [S-AUTH-05]
+         * @description Every call revokes the presented refresh token and issues a new one in the same family. Presenting a revoked token again (outside a short grace window for parallel tabs) revokes the whole family.
+         */
+        post: operations["AuthController_refresh_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Log out of this device only [S-AUTH-03, T-AUTH-03] */
+        post: operations["AuthController_logout_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Log out of every device */
+        post: operations["AuthController_logoutAll_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request a password reset code (SMS) or link [S-AUTH-04, T-AUTH-04]
+         * @description Always returns 200 with the same message, whether or not the account exists.
+         */
+        post: operations["AuthController_forgotPassword_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set a new password with a reset link token or SMS code; signs out all devices [S-AUTH-04, T-AUTH-04] */
+        post: operations["AuthController_resetPassword_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change password; other devices are signed out [S-AUTH-07, T-AUTH-05] */
+        patch: operations["AuthController_changePassword_v1"];
+        trace?: never;
+    };
+    "/api/v1/auth/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete my account with all personal data and progress [S-AUTH-08] */
+        delete: operations["AuthController_deleteAccount_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current user, role and tutor approval status */
+        get: operations["AuthController_me_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active subjects for the catalogue filter (S-CAT-02) */
+        get: operations["SubjectsController_listSubjects_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/subjects/{subjectId}/syllabus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** National syllabus units and subunits of a subject (S-PLY-03, T-STR-05) */
+        get: operations["SubjectsController_getSyllabus_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/districts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Districts for the registration and profile forms (S-AUTH-01, S-PRO-02) */
+        get: operations["SubjectsController_listDistricts_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/schools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** School name suggestions in a district (S-AUTH-01, S-PRO-02) */
+        get: operations["SubjectsController_searchSchools_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Browse, filter, search and sort published courses (S-CAT-01, 02, 03, 04) */
+        get: operations["CatalogueController_listCourses_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/courses/{courseRef}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Course page: overview, preview video, tutor, outline, rating (S-CRS-01..05, S-ENR-03)
+         * @description Send the access token (optional) to get `isEnrolled` and unlocked lessons for the student.
+         */
+        get: operations["CatalogueController_getCourse_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/courses/{courseId}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reviews of a course, newest first (S-CRS-05) */
+        get: operations["CatalogueController_listReviews_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/lessons/{lessonId}/preview-playback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Watch a free preview lesson without enrolling (T-STR-07) */
+        get: operations["CatalogueController_getFreePreviewPlayback_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/coming-soon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** "Coming soon" courses and subjects (S-CAT-05) */
+        get: operations["CatalogueController_listComingSoon_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Motivational quotes for the home screen or empty states (S-CAT-06) */
+        get: operations["CatalogueController_listQuotes_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/tutors/{tutorId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public tutor profile with published courses (T-PRO-04, T-QUA-07) */
+        get: operations["CatalogueController_getTutorProfile_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My profile (S-PRO-01) */
+        get: operations["StudentsController_getProfile_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit my profile and app language (S-PRO-02, S-PRO-04) */
+        patch: operations["StudentsController_updateProfile_v1"];
+        trace?: never;
+    };
+    "/api/v1/student/profile/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upload or replace my profile photo (S-PRO-03) */
+        put: operations["StudentsController_setPhoto_v1"];
+        post?: never;
+        /** Remove my profile photo (S-PRO-03) */
+        delete: operations["StudentsController_removePhoto_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/courses/{courseId}/enrolment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Enrol in a course (S-ENR-01..03)
+         * @description Idempotent: 201 for a new enrolment, 200 when already (or re-)enrolled.
+         */
+        post: operations["EnrolmentsController_enrol_v1"];
+        /** Unenrol from a course; progress is kept (S-ENR-04) */
+        delete: operations["EnrolmentsController_unenrol_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/continue-learning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Last course, lesson and resume position (S-CAT-07) */
+        get: operations["DashboardController_getContinueLearning_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My courses with progress and status (S-DASH-01) */
+        get: operations["DashboardController_listMyCourses_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/courses/{courseId}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress in a course: units, quiz results, completion (S-DASH-02, S-DASH-03) */
+        get: operations["DashboardController_getCourseProgress_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/courses/{courseId}/weak-areas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Weak areas from wrong quiz answers, with lessons to revise (S-DASH-04) */
+        get: operations["DashboardController_getWeakAreas_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/study-streak": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Study streak and study time (S-DASH-05) */
+        get: operations["DashboardController_getStudyStreak_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/courses/{courseId}/outline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Course outline with lesson and quiz status (S-PLY-01, S-PLY-09) */
+        get: operations["PlayerController_getOutline_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/lessons/{lessonId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lesson: syllabus labels, chapters, past-paper questions, attachments, previous/next (S-PLY-02, 03, 04, 08, 12; S-PPQ-01..03) */
+        get: operations["PlayerController_getLesson_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/lessons/{lessonId}/playback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Signed HLS playback URL with quality variants (S-PLY-06, S-PLY-13) */
+        get: operations["PlayerController_getPlayback_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/lessons/{lessonId}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Progress heartbeat: resume position, auto-complete at the threshold (S-PLY-07, S-PLY-10)
+         * @description Idempotent; send every 15-60 seconds while playing and on pause. `watchedSeconds` counts towards study time (at most 120 seconds per heartbeat).
+         */
+        put: operations["PlayerController_recordHeartbeat_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/lessons/{lessonId}/completion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Mark a lesson as complete (S-PLY-10) */
+        put: operations["PlayerController_markComplete_v1"];
+        post?: never;
+        /** Mark a lesson as not complete (S-PLY-10, S-PLY-11) */
+        delete: operations["PlayerController_markIncomplete_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/lessons/{lessonId}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My notes on a lesson (S-PLY-14) */
+        get: operations["NotesController_list_v1"];
+        put?: never;
+        /** Add a note to a lesson (S-PLY-14) */
+        post: operations["NotesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/notes/{noteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete one of my notes (S-PLY-14) */
+        delete: operations["NotesController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Edit one of my notes (S-PLY-14) */
+        patch: operations["NotesController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current price, sales by the team, and price history */
+        get: operations["TutorPricingController_getPricing_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/price": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set the list price (LKR) from now on
+         * @description Allowed in any course status. 0 makes the course free. Orders already placed keep their price.
+         */
+        put: operations["TutorPricingController_setPrice_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Income: this month, this year, monthly chart, per course
+         * @description Paid orders only (refunded orders excluded), after discounts, by Sri Lankan calendar month.
+         */
+        get: operations["TutorPricingController_getEarnings_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/courses/{courseId}/pricing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Price of a published course, with the running sale */
+        get: operations["PublicPricingController_getPricing_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Price courses with sales and an optional promo code (nothing saved) */
+        post: operations["StudentOrdersController_quote_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My orders, newest first */
+        get: operations["StudentOrdersController_list_v1"];
+        put?: never;
+        /**
+         * Place an order
+         * @description The order is PENDING for 30 minutes until paid. A total of 0 is paid at once and enrols the student.
+         */
+        post: operations["StudentOrdersController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of my orders */
+        get: operations["StudentOrdersController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/orders/{orderId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel an unpaid order */
+        post: operations["StudentOrdersController_cancel_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/courses/{courseId}/discounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales of a course, newest first */
+        get: operations["BackofficePricingController_listDiscounts_v1"];
+        put?: never;
+        /** Put a course on sale for a period */
+        post: operations["BackofficePricingController_createDiscount_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/discounts/{discountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a sale
+         * @description A sale that orders already used is ended now instead.
+         */
+        delete: operations["BackofficePricingController_removeDiscount_v1"];
+        options?: never;
+        head?: never;
+        /** Change a sale */
+        patch: operations["BackofficePricingController_updateDiscount_v1"];
+        trace?: never;
+    };
+    "/api/v1/backoffice/promo-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Promo codes, newest first */
+        get: operations["BackofficePricingController_listPromoCodes_v1"];
+        put?: never;
+        /**
+         * Create a promo code
+         * @description Platform-wide, or limited to one tutor (`tutorId`); for all courses or selected ones.
+         */
+        post: operations["BackofficePricingController_createPromoCode_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/promo-codes/{promoCodeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A promo code */
+        get: operations["BackofficePricingController_getPromoCode_v1"];
+        put?: never;
+        post?: never;
+        /** Delete a promo code no order has used */
+        delete: operations["BackofficePricingController_removePromoCode_v1"];
+        options?: never;
+        head?: never;
+        /** Change or (de)activate a promo code */
+        patch: operations["BackofficePricingController_updatePromoCode_v1"];
+        trace?: never;
+    };
+    "/api/v1/backoffice/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Orders, newest first, filterable by status */
+        get: operations["BackofficeOrdersController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/orders/{orderId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** An order with its payments and refunds */
+        get: operations["BackofficeOrdersController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/orders/{orderId}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a payment received (bank transfer, cash, ...)
+         * @description The amount must equal the order total. The order is paid and the student enrolled.
+         */
+        post: operations["BackofficeOrdersController_recordPayment_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/payments/{paymentId}/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refund all or part of a payment
+         * @description A full refund makes the order REFUNDED and removes the student’s access.
+         */
+        post: operations["BackofficeOrdersController_refund_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/quizzes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All quizzes of a course, including practice quizzes on lessons */
+        get: operations["QuizBuilderController_list_v1"];
+        put?: never;
+        /** Create a course quiz (T-QZ-01, T-QZ-02) */
+        post: operations["QuizBuilderController_createForCourse_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}/quizzes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create a practice quiz on a lesson (T-QZ-10); never required */
+        post: operations["QuizBuilderController_createForLesson_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A quiz with its questions and correct answers */
+        get: operations["QuizBuilderController_get_v1"];
+        put?: never;
+        post?: never;
+        /** Delete a quiz nobody has attempted (else 409 QUIZ_HAS_ATTEMPTS) */
+        delete: operations["QuizBuilderController_remove_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit quiz settings (T-QZ-02, T-QZ-09)
+         * @description Title and instructions are text edits. Pass mark, required flag, shuffle and time limit are structural edits (blocked while the course is in review).
+         */
+        patch: operations["QuizBuilderController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publish a quiz (T-QZ-07)
+         * @description Problems are listed in `details` with 409 QUIZ_NOT_PUBLISHABLE.
+         */
+        post: operations["QuizBuilderController_publish_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Back to draft: hidden from students */
+        post: operations["QuizBuilderController_unpublish_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview as a student, without answers (T-QZ-06) */
+        get: operations["QuizBuilderController_preview_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add an MCQ: 2-5 options, exactly one correct (T-QZ-03, T-QZ-08) */
+        post: operations["QuizBuilderController_addQuestion_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}/questions/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder questions: send every question id in the new order */
+        put: operations["QuizBuilderController_reorder_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quizzes/{quizId}/questions/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import questions from CSV (T-QZ-05)
+         * @description UTF-8 CSV with header `question,option_1,option_2,option_3,option_4,option_5,correct,explanation,review_lesson_id`; `correct` is 1-5 or A-E. At most 200 rows and 1 MB. All or nothing: on any problem nothing is imported and `details` lists `{ row, column?, message }`.
+         */
+        post: operations["QuizBuilderController_importCsv_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/quiz-questions/{questionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a question (archived if students answered it) */
+        delete: operations["QuizBuilderController_removeQuestion_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit a question (T-QZ-03, T-QZ-08)
+         * @description `options`, when sent, is the complete list. Once students have answered the question, only option texts can change (same ids, order and correct answer); otherwise 409 QUIZ_QUESTION_LOCKED.
+         */
+        patch: operations["QuizBuilderController_updateQuestion_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/quiz-questions/{questionId}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upload or replace the question image (T-QZ-04) */
+        put: operations["QuizBuilderController_setImage_v1"];
+        post?: never;
+        /** Remove the question image */
+        delete: operations["QuizBuilderController_removeImage_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/quizzes/{quizId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quiz start screen with my results (S-QZ-01, S-QZ-11) */
+        get: operations["QuizAttemptsController_overview_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/quizzes/{quizId}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My attempts at this quiz, newest first (S-QZ-11) */
+        get: operations["QuizAttemptsController_history_v1"];
+        put?: never;
+        /**
+         * Start an attempt, or resume the open one (S-QZ-02)
+         * @description 201 with a new attempt, 200 with the open one. An open attempt whose time ran out is submitted first. No attempt limit (S-QZ-12).
+         */
+        post: operations["QuizAttemptsController_start_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/attempts/{attemptId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Resume an open attempt (S-QZ-03, S-QZ-13)
+         * @description Questions in my order with saved answers; never the correct answers.
+         */
+        get: operations["QuizAttemptsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/attempts/{attemptId}/answers/{questionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Autosave an answer; null clears it (S-QZ-03) */
+        put: operations["QuizAttemptsController_saveAnswer_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/attempts/{attemptId}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit and score (S-QZ-04..08)
+         * @description Idempotent: submitting again returns the same result.
+         */
+        post: operations["QuizAttemptsController_submit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/attempts/{attemptId}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Correct answers and explanations after submission (S-QZ-10) */
+        get: operations["QuizAttemptsController_review_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/courses/{courseId}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My review of this course, and whether I can write one */
+        get: operations["ReviewsController_getMine_v1"];
+        put?: never;
+        /** Rate the course, 1-5 stars with an optional comment (S-RAT-01/02) */
+        post: operations["ReviewsController_create_v1"];
+        /** Delete my review (S-RAT-03) */
+        delete: operations["ReviewsController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Edit my review (S-RAT-03) */
+        patch: operations["ReviewsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/student/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My problem reports and their status */
+        get: operations["ReportsController_listMine_v1"];
+        put?: never;
+        /**
+         * Report a problem with a lesson or question (S-RAT-05)
+         * @description Send exactly one of lessonId, quizQuestionId, pastPaperQuestionId.
+         */
+        post: operations["ReportsController_createReport_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pilot feedback about the app (S-RAT-06) */
+        post: operations["ReportsController_studentFeedback_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pilot feedback about the tutor app */
+        post: operations["ReportsController_tutorFeedback_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My tutor profile (T-PRO-01) */
+        get: operations["TutorsController_get_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit my profile, subjects and social links (T-PRO-01..03, T-PRO-05) */
+        patch: operations["TutorsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/profile/public-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My public profile as students see it (T-PRO-04) */
+        get: operations["TutorsController_preview_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/profile/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upload or replace my profile photo (T-PRO-02) */
+        put: operations["TutorsController_setPhoto_v1"];
+        post?: never;
+        /** Remove my profile photo */
+        delete: operations["TutorsController_removePhoto_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/qualifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My qualifications in display order (T-QUA-01) */
+        get: operations["QualificationsController_list_v1"];
+        put?: never;
+        /** Add a qualification (T-QUA-02, T-QUA-08) */
+        post: operations["QualificationsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/qualifications/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder: send every qualification id in the new order (T-QUA-05) */
+        put: operations["QualificationsController_reorder_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/qualifications/{qualificationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a qualification and its documents (T-QUA-04) */
+        delete: operations["QualificationsController_remove_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit a qualification (T-QUA-03, T-QUA-08)
+         * @description Changing the facts of a verified qualification sends it back for verification.
+         */
+        patch: operations["QualificationsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/qualifications/{qualificationId}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a private supporting document (T-QUA-06)
+         * @description PDF or a photo of the certificate. Only you and the team can open it.
+         */
+        post: operations["QualificationsController_addDocument_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/qualifications/{qualificationId}/documents/{documentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove a supporting document */
+        delete: operations["QualificationsController_removeDocument_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/achievements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My achievements (T-QUA-09) */
+        get: operations["QualificationsController_listAchievements_v1"];
+        put?: never;
+        /** Add an achievement (T-QUA-09) */
+        post: operations["QualificationsController_createAchievement_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/achievements/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder achievements */
+        put: operations["QualificationsController_reorderAchievements_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/achievements/{achievementId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an achievement */
+        delete: operations["QualificationsController_removeAchievement_v1"];
+        options?: never;
+        head?: never;
+        /** Edit an achievement */
+        patch: operations["QualificationsController_updateAchievement_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My courses with status, enrolments and rating (T-CRS-06) */
+        get: operations["CoursesController_list_v1"];
+        put?: never;
+        /** Create a draft course (T-CRS-01) */
+        post: operations["CoursesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A course with everything the editor needs */
+        get: operations["CoursesController_get_v1"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a course that was never published (T-CRS-03)
+         * @description Published courses return 409 COURSE_DELETE_NOT_ALLOWED: unpublish them instead.
+         */
+        delete: operations["CoursesController_remove_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit course details (T-CRS-02)
+         * @description Title, descriptions and learning outcomes are text edits (allowed while published). Subject, exam year, stream, medium and past-paper display mode are structural.
+         */
+        patch: operations["CoursesController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duplicate as a new draft (T-CRS-07)
+         * @description Deep copy in one transaction. Videos are not copied; those lessons become drafts.
+         */
+        post: operations["CoursesController_duplicate_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/thumbnail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upload or replace the thumbnail (T-CRS-04) */
+        put: operations["CoursesController_setThumbnail_v1"];
+        post?: never;
+        /** Remove the thumbnail */
+        delete: operations["CoursesController_removeThumbnail_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/question-document": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upload or replace the series question PDF (T-VID-08) */
+        put: operations["CoursesController_setQuestionDocument_v1"];
+        post?: never;
+        /** Remove the series question PDF */
+        delete: operations["CoursesController_removeQuestionDocument_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/preview-video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Use an uploaded video as the course preview (T-CRS-05)
+         * @description Upload first with /tutor/video-uploads. A previous preview video is deleted.
+         */
+        put: operations["CoursesController_setPreviewVideo_v1"];
+        post?: never;
+        /** Remove and delete the preview video */
+        delete: operations["CoursesController_removePreviewVideo_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publish checklist (T-PUB-01) */
+        get: operations["CoursesController_readiness_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit for review (T-PUB-02)
+         * @description Approved tutors only. 409 COURSE_NOT_READY lists the failing checklist items; 409 COURSE_INVALID_STATUS_TRANSITION for a wrong status.
+         */
+        post: operations["CoursesController_submit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw a submission before the team decides */
+        post: operations["CoursesController_withdraw_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unpublish (T-PUB-04, T-CRS-03)
+         * @description Leaves the catalogue; enrolled students keep access. Structural edits become possible.
+         */
+        post: operations["CoursesController_unpublish_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/republish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publish an unpublished course again (T-PUB-05)
+         * @description Only without structural changes; otherwise submit it for review.
+         */
+        post: operations["CoursesController_republish_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Submission history with the team's comments (T-PUB-03) */
+        get: operations["CoursesController_submissions_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/curriculum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Units, subunits and lessons of a course */
+        get: operations["CurriculumController_tree_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a unit (T-STR-01) */
+        post: operations["CurriculumController_createUnit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/units/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder units: every unit id in the new order (T-STR-04) */
+        put: operations["CurriculumController_reorderUnits_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/units/{unitId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a unit with everything in it
+         * @description 409 CONTENT_HAS_STUDENT_ACTIVITY when students have attempted a quiz inside it.
+         */
+        delete: operations["CurriculumController_deleteUnit_v1"];
+        options?: never;
+        head?: never;
+        /** Rename or retag a unit (T-STR-01, T-STR-05) */
+        patch: operations["CurriculumController_updateUnit_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/units/{unitId}/subunits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a subunit (T-STR-02) */
+        post: operations["CurriculumController_createSubunit_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/units/{unitId}/subunits/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder the subunits of a unit (T-STR-04) */
+        put: operations["CurriculumController_reorderSubunits_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/subunits/{subunitId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a subunit with its lessons */
+        delete: operations["CurriculumController_deleteSubunit_v1"];
+        options?: never;
+        head?: never;
+        /** Rename or retag a subunit */
+        patch: operations["CurriculumController_updateSubunit_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/subunits/{subunitId}/lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a lesson (T-STR-03) */
+        post: operations["CurriculumController_createLesson_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/subunits/{subunitId}/lessons/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder the lessons of a subunit (T-STR-04) */
+        put: operations["CurriculumController_reorderLessons_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A lesson with its video and attachments */
+        get: operations["CurriculumController_lesson_v1"];
+        put?: never;
+        post?: never;
+        /** Delete a lesson with its video and attachments */
+        delete: operations["CurriculumController_deleteLesson_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit a lesson (T-STR-03, T-STR-06, T-STR-07, T-PPQ-01)
+         * @description Title and description are text edits. Visibility, free preview and past-paper display mode are structural (409 COURSE_STRUCTURE_LOCKED while published).
+         */
+        patch: operations["CurriculumController_updateLesson_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}/video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Attach an uploaded video to the lesson (T-VID-01..03)
+         * @description Upload first with /tutor/video-uploads. A replaced video is deleted with its files.
+         */
+        put: operations["CurriculumController_setVideo_v1"];
+        post?: never;
+        /** Remove and delete the lesson video (T-VID-09) */
+        delete: operations["CurriculumController_removeVideo_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Attach a PDF to a lesson (T-VID-07) */
+        post: operations["AttachmentsController_add_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}/attachments/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder the attachments of a lesson */
+        put: operations["AttachmentsController_reorder_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/attachments/{attachmentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete an attachment */
+        delete: operations["AttachmentsController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Rename an attachment or change its kind */
+        patch: operations["AttachmentsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/attachments/{attachmentId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace the PDF, keeping name, kind and position */
+        put: operations["AttachmentsController_replaceFile_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/videos/{videoId}/chapters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chapters of a video in time order */
+        get: operations["ChaptersController_list_v1"];
+        put?: never;
+        /**
+         * Add a chapter mark (T-VID-04, T-VID-05)
+         * @description The video must be READY; startSeconds must be less than its duration and unique (409 CHAPTER_TIME_TAKEN).
+         */
+        post: operations["ChaptersController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/chapters/{chapterId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a chapter; a linked past-paper question stays, unlinked */
+        delete: operations["ChaptersController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Edit a chapter */
+        patch: operations["ChaptersController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}/past-paper-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Past-paper questions of a lesson, in order */
+        get: operations["PastPaperQuestionsController_list_v1"];
+        put?: never;
+        /**
+         * Add a past-paper question (T-PPQ-02, T-PPQ-03)
+         * @description JSON, or multipart/form-data with an optional `file` image. Text, an image or both. 409 PAST_PAPER_QUESTION_EXISTS for the same year and number; 409 CHAPTER_ALREADY_LINKED.
+         */
+        post: operations["PastPaperQuestionsController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/lessons/{lessonId}/past-paper-questions/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder the questions of a lesson (T-PPQ-04) */
+        put: operations["PastPaperQuestionsController_reorder_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/past-paper-questions/{ppqId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a question */
+        delete: operations["PastPaperQuestionsController_remove_v1"];
+        options?: never;
+        head?: never;
+        /** Edit a question; null clears text, tag or chapter link */
+        patch: operations["PastPaperQuestionsController_update_v1"];
+        trace?: never;
+    };
+    "/api/v1/tutor/past-paper-questions/{ppqId}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upload or replace the question image */
+        put: operations["PastPaperQuestionsController_setImage_v1"];
+        post?: never;
+        /** Remove the image (the question must have text) */
+        delete: operations["PastPaperQuestionsController_removeImage_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/insights/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Enrolments, completions, rating and open reports of every course (T-INS-02) */
+        get: operations["InsightsController_overview_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One course: enrolments, rating, quiz scores and pass rates (T-INS-02, T-INS-03) */
+        get: operations["InsightsController_course_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/insights/lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Views and completions per lesson (T-INS-05) */
+        get: operations["InsightsController_lessons_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/insights/hardest-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Questions with the highest wrong-answer rate (T-INS-04)
+         * @description Submitted attempts only; unanswered counts as wrong. Includes the wrong option chosen most.
+         */
+        get: operations["InsightsController_hardestQuestions_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reviews of a course with replies, newest first (T-INS-01) */
+        get: operations["InsightsController_reviews_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/reviews/{reviewId}/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reply publicly to a review, or edit the reply (T-INS-07) */
+        put: operations["InsightsController_saveReply_v1"];
+        post?: never;
+        /** Remove the reply */
+        delete: operations["InsightsController_deleteReply_v1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/courses/{courseId}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Problems students reported in a course (T-INS-06)
+         * @description Newest first. The reporting student is not revealed.
+         */
+        get: operations["InsightsController_reports_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/tutor-invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Invite a tutor
+         * @description Returns the single-use invite link (7 days) for the team to send to the tutor. Inviting the same address again replaces the previous link.
+         */
+        post: operations["BackofficeTutorsController_invite_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/tutors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tutors, filterable by approval status (PENDING: oldest first) */
+        get: operations["BackofficeTutorsController_list_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/tutors/{tutorId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A tutor with contact details, qualifications (with documents) and courses */
+        get: operations["BackofficeTutorsController_detail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/tutors/{tutorId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve (or reinstate) a tutor (T-AUTH-06) */
+        post: operations["BackofficeTutorsController_approve_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/tutors/{tutorId}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suspend a tutor
+         * @description Their courses and public profile leave the catalogue and they cannot submit or publish. Enrolled students keep access.
+         */
+        post: operations["BackofficeTutorsController_suspend_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/qualifications/{qualificationId}/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Verify or reject a qualification (T-QUA-07 badge) */
+        put: operations["BackofficeTutorsController_verifyQualification_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/course-submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Courses waiting for review, oldest first */
+        get: operations["BackofficeCoursesController_queue_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/courses/{courseId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A course with its checklist, curriculum and submission history */
+        get: operations["BackofficeCoursesController_detail_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/courses/{courseId}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve and publish, request changes, or reject (T-PUB-03)
+         * @description Only for a SUBMITTED course (409 otherwise). A comment is required unless approving. Approving re-checks the publish checklist (409 COURSE_NOT_READY).
+         */
+        post: operations["BackofficeCoursesController_decide_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/videos/{videoId}/playback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Watch a processed video while reviewing a course */
+        get: operations["BackofficeCoursesController_playback_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reviews, newest first; filter by hidden or course */
+        get: operations["BackofficeModerationController_reviews_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/reviews/{reviewId}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hide a review from everyone; the rating summary is recomputed */
+        post: operations["BackofficeModerationController_hide_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/reviews/{reviewId}/unhide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Show a hidden review again */
+        post: operations["BackofficeModerationController_unhide_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Problem reports from students, newest first */
+        get: operations["BackofficeModerationController_reports_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/reports/{reportId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change the status of a report */
+        patch: operations["BackofficeModerationController_setReportStatus_v1"];
+        trace?: never;
+    };
+    "/api/v1/backoffice/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pilot feedback (S-RAT-06), newest first; sender shown by role only */
+        get: operations["BackofficeModerationController_feedback_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/coming-soon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** "Coming soon" items in display order, hidden ones included */
+        get: operations["BackofficeContentController_comingSoon_v1"];
+        put?: never;
+        /** Add a "Coming soon" item (goes last) */
+        post: operations["BackofficeContentController_createComingSoon_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/coming-soon/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder "Coming soon" items (every id, new order) */
+        put: operations["BackofficeContentController_reorderComingSoon_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/coming-soon/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a "Coming soon" item */
+        delete: operations["BackofficeContentController_deleteComingSoon_v1"];
+        options?: never;
+        head?: never;
+        /** Edit, show or hide a "Coming soon" item */
+        patch: operations["BackofficeContentController_updateComingSoon_v1"];
+        trace?: never;
+    };
+    "/api/v1/backoffice/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Motivational quotes in display order, hidden ones included */
+        get: operations["BackofficeContentController_quotes_v1"];
+        put?: never;
+        /** Add a motivational quote (goes last) */
+        post: operations["BackofficeContentController_createQuote_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/quotes/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder motivational quotes (every id, new order) */
+        put: operations["BackofficeContentController_reorderQuotes_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backoffice/quotes/{quoteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a motivational quote */
+        delete: operations["BackofficeContentController_deleteQuote_v1"];
+        options?: never;
+        head?: never;
+        /** Edit, show or hide a motivational quote */
+        patch: operations["BackofficeContentController_updateQuote_v1"];
+        trace?: never;
+    };
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liveness and database connectivity */
+        get: operations["HealthController_check"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    ErrorResponseDto: {
-      /** @example 409 */
-      statusCode: number;
-      /** @example Conflict */
-      error: string;
-      /**
-       * @description Stable machine-readable code
-       * @example ENROLMENT_ALREADY_EXISTS
-       */
-      code: string;
-      /**
-       * @description Plain-language message
-       * @example You are already enrolled in this course.
-       */
-      message: string;
-      /** @description Field errors or extra context */
-      details?: Record<string, never>;
-      /** @example 3a5b4363-054d-4ddc-aa3c-568d55acb037 */
-      requestId: string;
-    };
-    InitiateVideoUploadDto: {
-      /** @example Lesson 3 - ගම්‍යතාව.mp4 */
-      fileName: string;
-      /**
-       * @description One of UPLOAD_ALLOWED_VIDEO_TYPES
-       * @example video/mp4
-       */
-      mimeType: string;
-      /**
-       * @description Exact file size in bytes
-       * @example 734003200
-       */
-      sizeBytes: number;
-      /** @description Duration read by the browser before uploading; used by the development stub */
-      durationSeconds?: number;
-    };
-    UploadedPartDto: {
-      partNumber: number;
-      etag: string;
-      sizeBytes: number;
-    };
-    UploadSessionDto: {
-      /** Format: uuid */
-      uploadId: string;
-      /** @example 42 */
-      videoId: string;
-      /** @enum {string} */
-      status: 'PENDING' | 'COMPLETED' | 'ABORTED';
-      fileName: string;
-      sizeBytes: number;
-      partSizeBytes: number;
-      partCount: number;
-      /** Format: date-time */
-      expiresAt: string;
-      /** @description Parts already received, to resume a paused upload (T-VID-03) */
-      uploadedParts: components['schemas']['UploadedPartDto'][];
-    };
-    PartUrlsRequestDto: {
-      /**
-       * @description Up to 100 part numbers
-       * @example [
-       *       1,
-       *       2,
-       *       3
-       *     ]
-       */
-      partNumbers: number[];
-    };
-    PartUrlDto: {
-      partNumber: number;
-      /** @description PUT the part body here; keep the ETag response header */
-      url: string;
-    };
-    PartUrlsDto: {
-      /** Format: date-time */
-      expiresAt: string;
-      parts: components['schemas']['PartUrlDto'][];
-    };
-    CompletedPartDto: {
-      partNumber: number;
-      /** @description ETag header returned by the part upload */
-      etag: string;
-    };
-    CompleteVideoUploadDto: {
-      /** @description Parts with their ETags. Omit to use the parts the storage has received. */
-      parts?: components['schemas']['CompletedPartDto'][];
-    };
-    VideoStatusDto: {
-      /** @example 42 */
-      id: string;
-      /** @enum {string} */
-      status: 'UPLOADING' | 'PROCESSING' | 'READY' | 'FAILED';
-      failureReason: string | null;
-      durationSeconds: number | null;
-      /**
-       * @example [
-       *       "360p",
-       *       "720p"
-       *     ]
-       */
-      qualities: string[];
-      thumbnailUrl: string | null;
-      fileName: string | null;
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    PlaybackDto: {
-      /**
-       * @description Video id
-       * @example 42
-       */
-      videoId: string;
-      /**
-       * @description Give this URL to hls.js (or the native player on Safari). No auth header needed.
-       * @example https://api.example.lk/api/v1/media/playback/eyJ.../master.m3u8
-       */
-      manifestUrl: string;
-      /**
-       * Format: date-time
-       * @description After this time, request a new playback URL
-       */
-      expiresAt: string;
-      durationSeconds: number | null;
-      /**
-       * @description Quality variants in the master playlist (S-PLY-13)
-       * @example [
-       *       "360p",
-       *       "720p"
-       *     ]
-       */
-      qualities: string[];
-      /** @description Poster image (signed URL) */
-      thumbnailUrl: string | null;
-    };
-    WebhookRenditionDto: {
-      /** @enum {string} */
-      quality: '360p' | '720p' | '1080p';
-      bitrateKbps: number;
-      /** @example videos/12/hls/720p/index.m3u8 */
-      playlistKey: string;
-    };
-    VideoWebhookDto: {
-      /**
-       * @description Our video id (or send jobId)
-       * @example 12
-       */
-      videoId?: string;
-      /** @description The provider's job or asset id */
-      jobId?: string;
-      /** @enum {string} */
-      status: 'PROCESSING' | 'READY' | 'FAILED';
-      /** @example videos/12/hls/master.m3u8 */
-      hlsManifestKey?: string;
-      durationSeconds?: number;
-      renditions?: components['schemas']['WebhookRenditionDto'][];
-      thumbnailKey?: string;
-      failureReason?: string;
-    };
-    StudentRegisterDto: {
-      /** @example කසුන් පෙරේරා */
-      fullName: string;
-      /**
-       * Format: email
-       * @description Email and/or mobile is required
-       * @example kasun@example.com
-       */
-      email?: string;
-      /**
-       * @description Sri Lankan mobile; stored as +947XXXXXXXX
-       * @example 0771234567
-       */
-      mobile?: string;
-      /** @description 8+ characters with a letter and a number */
-      password: string;
-      /**
-       * @description Requires districtId
-       * @example Ananda College
-       */
-      schoolName?: string;
-      /**
-       * @description From GET /public/districts
-       * @example 1
-       */
-      districtId?: number;
-      /** @example 2027 */
-      alYear?: number;
-      /**
-       * @default SI
-       * @enum {string}
-       */
-      preferredLanguage?: 'SI' | 'EN';
-      /**
-       * @description Stay logged in on this device (S-AUTH-05)
-       * @default false
-       */
-      rememberMe?: boolean;
-    };
-    MeResponseDto: {
-      /**
-       * @description User id (decimal string)
-       * @example 42
-       */
-      id: string;
-      /** @enum {string} */
-      role: 'STUDENT' | 'TUTOR' | 'ADMIN';
-      /** @enum {string} */
-      accountStatus: 'INVITED' | 'ACTIVE' | 'SUSPENDED';
-      /** @enum {string} */
-      preferredLanguage: 'SI' | 'EN';
-      /** @example සමන් පෙරේරා */
-      fullName?: string | null;
-      /** @description Tutors only */
-      displayName?: string | null;
-      /**
-       * @description Tutors only (T-AUTH-06)
-       * @enum {string|null}
-       */
-      tutorStatus?: 'PENDING' | 'APPROVED' | 'SUSPENDED' | null;
-      /** @description Only ever returned to the account owner */
-      email?: string | null;
-      /** @description Only ever returned to the account owner */
-      phone?: string | null;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    AuthResponseDto: {
-      /** @description Send as `Authorization: Bearer <token>` */
-      accessToken: string;
-      /**
-       * @example Bearer
-       * @enum {string}
-       */
-      tokenType: 'Bearer';
-      /**
-       * @description Access-token lifetime in seconds
-       * @example 900
-       */
-      expiresIn: number;
-      /** @description Device session id (the `sid` claim) */
-      sessionId: string;
-      /**
-       * Format: date-time
-       * @description When the refresh token expires unless rotated
-       */
-      refreshTokenExpiresAt: string;
-      /** @description Only for `X-Client-Type: mobile`; browsers get an httpOnly cookie */
-      refreshToken?: string;
-      user: components['schemas']['MeResponseDto'];
-    };
-    StudentLoginDto: {
-      /**
-       * @description Email address or Sri Lankan mobile number
-       * @example 0771234567
-       */
-      identifier: string;
-      password: string;
-      /**
-       * @description Stay logged in: 30-day session instead of 1 day
-       * @default false
-       */
-      rememberMe?: boolean;
-    };
-    EmailLoginDto: {
-      /**
-       * Format: email
-       * @example tutor@example.com
-       */
-      email: string;
-      password: string;
-      /** @default false */
-      rememberMe?: boolean;
-    };
-    AcceptInviteDto: {
-      /** @description Token from the invitation link */
-      token: string;
-      /** @example නිමල් සිල්වා */
-      fullName: string;
-      /**
-       * @description Shown to students; defaults to full name
-       * @example Nimal Sir
-       */
-      displayName?: string;
-      password: string;
-      /** @default false */
-      rememberMe?: boolean;
-    };
-    RefreshTokenBodyDto: {
-      /** @description Mobile clients only; browsers use the httpOnly cookie */
-      refreshToken?: string;
-    };
-    MessageResponseDto: {
-      /** @example If an account exists, we have sent reset instructions. */
-      message: string;
-    };
-    ForgotPasswordDto: {
-      /**
-       * @description Email address or Sri Lankan mobile number
-       * @example kasun@example.com
-       */
-      identifier: string;
-    };
-    ResetPasswordDto: {
-      /** @description Token from the reset link */
-      token?: string;
-      /**
-       * @description With `code`
-       * @example 0771234567
-       */
-      identifier?: string;
-      /**
-       * @description 6-digit code sent by SMS
-       * @example 482913
-       */
-      code?: string;
-      newPassword: string;
-    };
-    ChangePasswordDto: {
-      currentPassword: string;
-      newPassword: string;
-    };
-    DeleteAccountDto: {
-      password: string;
-      /**
-       * @description Must be exactly DELETE
-       * @example DELETE
-       */
-      confirmation: string;
-    };
-    SubjectDto: {
-      /** @example 1 */
-      id: number;
-      /** @example PHY */
-      code: string;
-      /** @example භෞතික විද්‍යාව */
-      nameSi: string;
-      /** @example Physics */
-      nameEn: string;
-      /** @enum {string} */
-      stream: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-    };
-    SyllabusSubunitDto: {
-      id: number;
-      /** @example 3.2 */
-      code: string;
-      titleSi: string;
-      titleEn: string | null;
-    };
-    SyllabusUnitDto: {
-      id: number;
-      /** @example 3 */
-      unitNumber: number;
-      titleSi: string;
-      titleEn: string | null;
-      subunits: components['schemas']['SyllabusSubunitDto'][];
-    };
-    DistrictDto: {
-      /** @example 1 */
-      id: number;
-      /** @example Colombo */
-      nameEn: string;
-      /** @example කොළඹ */
-      nameSi: string;
-    };
-    SchoolDto: {
-      id: number;
-      /** @example Ananda College */
-      name: string;
-      districtId: number;
-    };
-    PageMetaDto: {
-      page: number;
-      pageSize: number;
-      total: number;
-      totalPages: number;
-    };
-    TutorRefDto: {
-      /** @example 42 */
-      id: string;
-      /** @example Saman Sir */
-      displayName: string;
-      photoUrl: string | null;
-    };
-    CourseCardDto: {
-      /** @example 42 */
-      id: string;
-      /** @example mechanics-2027 */
-      slug: string;
-      title: string;
-      shortDescription: string | null;
-      /** @description Signed URL */
-      thumbnailUrl: string | null;
-      /** @enum {string} */
-      medium: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /** @example 2027 */
-      targetExamYear: number | null;
-      /** Format: date-time */
-      publishedAt: string | null;
-      subject: components['schemas']['SubjectDto'];
-      tutor: components['schemas']['TutorRefDto'];
-      /**
-       * @description 0 when there are no ratings
-       * @example 4.6
-       */
-      averageRating: number;
-      /** @example 25 */
-      ratingCount: number;
-      /**
-       * @description Lessons students can open
-       * @example 42
-       */
-      lessonCount: number;
-      /** @example 36000 */
-      totalDurationSeconds: number;
-    };
-    PublicQualificationDto: {
-      /** @example 42 */
-      id: string;
-      /** @enum {string} */
-      qualificationType: 'DEGREE' | 'DIPLOMA' | 'CERTIFICATE' | 'OTHER';
-      title: string;
-      institution: string;
-      fieldOfStudy: string | null;
-      startYear: number;
-      endYear: number | null;
-      isCurrentlyStudying: boolean;
-      /** @description Checked by the team (T-QUA-07) */
-      isVerified: boolean;
-    };
-    CourseTutorDto: {
-      /** @example 42 */
-      id: string;
-      /** @example Saman Sir */
-      displayName: string;
-      photoUrl: string | null;
-      bio: string | null;
-      teachingExperienceYears: number | null;
-      /** @description At least one verified qualification */
-      isVerified: boolean;
-      qualifications: components['schemas']['PublicQualificationDto'][];
-    };
-    SyllabusLabelDto: {
-      id: number;
-      /** @example 3.2 */
-      code: string;
-      titleSi: string;
-      titleEn: string | null;
-    };
-    OutlineLessonDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      durationSeconds: number | null;
-      /** @description Has a playable video */
-      hasVideo: boolean;
-      /** @description Watchable without enrolling (T-STR-07) */
-      isFreePreview: boolean;
-      /** @description Locked until the student enrols (S-CRS-04) */
-      isLocked: boolean;
-    };
-    OutlineSubunitDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-      lessons: components['schemas']['OutlineLessonDto'][];
-    };
-    OutlineUnitDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      syllabusUnit: components['schemas']['SyllabusLabelDto'] | null;
-      subunits: components['schemas']['OutlineSubunitDto'][];
-    };
-    CourseQuizSummaryDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      /** @description Must be passed to complete the course */
-      isRequired: boolean;
-      questionCount: number;
-      /**
-       * @description Set for quizzes attached to a lesson
-       * @example 42
-       */
-      lessonId?: string | null;
-    };
-    RatingBucketDto: {
-      stars: number;
-      count: number;
-    };
-    RatingSummaryDto: {
-      /** @example 4.6 */
-      average: number;
-      /** @example 25 */
-      count: number;
-      /** @description 5 stars first */
-      distribution: components['schemas']['RatingBucketDto'][];
-    };
-    CourseDetailDto: {
-      /** @example 42 */
-      id: string;
-      slug: string;
-      title: string;
-      shortDescription: string | null;
-      fullDescription: string | null;
-      thumbnailUrl: string | null;
-      /**
-       * @description UNPUBLISHED is only ever shown to students already enrolled
-       * @enum {string}
-       */
-      status: 'PUBLISHED' | 'UNPUBLISHED';
-      subject: components['schemas']['SubjectDto'];
-      /** @enum {string} */
-      medium: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /** @enum {string} */
-      targetStream: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-      /** @description Target exam year */
-      targetExamYear: number | null;
-      /** Format: date-time */
-      publishedAt: string | null;
-      learningOutcomes: string[];
-      lessonCount: number;
-      totalDurationSeconds: number;
-      /** @description Preview video (S-CRS-02) */
-      previewVideo: components['schemas']['PlaybackDto'] | null;
-      tutor: components['schemas']['CourseTutorDto'];
-      /** @description Ready lessons only (S-CRS-04) */
-      outline: components['schemas']['OutlineUnitDto'][];
-      quizzes: components['schemas']['CourseQuizSummaryDto'][];
-      rating: components['schemas']['RatingSummaryDto'];
-      /** @description The signed-in student is enrolled (false for visitors) */
-      isEnrolled: boolean;
-    };
-    PublicReviewReplyDto: {
-      body: string;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    PublicReviewDto: {
-      /** @example 42 */
-      id: string;
-      rating: number;
-      comment: string | null;
-      /**
-       * @description First name and initial only: many students are minors
-       * @example Kasun P.
-       */
-      reviewerName: string;
-      /** Format: date-time */
-      createdAt: string;
-      isEdited: boolean;
-      /** @description Tutor's reply (T-INS-07) */
-      reply: components['schemas']['PublicReviewReplyDto'] | null;
-    };
-    ComingSoonItemDto: {
-      id: number;
-      title: string;
-      description: string | null;
-      /**
-       * @description YYYY-MM-DD
-       * @example 2027-03-01
-       */
-      expectedLaunch: string | null;
-      subject: components['schemas']['SubjectDto'] | null;
-    };
-    QuoteDto: {
-      id: number;
-      quoteText: string | null;
-      attribution: string | null;
-      /** @description Signed URL */
-      imageUrl: string | null;
-    };
-    SocialLinkDto: {
-      /** @enum {string} */
-      platform: 'WEBSITE' | 'FACEBOOK' | 'YOUTUBE' | 'LINKEDIN' | 'OTHER';
-      url: string;
-    };
-    AchievementDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      description: string | null;
-      achievedYear: number | null;
-    };
-    TutorPublicProfileDto: {
-      /** @example 42 */
-      id: string;
-      displayName: string;
-      bio: string | null;
-      teachingExperienceYears: number | null;
-      teachingExperience: string | null;
-      photoUrl: string | null;
-      isVerified: boolean;
-      subjects: components['schemas']['SubjectDto'][];
-      socialLinks: components['schemas']['SocialLinkDto'][];
-      qualifications: components['schemas']['PublicQualificationDto'][];
-      achievements: components['schemas']['AchievementDto'][];
-      courses: components['schemas']['CourseCardDto'][];
-    };
-    StudentProfileDto: {
-      /** @example 42 */
-      id: string;
-      /** @example කසුන් පෙරේරා */
-      fullName: string;
-      /** @description Owner only */
-      email?: string | null;
-      /** @description Owner only */
-      phone?: string | null;
-      /**
-       * @description App language (S-PRO-04)
-       * @enum {string}
-       */
-      preferredLanguage: 'SI' | 'EN';
-      school: components['schemas']['SchoolDto'] | null;
-      district: components['schemas']['DistrictDto'] | null;
-      /** @example 2027 */
-      alYear: number | null;
-      /** @enum {string} */
-      medium: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /** @enum {string} */
-      stream: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-      /** @description Signed URL (S-PRO-03) */
-      photoUrl: string | null;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    UpdateStudentProfileDto: {
-      fullName?: string;
-      /** @description School name; needs a district (sent now or already saved) */
-      schoolName?: string | null;
-      /** @description From GET /public/districts */
-      districtId?: number | null;
-      alYear?: number | null;
-      /** @enum {string} */
-      medium?: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /** @enum {string} */
-      stream?: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-      /**
-       * @description S-PRO-04
-       * @enum {string}
-       */
-      preferredLanguage?: 'SI' | 'EN';
-    };
-    EnrolmentDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      courseId: string;
-      /** @enum {string} */
-      status: 'ACTIVE' | 'UNENROLLED';
-      /** Format: date-time */
-      enrolledAt: string;
-      /** Format: date-time */
-      unenrolledAt: string | null;
-      /** Format: date-time */
-      completedAt: string | null;
-    };
-    ContinueLearningItemDto: {
-      /** @example 42 */
-      courseId: string;
-      courseTitle: string;
-      courseSlug: string;
-      thumbnailUrl: string | null;
-      /** @example 42 */
-      lessonId: string;
-      lessonTitle: string;
-      resumePositionSeconds: number;
-      durationSeconds: number | null;
-      progressPercent: number;
-    };
-    ContinueLearningDto: {
-      /** @description null: nothing to resume */
-      item: components['schemas']['ContinueLearningItemDto'] | null;
-    };
-    MyCourseDto: {
-      course: components['schemas']['CourseCardDto'];
-      /** @enum {string} */
-      status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
-      progressPercent: number;
-      lessonsCompleted: number;
-      lessonsTotal: number;
-      /** Format: date-time */
-      enrolledAt: string;
-      /** Format: date-time */
-      completedAt: string | null;
-      /** Format: date-time */
-      lastActivityAt: string | null;
-      /** @description The tutor unpublished the course; enrolled students keep access (DESIGN A8) */
-      isUnpublished: boolean;
-    };
-    UnitProgressDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      lessonsCompleted: number;
-      lessonsTotal: number;
-    };
-    QuizResultDto: {
-      /** @example 42 */
-      quizId: string;
-      title: string;
-      isRequired: boolean;
-      /**
-       * @description Set for quizzes attached to a lesson
-       * @example 42
-       */
-      lessonId?: string | null;
-      questionCount: number;
-      /** @enum {string} */
-      status: 'NOT_ATTEMPTED' | 'IN_PROGRESS' | 'PASSED' | 'FAILED';
-      attemptCount: number;
-      bestScorePercent: number | null;
-      lastScorePercent: number | null;
-      /** Format: date-time */
-      lastAttemptAt: string | null;
-    };
-    CourseProgressDto: {
-      /** @example 42 */
-      courseId: string;
-      title: string;
-      /** @enum {string} */
-      status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
-      progressPercent: number;
-      lessonsCompleted: number;
-      lessonsTotal: number;
-      requiredQuizzesPassed: number;
-      requiredQuizzesTotal: number;
-      /**
-       * Format: date-time
-       * @description Set once the course is completed
-       */
-      completedAt: string | null;
-      units: components['schemas']['UnitProgressDto'][];
-      quizzes: components['schemas']['QuizResultDto'][];
-    };
-    WeakAreaLessonDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-    };
-    WeakAreaDto: {
-      /**
-       * @description Course subunit id
-       * @example 42
-       */
-      subunitId: string;
-      subunitTitle: string;
-      unitTitle: string;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-      /** @description Questions still answered wrongly in the latest attempt */
-      wrongAnswerCount: number;
-      /** @description Lessons to revise */
-      lessons: components['schemas']['WeakAreaLessonDto'][];
-    };
-    WeakAreasDto: {
-      /** @description Most wrong answers first */
-      areas: components['schemas']['WeakAreaDto'][];
-      /** @description Wrong answers on questions not linked to any lesson */
-      unlinkedWrongAnswerCount: number;
-      /** @description Submitted attempts the analysis is based on */
-      submittedAttempts: number;
-    };
-    StudyDayDto: {
-      /** @example 2026-12-08 */
-      date: string;
-      seconds: number;
-    };
-    StudyStreakDto: {
-      currentStreakDays: number;
-      longestStreakDays: number;
-      todaySeconds: number;
-      last7DaysSeconds: number;
-      /** @description Days with activity in the last 30 days */
-      days: components['schemas']['StudyDayDto'][];
-    };
-    PlayerLessonItemDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      durationSeconds: number | null;
-      hasVideo: boolean;
-      /** @enum {string} */
-      status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
-      resumePositionSeconds: number;
-    };
-    PlayerSubunitDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-      lessons: components['schemas']['PlayerLessonItemDto'][];
-    };
-    PlayerUnitDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      syllabusUnit: components['schemas']['SyllabusLabelDto'] | null;
-      subunits: components['schemas']['PlayerSubunitDto'][];
-    };
-    CourseOutlineDto: {
-      /** @example 42 */
-      courseId: string;
-      title: string;
-      /** @enum {string} */
-      courseStatus: 'PUBLISHED' | 'UNPUBLISHED';
-      progressPercent: number;
-      lessonsCompleted: number;
-      lessonsTotal: number;
-      /** Format: date-time */
-      completedAt: string | null;
-      /**
-       * @description Lesson to open first: the last one opened, else the first lesson
-       * @example 42
-       */
-      currentLessonId?: string | null;
-      units: components['schemas']['PlayerUnitDto'][];
-      quizzes: components['schemas']['QuizResultDto'][];
-    };
-    LessonCourseRefDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      slug: string;
-    };
-    LessonPlaceDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-    };
-    LessonVideoDto: {
-      /** @example 42 */
-      id: string;
-      durationSeconds: number | null;
-      /**
-       * @example [
-       *       "360p",
-       *       "720p"
-       *     ]
-       */
-      qualities: string[];
-      thumbnailUrl: string | null;
-    };
-    ChapterDto: {
-      /** @example 42 */
-      id: string;
-      startSeconds: number;
-      title: string;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-    };
-    PastPaperQuestionDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 2019 */
-      paperYear: number;
-      /** @example 12 */
-      questionNumber: number;
-      questionText: string | null;
-      /** @description Signed URL */
-      imageUrl: string | null;
-      /** @description Jump to the explanation in the video */
-      chapterStartSeconds: number | null;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-    };
-    QuestionDocumentDto: {
-      fileName: string;
-      /** @description Signed download URL (5 minutes) */
-      downloadUrl: string;
-    };
-    AttachmentDto: {
-      /** @example 42 */
-      id: string;
-      displayName: string;
-      /** @enum {string} */
-      kind: 'QUESTION_DOCUMENT' | 'NOTES' | 'FORMULA_SHEET' | 'OTHER';
-      /** @example application/pdf */
-      mimeType: string;
-      sizeBytes: number;
-      /** @description Signed download URL (5 minutes) */
-      downloadUrl: string;
-    };
-    LessonQuizDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      isRequired: boolean;
-      questionCount: number;
-    };
-    LessonProgressDto: {
-      /** @example 42 */
-      lessonId: string;
-      /** @enum {string} */
-      status: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
-      resumePositionSeconds: number;
-      furthestPositionSeconds: number;
-      /** Format: date-time */
-      completedAt: string | null;
-      /** @enum {string|null} */
-      completionMethod: 'MANUAL' | 'AUTO_WATCH' | null;
-      /** @description The whole course is completed */
-      courseCompleted: boolean;
-    };
-    LessonDetailDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      description: string | null;
-      course: components['schemas']['LessonCourseRefDto'];
-      unit: components['schemas']['LessonPlaceDto'];
-      subunit: components['schemas']['LessonPlaceDto'];
-      /** @description Syllabus unit and subunit labels, inherited from the course structure (S-PLY-03) */
-      syllabusLabels: components['schemas']['SyllabusLabelDto'][];
-      /** @description null when the lesson has no ready video; play it via the playback endpoint */
-      video: components['schemas']['LessonVideoDto'] | null;
-      chapters: components['schemas']['ChapterDto'][];
-      /**
-       * @description Lesson setting, else the course setting
-       * @enum {string}
-       */
-      ppqDisplayMode: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH';
-      /** @description Empty in DOCUMENT mode */
-      pastPaperQuestions: components['schemas']['PastPaperQuestionDto'][];
-      /** @description Series question PDF (DOCUMENT and BOTH modes) */
-      questionDocument: components['schemas']['QuestionDocumentDto'] | null;
-      attachments: components['schemas']['AttachmentDto'][];
-      quizzes: components['schemas']['LessonQuizDto'][];
-      /** @example 42 */
-      previousLessonId?: string | null;
-      /** @example 42 */
-      nextLessonId?: string | null;
-      progress: components['schemas']['LessonProgressDto'];
-    };
-    ProgressHeartbeatDto: {
-      /**
-       * @description Current playback position
-       * @example 754
-       */
-      positionSeconds: number;
-      /**
-       * @description Seconds actually watched since the previous heartbeat (study time, S-DASH-05)
-       * @example 30
-       */
-      watchedSeconds: number;
-    };
-    NoteDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      lessonId: string;
-      body: string;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    SaveNoteDto: {
-      /** @example v = u + at: check the sign of a */
-      body: string;
-    };
-    TutorQuizSummaryDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      /** @example 42 */
-      courseId?: string | null;
-      /**
-       * @description Set for practice quizzes on a lesson (T-QZ-10)
-       * @example 42
-       */
-      lessonId?: string | null;
-      /** @enum {string} */
-      status: 'DRAFT' | 'PUBLISHED';
-      isRequired: boolean;
-      passMarkPercent: number;
-      questionCount: number;
-      attemptCount: number;
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    CreateQuizDto: {
-      /** @example Unit 1 end-of-series quiz */
-      title: string;
-      instructions?: string | null;
-      /**
-       * @description Default from QUIZ_DEFAULT_PASS_MARK
-       * @example 80
-       */
-      passMarkPercent?: number;
-      /**
-       * @description Must be passed to complete the course. Course-level quizzes only.
-       * @default false
-       */
-      isRequired?: boolean;
-      /** @default false */
-      shuffleQuestions?: boolean;
-      /** @default false */
-      shuffleOptions?: boolean;
-      /** @description S-QZ-13 */
-      timeLimitSeconds?: number | null;
-    };
-    SuggestedLessonDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-    };
-    TutorQuizOptionDto: {
-      /** @example 42 */
-      id: string;
-      position: number;
-      optionText: string | null;
-      imageUrl: string | null;
-      isCorrect: boolean;
-    };
-    TutorQuizQuestionDto: {
-      /** @example 42 */
-      id: string;
-      position: number;
-      questionText: string | null;
-      imageUrl: string | null;
-      explanation: string | null;
-      reviewLesson: components['schemas']['SuggestedLessonDto'] | null;
-      options: components['schemas']['TutorQuizOptionDto'][];
-      /** @description Times students answered it. When > 0, options can no longer be restructured. */
-      answerCount: number;
-    };
-    TutorQuizDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      /** @example 42 */
-      courseId?: string | null;
-      /**
-       * @description Set for practice quizzes on a lesson (T-QZ-10)
-       * @example 42
-       */
-      lessonId?: string | null;
-      /** @enum {string} */
-      status: 'DRAFT' | 'PUBLISHED';
-      isRequired: boolean;
-      passMarkPercent: number;
-      questionCount: number;
-      attemptCount: number;
-      /** Format: date-time */
-      updatedAt: string;
-      instructions: string | null;
-      shuffleQuestions: boolean;
-      shuffleOptions: boolean;
-      timeLimitSeconds: number | null;
-      questions: components['schemas']['TutorQuizQuestionDto'][];
-    };
-    UpdateQuizDto: {
-      title?: string;
-      instructions?: string | null;
-      passMarkPercent?: number;
-      isRequired?: boolean;
-      shuffleQuestions?: boolean;
-      shuffleOptions?: boolean;
-      timeLimitSeconds?: number | null;
-    };
-    StudentQuizOptionDto: {
-      /** @example 42 */
-      id: string;
-      /** @description May contain LaTeX (T-QZ-08) */
-      optionText: string | null;
-      imageUrl: string | null;
-    };
-    StudentQuizQuestionDto: {
-      /** @example 42 */
-      id: string;
-      /** @description Number shown to the student (shuffled order) */
-      number: number;
-      /** @description May contain LaTeX (T-QZ-08) */
-      questionText: string | null;
-      imageUrl: string | null;
-      options: components['schemas']['StudentQuizOptionDto'][];
-      /**
-       * @description Saved answer (autosave, S-QZ-03)
-       * @example 42
-       */
-      selectedOptionId?: string | null;
-    };
-    QuizPreviewDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      instructions: string | null;
-      passMarkPercent: number;
-      timeLimitSeconds: number | null;
-      questions: components['schemas']['StudentQuizQuestionDto'][];
-    };
-    QuizOptionInputDto: {
-      /** @description Existing option id (keep it when only fixing text of an answered question) */
-      id?: string;
-      /** @example $v = u + at$ */
-      optionText: string;
-      isCorrect: boolean;
-    };
-    QuizQuestionInputDto: {
-      /** @description Text with optional LaTeX */
-      questionText: string;
-      explanation?: string | null;
-      /** @description Lesson to revise when answered wrongly */
-      reviewLessonId?: string | null;
-      options: components['schemas']['QuizOptionInputDto'][];
-    };
-    ReorderDto: {
-      /**
-       * @description All ids, new order
-       * @example [
-       *       "12",
-       *       "10",
-       *       "11"
-       *     ]
-       */
-      orderedIds: string[];
-    };
-    QuizImportResultDto: {
-      importedCount: number;
-      quiz: components['schemas']['TutorQuizDto'];
-    };
-    UpdateQuizQuestionDto: {
-      questionText?: string;
-      explanation?: string | null;
-      reviewLessonId?: string | null;
-      options?: components['schemas']['QuizOptionInputDto'][];
-    };
-    QuizOverviewDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      instructions: string | null;
-      /** @example 42 */
-      courseId?: string | null;
-      /** @example 42 */
-      lessonId?: string | null;
-      /** @description Required for course completion */
-      isRequired: boolean;
-      /** @example 80 */
-      passMarkPercent: number;
-      questionCount: number;
-      /** @description S-QZ-13 */
-      timeLimitSeconds: number | null;
-      /** @enum {string} */
-      status: 'NOT_ATTEMPTED' | 'IN_PROGRESS' | 'PASSED' | 'FAILED';
-      attemptCount: number;
-      bestScorePercent: number | null;
-      /**
-       * @description Resume this attempt instead of starting a new one
-       * @example 42
-       */
-      openAttemptId?: string | null;
-    };
-    AttemptDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      quizId: string;
-      quizTitle: string;
-      attemptNumber: number;
-      /** Format: date-time */
-      startedAt: string;
-      /** Format: date-time */
-      deadlineAt: string | null;
-      /** @description Seconds left; null without a time limit */
-      remainingSeconds: number | null;
-      passMarkPercent: number;
-      answeredCount: number;
-      questions: components['schemas']['StudentQuizQuestionDto'][];
-    };
-    AttemptHistoryItemDto: {
-      /** @example 42 */
-      id: string;
-      attemptNumber: number;
-      /** Format: date-time */
-      startedAt: string;
-      /** Format: date-time */
-      submittedAt: string | null;
-      scorePercent: number | null;
-      passed: boolean | null;
-      isOpen: boolean;
-    };
-    SaveAnswerDto: {
-      /**
-       * @description Chosen option id; null clears the answer
-       * @example 57
-       */
-      selectedOptionId: string | null;
-    };
-    SavedAnswerDto: {
-      /** @example 42 */
-      questionId: string;
-      /** @example 42 */
-      selectedOptionId?: string | null;
-      /** Format: date-time */
-      answeredAt: string | null;
-      answeredCount: number;
-      remainingSeconds: number | null;
-    };
-    AttemptResultDto: {
-      /** @example 42 */
-      attemptId: string;
-      /** @example 42 */
-      quizId: string;
-      attemptNumber: number;
-      /** Format: date-time */
-      submittedAt: string;
-      questionCount: number;
-      correctCount: number;
-      /** @example 85 */
-      scorePercent: number;
-      /** @example 80 */
-      passMarkPercent: number;
-      passed: boolean;
-      /** @description The course is now (or was already) completed */
-      courseCompleted: boolean;
-      /** @description Lessons to revise, from wrongly answered questions (S-QZ-08); empty when passed */
-      suggestedLessons: components['schemas']['SuggestedLessonDto'][];
-    };
-    ReviewOptionDto: {
-      /** @example 42 */
-      id: string;
-      optionText: string | null;
-      imageUrl: string | null;
-      isCorrect: boolean;
-      isSelected: boolean;
-    };
-    ReviewQuestionDto: {
-      /** @example 42 */
-      id: string;
-      number: number;
-      questionText: string | null;
-      imageUrl: string | null;
-      options: components['schemas']['ReviewOptionDto'][];
-      /** @example 42 */
-      selectedOptionId?: string | null;
-      isCorrect: boolean;
-      explanation: string | null;
-      reviewLesson: components['schemas']['SuggestedLessonDto'] | null;
-    };
-    AttemptReviewDto: {
-      result: components['schemas']['AttemptResultDto'];
-      questions: components['schemas']['ReviewQuestionDto'][];
-    };
-    MyReviewDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      courseId: string;
-      rating: number;
-      comment: string | null;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      updatedAt: string;
-      /** @description Hidden by moderation; not shown publicly or counted */
-      isHidden: boolean;
-      reply: components['schemas']['PublicReviewReplyDto'] | null;
-    };
-    MyReviewStateDto: {
-      /** @description May write a review now */
-      canReview: boolean;
-      /** @description Why not, when canReview is false */
-      reason: string | null;
-      review: components['schemas']['MyReviewDto'] | null;
-    };
-    CreateReviewDto: {
-      /** @example 5 */
-      rating: number;
-      comment?: string | null;
-    };
-    UpdateReviewDto: {
-      rating?: number;
-      comment?: string | null;
-    };
-    CreateProblemReportDto: {
-      /** @example 42 */
-      lessonId?: string;
-      quizQuestionId?: string;
-      pastPaperQuestionId?: string;
-      /** @enum {string} */
-      category: 'WRONG_ANSWER' | 'VIDEO_ISSUE' | 'CONTENT_ERROR' | 'OTHER';
-      /** @example The answer marked correct for Q3 looks wrong. */
-      description: string;
-    };
-    ProblemReportDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      lessonId?: string | null;
-      /** @example 42 */
-      quizQuestionId?: string | null;
-      /** @example 42 */
-      pastPaperQuestionId?: string | null;
-      /** @enum {string} */
-      category: 'WRONG_ANSWER' | 'VIDEO_ISSUE' | 'CONTENT_ERROR' | 'OTHER';
-      description: string;
-      /** @enum {string} */
-      status: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DISMISSED';
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      resolvedAt: string | null;
-    };
-    CreateFeedbackDto: {
-      rating?: number | null;
-      message: string;
-      /**
-       * @description Screen it was sent from
-       * @example player/lesson
-       */
-      pageContext?: string | null;
-    };
-    FeedbackReceiptDto: {
-      /** @example 42 */
-      id: string;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    TutorProfileDto: {
-      /** @example 42 */
-      id: string;
-      /** @description Login e-mail (owner only) */
-      email: string;
-      fullName: string;
-      displayName: string;
-      bio: string | null;
-      teachingExperienceYears: number | null;
-      teachingExperience: string | null;
-      /** @description Owner only */
-      contactEmail: string | null;
-      photoUrl: string | null;
-      /**
-       * @description T-AUTH-06
-       * @enum {string}
-       */
-      approvalStatus: 'PENDING' | 'APPROVED' | 'SUSPENDED';
-      /** Format: date-time */
-      approvedAt: string | null;
-      subjects: components['schemas']['SubjectDto'][];
-      socialLinks: components['schemas']['SocialLinkDto'][];
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    SocialLinkInputDto: {
-      /** @enum {string} */
-      platform: 'WEBSITE' | 'FACEBOOK' | 'YOUTUBE' | 'LINKEDIN' | 'OTHER';
-      /** @example https://www.youtube.com/@samansir */
-      url: string;
-    };
-    UpdateTutorProfileDto: {
-      /** @example සමන් කුමාර */
-      fullName?: string;
-      /**
-       * @description Name shown to students
-       * @example සමන් සර්
-       */
-      displayName?: string;
-      bio?: string | null;
-      teachingExperienceYears?: number | null;
-      /** @description Schools, institutes, results */
-      teachingExperience?: string | null;
-      /**
-       * Format: email
-       * @description Public contact e-mail for students; not the login e-mail
-       */
-      contactEmail?: string | null;
-      /** @description Subjects taught; replaces the list */
-      subjectIds?: number[];
-      /** @description One per platform; replaces the list */
-      socialLinks?: components['schemas']['SocialLinkInputDto'][];
-    };
-    QualificationDocumentDto: {
-      /** @example 42 */
-      id: string;
-      fileName: string;
-      mimeType: string;
-      sizeBytes: number;
-      /** Format: date-time */
-      uploadedAt: string;
-      /** @description Short-lived download link */
-      downloadUrl: string;
-    };
-    QualificationDto: {
-      /** @example 42 */
-      id: string;
-      /** @enum {string} */
-      qualificationType: 'DEGREE' | 'DIPLOMA' | 'CERTIFICATE' | 'OTHER';
-      title: string;
-      institution: string;
-      fieldOfStudy: string | null;
-      startYear: number;
-      endYear: number | null;
-      isCurrentlyStudying: boolean;
-      description: string | null;
-      /** @description 1-based display order (T-QUA-05) */
-      position: number;
-      /**
-       * @description Verified badge when VERIFIED (T-QUA-07)
-       * @enum {string}
-       */
-      verificationStatus: 'UNVERIFIED' | 'PENDING' | 'VERIFIED' | 'REJECTED';
-      /** Format: date-time */
-      verifiedAt: string | null;
-      documents: components['schemas']['QualificationDocumentDto'][];
-    };
-    CreateQualificationDto: {
-      /** @enum {string} */
-      qualificationType: 'DEGREE' | 'DIPLOMA' | 'CERTIFICATE' | 'OTHER';
-      /** @example BSc (Hons) in Physics */
-      title: string;
-      /** @example University of Colombo */
-      institution: string;
-      fieldOfStudy?: string | null;
-      /** @example 2012 */
-      startYear: number;
-      /**
-       * @description Empty while currently studying
-       * @example 2016
-       */
-      endYear?: number | null;
-      /** @default false */
-      isCurrentlyStudying?: boolean;
-      description?: string | null;
-    };
-    UpdateQualificationDto: {
-      /** @enum {string} */
-      qualificationType?: 'DEGREE' | 'DIPLOMA' | 'CERTIFICATE' | 'OTHER';
-      title?: string;
-      institution?: string;
-      fieldOfStudy?: string | null;
-      startYear?: number;
-      endYear?: number | null;
-      isCurrentlyStudying?: boolean;
-      description?: string | null;
-    };
-    TutorAchievementDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      description: string | null;
-      achievedYear: number | null;
-      position: number;
-    };
-    SaveAchievementDto: {
-      /** @example Island 3rd in A/L Physics (students), 2023 */
-      title: string;
-      description?: string | null;
-      /** @example 2023 */
-      achievedYear?: number | null;
-    };
-    UpdateAchievementDto: {
-      title?: string;
-      description?: string | null;
-      achievedYear?: number | null;
-    };
-    TutorCourseSummaryDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      slug: string;
-      /** @enum {string} */
-      status: 'DRAFT' | 'SUBMITTED' | 'CHANGES_REQUESTED' | 'PUBLISHED' | 'UNPUBLISHED';
-      /** @description Unpublished with structural changes: needs a new review */
-      requiresReview: boolean;
-      subject: components['schemas']['SubjectDto'];
-      thumbnailUrl: string | null;
-      /** @description Active enrolments */
-      enrolmentCount: number;
-      averageRating: number;
-      ratingCount: number;
-      lessonCount: number;
-      /** Format: date-time */
-      publishedAt: string | null;
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    CreateCourseDto: {
-      /** @example යාන්ත්‍ර විද්‍යාව - 2027 Theory */
-      title: string;
-      /** @example 2 */
-      subjectId: number;
-      shortDescription?: string | null;
-      fullDescription?: string | null;
-      /** @example 2027 */
-      targetExamYear?: number | null;
-      /**
-       * @default PHYSICAL_SCIENCE
-       * @enum {string}
-       */
-      targetStream?: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-      /**
-       * @default SINHALA
-       * @enum {string}
-       */
-      medium?: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /**
-       * @description T-PPQ-01
-       * @default BOTH
-       * @enum {string}
-       */
-      ppqDisplayMode?: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH';
-      /** @description In display order */
-      learningOutcomes?: string[];
-    };
-    CourseFileDto: {
-      fileName: string;
-      /** @description Short-lived download link */
-      downloadUrl: string;
-    };
-    CourseSubmissionDto: {
-      /** @example 42 */
-      id: string;
-      /** Format: date-time */
-      submittedAt: string;
-      /** @enum {string|null} */
-      decision: 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED' | null;
-      /** @description The team's comment */
-      reviewerComment: string | null;
-      /** Format: date-time */
-      decidedAt: string | null;
-    };
-    TutorCourseDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      slug: string;
-      /** @enum {string} */
-      status: 'DRAFT' | 'SUBMITTED' | 'CHANGES_REQUESTED' | 'PUBLISHED' | 'UNPUBLISHED';
-      /** @description Unpublished with structural changes: needs a new review */
-      requiresReview: boolean;
-      subject: components['schemas']['SubjectDto'];
-      thumbnailUrl: string | null;
-      /** @description Active enrolments */
-      enrolmentCount: number;
-      averageRating: number;
-      ratingCount: number;
-      lessonCount: number;
-      /** Format: date-time */
-      publishedAt: string | null;
-      /** Format: date-time */
-      updatedAt: string;
-      shortDescription: string | null;
-      fullDescription: string | null;
-      targetExamYear: number | null;
-      /** @enum {string} */
-      targetStream: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-      /** @enum {string} */
-      medium: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /** @enum {string} */
-      ppqDisplayMode: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH';
-      learningOutcomes: string[];
-      /** @description T-CRS-05 */
-      previewVideo: components['schemas']['VideoStatusDto'] | null;
-      /** @description Series question PDF (T-VID-08) */
-      questionDocument: components['schemas']['CourseFileDto'] | null;
-      latestSubmission: components['schemas']['CourseSubmissionDto'] | null;
-      /** @description Can be deleted (never published, T-CRS-03) */
-      canDelete: boolean;
-    };
-    UpdateCourseDto: {
-      title?: string;
-      subjectId?: number;
-      shortDescription?: string | null;
-      fullDescription?: string | null;
-      targetExamYear?: number | null;
-      /** @enum {string} */
-      targetStream?: 'PHYSICAL_SCIENCE' | 'BIOLOGICAL_SCIENCE' | 'COMMERCE' | 'ARTS' | 'TECHNOLOGY';
-      /** @enum {string} */
-      medium?: 'SINHALA' | 'ENGLISH' | 'TAMIL';
-      /** @enum {string} */
-      ppqDisplayMode?: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH';
-      /** @description Replaces the list */
-      learningOutcomes?: string[];
-    };
-    AttachVideoDto: {
-      /** @example 12 */
-      videoId: string;
-    };
-    ReadinessItemDto: {
-      /** @enum {string} */
-      key:
-        | 'THUMBNAIL'
-        | 'PREVIEW_VIDEO'
-        | 'READY_VIDEO_LESSON'
-        | 'REQUIRED_QUIZ'
-        | 'QUALIFICATION'
-        | 'TUTOR_APPROVED';
-      passed: boolean;
-      message: string;
-    };
-    ReadinessDto: {
-      /** @description All items pass: the course can be submitted */
-      ready: boolean;
-      items: components['schemas']['ReadinessItemDto'][];
-    };
-    TutorLessonSummaryDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      position: number;
-      /** @enum {string} */
-      visibility: 'DRAFT' | 'READY';
-      isFreePreview: boolean;
-      /** @enum {string|null} */
-      ppqDisplayMode: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH' | null;
-      /** @example 42 */
-      videoId?: string | null;
-      /** @description UPLOADING | PROCESSING | READY | FAILED */
-      videoStatus: string | null;
-      durationSeconds: number | null;
-      attachmentCount: number;
-      pastPaperQuestionCount: number;
-      quizCount: number;
-    };
-    TutorSubunitDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      position: number;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-      lessons: components['schemas']['TutorLessonSummaryDto'][];
-    };
-    TutorUnitDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      position: number;
-      syllabusUnit: components['schemas']['SyllabusLabelDto'] | null;
-      subunits: components['schemas']['TutorSubunitDto'][];
-    };
-    CurriculumDto: {
-      /** @example 42 */
-      courseId: string;
-      units: components['schemas']['TutorUnitDto'][];
-    };
-    CreateUnitDto: {
-      /** @example ගතිකය */
-      title: string;
-      /** @description National syllabus unit (T-STR-05) */
-      syllabusUnitId?: number | null;
-    };
-    UpdateUnitDto: {
-      title?: string;
-      syllabusUnitId?: number | null;
-    };
-    CreateSubunitDto: {
-      /** @example නිව්ටන්ගේ නියම */
-      title: string;
-      /** @description National syllabus subunit (T-STR-05) */
-      syllabusSubunitId?: number | null;
-    };
-    UpdateSubunitDto: {
-      title?: string;
-      syllabusSubunitId?: number | null;
-    };
-    CreateLessonDto: {
-      /** @example Lesson 1: බලය සහ ත්වරණය */
-      title: string;
-      description?: string | null;
-      /**
-       * @default DRAFT
-       * @enum {string}
-       */
-      visibility?: 'DRAFT' | 'READY';
-      /**
-       * @description Open to visitors (T-STR-07)
-       * @default false
-       */
-      isFreePreview?: boolean;
-      /**
-       * @description Null: use the course setting
-       * @enum {string|null}
-       */
-      ppqDisplayMode?: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH' | null;
-    };
-    TutorAttachmentDto: {
-      /** @example 42 */
-      id: string;
-      displayName: string;
-      /** @enum {string} */
-      kind: 'QUESTION_DOCUMENT' | 'NOTES' | 'FORMULA_SHEET' | 'OTHER';
-      position: number;
-      fileName: string;
-      sizeBytes: number;
-      /** @description Short-lived download link */
-      downloadUrl: string;
-    };
-    TutorLessonDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      subunitId: string;
-      title: string;
-      description: string | null;
-      position: number;
-      /** @enum {string} */
-      visibility: 'DRAFT' | 'READY';
-      isFreePreview: boolean;
-      /** @enum {string|null} */
-      ppqDisplayMode: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH' | null;
-      /**
-       * @description Lesson setting, else the course setting
-       * @enum {string}
-       */
-      effectivePpqDisplayMode: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH';
-      video: components['schemas']['VideoStatusDto'] | null;
-      attachments: components['schemas']['TutorAttachmentDto'][];
-      chapterCount: number;
-      pastPaperQuestionCount: number;
-    };
-    UpdateLessonDto: {
-      title?: string;
-      description?: string | null;
-      /** @enum {string} */
-      visibility?: 'DRAFT' | 'READY';
-      isFreePreview?: boolean;
-      /** @enum {string|null} */
-      ppqDisplayMode?: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH' | null;
-    };
-    UpdateAttachmentDto: {
-      displayName?: string;
-      /** @enum {string} */
-      kind?: 'QUESTION_DOCUMENT' | 'NOTES' | 'FORMULA_SHEET' | 'OTHER';
-    };
-    TutorChapterDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      videoId: string;
-      startSeconds: number;
-      title: string;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-      /**
-       * @description Past-paper question linked to this chapter (T-PPQ-03)
-       * @example 42
-       */
-      pastPaperQuestionId?: string | null;
-    };
-    VideoChaptersDto: {
-      /** @example 42 */
-      videoId: string;
-      durationSeconds: number | null;
-      chapters: components['schemas']['TutorChapterDto'][];
-    };
-    CreateChapterDto: {
-      /**
-       * @description Seconds from the start; less than the video duration
-       * @example 754
-       */
-      startSeconds: number;
-      /** @example 2019 Q4: ප්‍රක්ෂේපණ චලිතය */
-      title: string;
-      /** @description Syllabus subunit of the course subject */
-      syllabusSubunitId?: number | null;
-    };
-    UpdateChapterDto: {
-      startSeconds?: number;
-      title?: string;
-      syllabusSubunitId?: number | null;
-    };
-    LinkedChapterDto: {
-      /** @example 42 */
-      id: string;
-      startSeconds: number;
-      title: string;
-    };
-    TutorPastPaperQuestionDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      lessonId: string;
-      position: number;
-      paperYear: number;
-      questionNumber: number;
-      questionText: string | null;
-      /** @description Short-lived link */
-      imageUrl: string | null;
-      syllabusSubunit: components['schemas']['SyllabusLabelDto'] | null;
-      chapter: components['schemas']['LinkedChapterDto'] | null;
-    };
-    LessonPastPaperQuestionsDto: {
-      /** @example 42 */
-      lessonId: string;
-      /**
-       * @description Lesson setting, else the course setting
-       * @enum {string}
-       */
-      displayMode: 'ON_SCREEN' | 'DOCUMENT' | 'BOTH';
-      questions: components['schemas']['TutorPastPaperQuestionDto'][];
-    };
-    UpdatePastPaperQuestionDto: {
-      paperYear?: number;
-      questionNumber?: number;
-      questionText?: string | null;
-      syllabusSubunitId?: number | null;
-      /** @example 31 */
-      chapterId?: string | null;
-    };
-    EnrolmentStatsDto: {
-      /** @description Students enrolled now */
-      active: number;
-      /** @description Everyone who ever enrolled */
-      total: number;
-      /** @description Enrolments that completed the course (sticky) */
-      completed: number;
-      /** @description completed / total, in percent (0 when nobody enrolled) */
-      completionRatePercent: number;
-    };
-    RatingStatsDto: {
-      /** @example 4.6 */
-      average: number;
-      count: number;
-      /** @description Count of 1★ … 5★, in that order */
-      stars: number[];
-    };
-    CourseInsightsSummaryDto: {
-      /** @example 42 */
-      courseId: string;
-      title: string;
-      /** @enum {string} */
-      status: 'DRAFT' | 'SUBMITTED' | 'CHANGES_REQUESTED' | 'PUBLISHED' | 'UNPUBLISHED';
-      enrolments: components['schemas']['EnrolmentStatsDto'];
-      rating: components['schemas']['RatingStatsDto'];
-      /** @description Reports still OPEN or IN_REVIEW */
-      openReportCount: number;
-    };
-    QuizInsightsDto: {
-      /** @example 42 */
-      quizId: string;
-      title: string;
-      /** @enum {string} */
-      status: 'DRAFT' | 'PUBLISHED';
-      /** @description Counts towards course completion */
-      isRequired: boolean;
-      /**
-       * @description Set for practice quizzes
-       * @example 42
-       */
-      lessonId?: string | null;
-      /** @description Submitted attempts */
-      attemptCount: number;
-      /** @description Students with at least one submitted attempt */
-      studentCount: number;
-      /** @description Students who passed at least once */
-      studentsPassed: number;
-      /** @description Mean score of submitted attempts */
-      averageScorePercent: number | null;
-      /** @description Passed attempts / submitted attempts */
-      passRatePercent: number | null;
-      /** @description Submitted attempts by score: [0-9%, 10-19%, …, 80-89%, 90-100%] (T-INS-03 chart) */
-      scoreDistribution: number[];
-    };
-    CourseInsightsDto: {
-      /** @example 42 */
-      courseId: string;
-      title: string;
-      /** @enum {string} */
-      status: 'DRAFT' | 'SUBMITTED' | 'CHANGES_REQUESTED' | 'PUBLISHED' | 'UNPUBLISHED';
-      enrolments: components['schemas']['EnrolmentStatsDto'];
-      rating: components['schemas']['RatingStatsDto'];
-      /** @description Visible reviews without a reply */
-      unrepliedReviewCount: number;
-      openReportCount: number;
-      quizzes: components['schemas']['QuizInsightsDto'][];
-    };
-    LessonInsightsDto: {
-      /** @example 42 */
-      lessonId: string;
-      unitTitle: string;
-      subunitTitle: string;
-      title: string;
-      /** @description Students who opened the lesson at least once */
-      viewCount: number;
-      /** @description Students who completed it */
-      completionCount: number;
-      /** @description completionCount / viewCount, in percent */
-      completionRatePercent: number;
-    };
-    LessonInsightsListDto: {
-      /** @example 42 */
-      courseId: string;
-      /** @description Students enrolled now, for scale */
-      activeEnrolments: number;
-      /** @description In course order */
-      lessons: components['schemas']['LessonInsightsDto'][];
-    };
-    CommonWrongOptionDto: {
-      /** @example 42 */
-      optionId: string;
-      /**
-       * @description Letter in authoring order
-       * @example B
-       */
-      label: string;
-      optionText: string | null;
-      /** @description Times chosen in submitted attempts */
-      pickCount: number;
-    };
-    HardQuestionDto: {
-      /** @example 42 */
-      questionId: string;
-      /** @example 42 */
-      quizId: string;
-      quizTitle: string;
-      /** @description LaTeX allowed */
-      questionText: string | null;
-      hasImage: boolean;
-      /** @description Deleted by the tutor after students answered it */
-      isArchived: boolean;
-      /** @description Times it appeared in a submitted attempt */
-      answerCount: number;
-      /** @description Wrong or unanswered */
-      wrongCount: number;
-      unansweredCount: number;
-      /** @example 62.5 */
-      wrongRatePercent: number;
-      mostCommonWrongOption: components['schemas']['CommonWrongOptionDto'] | null;
-    };
-    ReviewReplyDto: {
-      body: string;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    TutorReviewDto: {
-      /** @example 42 */
-      id: string;
-      rating: number;
-      comment: string | null;
-      /**
-       * @description First name and initial only
-       * @example Kasun P.
-       */
-      reviewerName: string;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      updatedAt: string;
-      reply: components['schemas']['ReviewReplyDto'] | null;
-    };
-    SaveReviewReplyDto: {
-      /** @example ස්තුතියි! ඊළඟ පාඩම් මාලාව ඉක්මනින්. */
-      body: string;
-    };
-    ReportTargetDto: {
-      /** @enum {string} */
-      type: 'LESSON' | 'QUIZ_QUESTION' | 'PAST_PAPER_QUESTION';
-      /** @example 42 */
-      id: string;
-      /** @description Lesson title, question text (shortened) or "2019 Q4" */
-      label: string;
-      /**
-       * @description Lesson that holds the target, when there is one
-       * @example 42
-       */
-      lessonId?: string | null;
-      /**
-       * @description Quiz of a reported quiz question
-       * @example 42
-       */
-      quizId?: string | null;
-    };
-    CourseReportDto: {
-      /** @example 42 */
-      id: string;
-      /** @enum {string} */
-      category: 'WRONG_ANSWER' | 'VIDEO_ISSUE' | 'CONTENT_ERROR' | 'OTHER';
-      description: string;
-      /** @enum {string} */
-      status: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DISMISSED';
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      resolvedAt: string | null;
-      target: components['schemas']['ReportTargetDto'];
-    };
-    CreateTutorInviteDto: {
-      /**
-       * Format: email
-       * @example new.tutor@example.com
-       */
-      email: string;
-    };
-    TutorInviteResponseDto: {
-      /**
-       * Format: int64
-       * @example 12
-       */
-      userId: number;
-      /** @example tutor@example.com */
-      email: string;
-      /** @description Single-use link; valid until expiresAt */
-      inviteUrl: string;
-      /** Format: date-time */
-      expiresAt: string;
-    };
-    BackofficeTutorSummaryDto: {
-      /** @example 42 */
-      id: string;
-      email: string;
-      fullName: string;
-      displayName: string;
-      /** @enum {string} */
-      approvalStatus: 'PENDING' | 'APPROVED' | 'SUSPENDED';
-      /** Format: date-time */
-      approvedAt: string | null;
-      /** Format: date-time */
-      createdAt: string;
-      courseCount: number;
-      qualificationCount: number;
-      /** @description Qualifications waiting for verification */
-      pendingQualificationCount: number;
-    };
-    BackofficeCourseRefDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-      /** @enum {string} */
-      status: 'DRAFT' | 'SUBMITTED' | 'CHANGES_REQUESTED' | 'PUBLISHED' | 'UNPUBLISHED';
-    };
-    BackofficeTutorDto: {
-      /** @description Includes login and contact e-mail */
-      profile: components['schemas']['TutorProfileDto'];
-      /** @description With private supporting documents */
-      qualifications: components['schemas']['QualificationDto'][];
-      courses: components['schemas']['BackofficeCourseRefDto'][];
-    };
-    VerifyQualificationDto: {
-      /** @enum {string} */
-      status: 'VERIFIED' | 'REJECTED';
-    };
-    PendingSubmissionDto: {
-      /** @example 42 */
-      submissionId: string;
-      /** Format: date-time */
-      submittedAt: string;
-      /** @example 42 */
-      courseId: string;
-      title: string;
-      slug: string;
-      /** @description Published before: this is a re-review */
-      wasPublished: boolean;
-      /** @example 42 */
-      tutorId: string;
-      tutorDisplayName: string;
-      /** @enum {string} */
-      tutorApprovalStatus: 'PENDING' | 'APPROVED' | 'SUSPENDED';
-    };
-    BackofficeCourseTutorDto: {
-      /** @example 42 */
-      id: string;
-      displayName: string;
-      /** @enum {string} */
-      approvalStatus: 'PENDING' | 'APPROVED' | 'SUSPENDED';
-    };
-    BackofficeCourseDto: {
-      tutor: components['schemas']['BackofficeCourseTutorDto'];
-      course: components['schemas']['TutorCourseDto'];
-      readiness: components['schemas']['ReadinessDto'];
-      curriculum: components['schemas']['CurriculumDto'];
-      submissions: components['schemas']['CourseSubmissionDto'][];
-    };
-    CourseDecisionDto: {
-      /**
-       * @description APPROVED publishes the course; REJECTED returns it to the tutor as a draft
-       * @enum {string}
-       */
-      decision: 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED';
-      /** @description Required unless APPROVED; the tutor sees it */
-      comment?: string;
-    };
-    BackofficeReviewDto: {
-      /** @example 42 */
-      id: string;
-      /** @example 42 */
-      courseId: string;
-      courseTitle: string;
-      rating: number;
-      comment: string | null;
-      /** @example Kasun P. */
-      reviewerName: string;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      hiddenAt: string | null;
-      hiddenReason: string | null;
-      /** @description The tutor's reply */
-      replyBody: string | null;
-    };
-    HideReviewDto: {
-      /** @example Personal information about another student */
-      reason: string;
-    };
-    BackofficeReportCourseDto: {
-      /** @example 42 */
-      id: string;
-      title: string;
-    };
-    BackofficeReportDto: {
-      /** @example 42 */
-      id: string;
-      /** @enum {string} */
-      category: 'WRONG_ANSWER' | 'VIDEO_ISSUE' | 'CONTENT_ERROR' | 'OTHER';
-      description: string;
-      /** @enum {string} */
-      status: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DISMISSED';
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      resolvedAt: string | null;
-      target: components['schemas']['ReportTargetDto'];
-      course: components['schemas']['BackofficeReportCourseDto'];
-    };
-    UpdateReportStatusDto: {
-      /**
-       * @description RESOLVED and DISMISSED set resolvedAt
-       * @enum {string}
-       */
-      status: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DISMISSED';
-    };
-    BackofficeFeedbackDto: {
-      /** @example 42 */
-      id: string;
-      /**
-       * @description Null when the account was deleted
-       * @enum {string|null}
-       */
-      role: 'STUDENT' | 'TUTOR' | 'ADMIN' | null;
-      rating: number | null;
-      message: string;
-      pageContext: string | null;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    TerminusHealthIndicatorResult: {
-      /**
-       * @description The status of this health indicator
-       * @enum {string}
-       */
-      status: 'up' | 'degraded' | 'down';
-      /** @description Time the health indicator took to respond, in ms */
-      responseTime?: number;
-      /** @description Whether this result was served from the cache */
-      cachedResponse?: boolean;
-    };
-    TerminusHealthCheckResult: {
-      /**
-       * @example ok
-       * @enum {string}
-       */
-      status: 'error' | 'ok' | 'degraded' | 'shutting_down';
-      /**
-       * @example {
-       *       "database": {
-       *         "status": "up",
-       *         "responseTime": 12
-       *       }
-       *     }
-       */
-      info?: {
-        [key: string]: components['schemas']['TerminusHealthIndicatorResult'] & {
-          [key: string]: unknown;
+    schemas: {
+        ErrorResponseDto: {
+            /** @example 409 */
+            statusCode: number;
+            /** @example Conflict */
+            error: string;
+            /**
+             * @description Stable machine-readable code
+             * @example ENROLMENT_ALREADY_EXISTS
+             */
+            code: string;
+            /**
+             * @description Plain-language message
+             * @example You are already enrolled in this course.
+             */
+            message: string;
+            /** @description Field errors or extra context */
+            details?: Record<string, never>;
+            /** @example 3a5b4363-054d-4ddc-aa3c-568d55acb037 */
+            requestId: string;
         };
-      } | null;
-      /** @example {} */
-      error?: {
-        [key: string]: components['schemas']['TerminusHealthIndicatorResult'] & {
-          [key: string]: unknown;
+        InitiateVideoUploadDto: {
+            /** @example Lesson 3 - ගම්‍යතාව.mp4 */
+            fileName: string;
+            /**
+             * @description One of UPLOAD_ALLOWED_VIDEO_TYPES
+             * @example video/mp4
+             */
+            mimeType: string;
+            /**
+             * @description Exact file size in bytes
+             * @example 734003200
+             */
+            sizeBytes: number;
+            /** @description Duration read by the browser before uploading; used by the development stub */
+            durationSeconds?: number;
         };
-      } | null;
-      /**
-       * @example {
-       *       "database": {
-       *         "status": "up",
-       *         "responseTime": 12
-       *       }
-       *     }
-       */
-      details: {
-        [key: string]: components['schemas']['TerminusHealthIndicatorResult'] & {
-          [key: string]: unknown;
+        UploadedPartDto: {
+            partNumber: number;
+            etag: string;
+            sizeBytes: number;
         };
-      };
+        UploadSessionDto: {
+            /** Format: uuid */
+            uploadId: string;
+            /** @example 42 */
+            videoId: string;
+            /** @enum {string} */
+            status: "PENDING" | "COMPLETED" | "ABORTED";
+            fileName: string;
+            sizeBytes: number;
+            partSizeBytes: number;
+            partCount: number;
+            /** Format: date-time */
+            expiresAt: string;
+            /** @description Parts already received, to resume a paused upload (T-VID-03) */
+            uploadedParts: components["schemas"]["UploadedPartDto"][];
+        };
+        PartUrlsRequestDto: {
+            /**
+             * @description Up to 100 part numbers
+             * @example [
+             *       1,
+             *       2,
+             *       3
+             *     ]
+             */
+            partNumbers: number[];
+        };
+        PartUrlDto: {
+            partNumber: number;
+            /** @description PUT the part body here; keep the ETag response header */
+            url: string;
+        };
+        PartUrlsDto: {
+            /** Format: date-time */
+            expiresAt: string;
+            parts: components["schemas"]["PartUrlDto"][];
+        };
+        CompletedPartDto: {
+            partNumber: number;
+            /** @description ETag header returned by the part upload */
+            etag: string;
+        };
+        CompleteVideoUploadDto: {
+            /** @description Parts with their ETags. Omit to use the parts the storage has received. */
+            parts?: components["schemas"]["CompletedPartDto"][];
+        };
+        VideoStatusDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            status: "UPLOADING" | "PROCESSING" | "READY" | "FAILED";
+            failureReason: string | null;
+            durationSeconds: number | null;
+            /**
+             * @example [
+             *       "360p",
+             *       "720p"
+             *     ]
+             */
+            qualities: string[];
+            thumbnailUrl: string | null;
+            fileName: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PlaybackDto: {
+            /**
+             * @description Video id
+             * @example 42
+             */
+            videoId: string;
+            /**
+             * @description Give this URL to hls.js (or the native player on Safari). No auth header needed.
+             * @example https://api.example.lk/api/v1/media/playback/eyJ.../master.m3u8
+             */
+            manifestUrl: string;
+            /**
+             * Format: date-time
+             * @description After this time, request a new playback URL
+             */
+            expiresAt: string;
+            durationSeconds: number | null;
+            /**
+             * @description Quality variants in the master playlist (S-PLY-13)
+             * @example [
+             *       "360p",
+             *       "720p"
+             *     ]
+             */
+            qualities: string[];
+            /** @description Poster image (signed URL) */
+            thumbnailUrl: string | null;
+        };
+        WebhookRenditionDto: {
+            /** @enum {string} */
+            quality: "360p" | "720p" | "1080p";
+            bitrateKbps: number;
+            /** @example videos/12/hls/720p/index.m3u8 */
+            playlistKey: string;
+        };
+        VideoWebhookDto: {
+            /**
+             * @description Our video id (or send jobId)
+             * @example 12
+             */
+            videoId?: string;
+            /** @description The provider's job or asset id */
+            jobId?: string;
+            /** @enum {string} */
+            status: "PROCESSING" | "READY" | "FAILED";
+            /** @example videos/12/hls/master.m3u8 */
+            hlsManifestKey?: string;
+            durationSeconds?: number;
+            renditions?: components["schemas"]["WebhookRenditionDto"][];
+            thumbnailKey?: string;
+            failureReason?: string;
+        };
+        StudentRegisterDto: {
+            /** @example කසුන් පෙරේරා */
+            fullName: string;
+            /**
+             * Format: email
+             * @description Email and/or mobile is required
+             * @example kasun@example.com
+             */
+            email?: string;
+            /**
+             * @description Sri Lankan mobile; stored as +947XXXXXXXX
+             * @example 0771234567
+             */
+            mobile?: string;
+            /** @description 8+ characters with a letter and a number */
+            password: string;
+            /**
+             * @description Requires districtId
+             * @example Ananda College
+             */
+            schoolName?: string;
+            /**
+             * @description From GET /public/districts
+             * @example 1
+             */
+            districtId?: number;
+            /** @example 2027 */
+            alYear?: number;
+            /**
+             * @default SI
+             * @enum {string}
+             */
+            preferredLanguage?: "SI" | "EN";
+            /**
+             * @description Stay logged in on this device (S-AUTH-05)
+             * @default false
+             */
+            rememberMe?: boolean;
+        };
+        MeResponseDto: {
+            /**
+             * @description User id (decimal string)
+             * @example 42
+             */
+            id: string;
+            /** @enum {string} */
+            role: "STUDENT" | "TUTOR" | "ADMIN";
+            /** @enum {string} */
+            accountStatus: "INVITED" | "ACTIVE" | "SUSPENDED";
+            /** @enum {string} */
+            preferredLanguage: "SI" | "EN";
+            /** @example සමන් පෙරේරා */
+            fullName?: string | null;
+            /** @description Tutors only */
+            displayName?: string | null;
+            /**
+             * @description Tutors only (T-AUTH-06)
+             * @enum {string|null}
+             */
+            tutorStatus?: "PENDING" | "APPROVED" | "SUSPENDED" | null;
+            /** @description Only ever returned to the account owner */
+            email?: string | null;
+            /** @description Only ever returned to the account owner */
+            phone?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AuthResponseDto: {
+            /** @description Send as `Authorization: Bearer <token>` */
+            accessToken: string;
+            /**
+             * @example Bearer
+             * @enum {string}
+             */
+            tokenType: "Bearer";
+            /**
+             * @description Access-token lifetime in seconds
+             * @example 900
+             */
+            expiresIn: number;
+            /** @description Device session id (the `sid` claim) */
+            sessionId: string;
+            /**
+             * Format: date-time
+             * @description When the refresh token expires unless rotated
+             */
+            refreshTokenExpiresAt: string;
+            /** @description Only for `X-Client-Type: mobile`; browsers get an httpOnly cookie */
+            refreshToken?: string;
+            user: components["schemas"]["MeResponseDto"];
+        };
+        StudentLoginDto: {
+            /**
+             * @description Email address or Sri Lankan mobile number
+             * @example 0771234567
+             */
+            identifier: string;
+            password: string;
+            /**
+             * @description Stay logged in: 30-day session instead of 1 day
+             * @default false
+             */
+            rememberMe?: boolean;
+        };
+        EmailLoginDto: {
+            /**
+             * Format: email
+             * @example tutor@example.com
+             */
+            email: string;
+            password: string;
+            /** @default false */
+            rememberMe?: boolean;
+        };
+        AcceptInviteDto: {
+            /** @description Token from the invitation link */
+            token: string;
+            /** @example නිමල් සිල්වා */
+            fullName: string;
+            /**
+             * @description Shown to students; defaults to full name
+             * @example Nimal Sir
+             */
+            displayName?: string;
+            password: string;
+            /** @default false */
+            rememberMe?: boolean;
+        };
+        RefreshTokenBodyDto: {
+            /** @description Mobile clients only; browsers use the httpOnly cookie */
+            refreshToken?: string;
+        };
+        MessageResponseDto: {
+            /** @example If an account exists, we have sent reset instructions. */
+            message: string;
+        };
+        ForgotPasswordDto: {
+            /**
+             * @description Email address or Sri Lankan mobile number
+             * @example kasun@example.com
+             */
+            identifier: string;
+        };
+        ResetPasswordDto: {
+            /** @description Token from the reset link */
+            token?: string;
+            /**
+             * @description With `code`
+             * @example 0771234567
+             */
+            identifier?: string;
+            /**
+             * @description 6-digit code sent by SMS
+             * @example 482913
+             */
+            code?: string;
+            newPassword: string;
+        };
+        ChangePasswordDto: {
+            currentPassword: string;
+            newPassword: string;
+        };
+        DeleteAccountDto: {
+            password: string;
+            /**
+             * @description Must be exactly DELETE
+             * @example DELETE
+             */
+            confirmation: string;
+        };
+        SubjectDto: {
+            /** @example 1 */
+            id: number;
+            /** @example PHY */
+            code: string;
+            /** @example භෞතික විද්‍යාව */
+            nameSi: string;
+            /** @example Physics */
+            nameEn: string;
+            /** @enum {string} */
+            stream: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+        };
+        SyllabusSubunitDto: {
+            id: number;
+            /** @example 3.2 */
+            code: string;
+            titleSi: string;
+            titleEn: string | null;
+        };
+        SyllabusUnitDto: {
+            id: number;
+            /** @example 3 */
+            unitNumber: number;
+            titleSi: string;
+            titleEn: string | null;
+            subunits: components["schemas"]["SyllabusSubunitDto"][];
+        };
+        DistrictDto: {
+            /** @example 1 */
+            id: number;
+            /** @example Colombo */
+            nameEn: string;
+            /** @example කොළඹ */
+            nameSi: string;
+        };
+        SchoolDto: {
+            id: number;
+            /** @example Ananda College */
+            name: string;
+            districtId: number;
+        };
+        PageMetaDto: {
+            page: number;
+            pageSize: number;
+            total: number;
+            totalPages: number;
+        };
+        TutorRefDto: {
+            /** @example 42 */
+            id: string;
+            /** @example Saman Sir */
+            displayName: string;
+            photoUrl: string | null;
+        };
+        CourseCardDto: {
+            /** @example 42 */
+            id: string;
+            /** @example mechanics-2027 */
+            slug: string;
+            title: string;
+            shortDescription: string | null;
+            /** @description Signed URL */
+            thumbnailUrl: string | null;
+            /** @enum {string} */
+            medium: "SINHALA" | "ENGLISH" | "TAMIL";
+            /** @example 2027 */
+            targetExamYear: number | null;
+            /** Format: date-time */
+            publishedAt: string | null;
+            subject: components["schemas"]["SubjectDto"];
+            tutor: components["schemas"]["TutorRefDto"];
+            /**
+             * @description 0 when there are no ratings
+             * @example 4.6
+             */
+            averageRating: number;
+            /** @example 25 */
+            ratingCount: number;
+            /**
+             * @description Lessons students can open
+             * @example 42
+             */
+            lessonCount: number;
+            /** @example 36000 */
+            totalDurationSeconds: number;
+        };
+        PublicQualificationDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            qualificationType: "DEGREE" | "DIPLOMA" | "CERTIFICATE" | "OTHER";
+            title: string;
+            institution: string;
+            fieldOfStudy: string | null;
+            startYear: number;
+            endYear: number | null;
+            isCurrentlyStudying: boolean;
+            /** @description Checked by the team (T-QUA-07) */
+            isVerified: boolean;
+        };
+        CourseTutorDto: {
+            /** @example 42 */
+            id: string;
+            /** @example Saman Sir */
+            displayName: string;
+            photoUrl: string | null;
+            bio: string | null;
+            teachingExperienceYears: number | null;
+            /** @description At least one verified qualification */
+            isVerified: boolean;
+            qualifications: components["schemas"]["PublicQualificationDto"][];
+        };
+        SyllabusLabelDto: {
+            id: number;
+            /** @example 3.2 */
+            code: string;
+            titleSi: string;
+            titleEn: string | null;
+        };
+        OutlineLessonDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            durationSeconds: number | null;
+            /** @description Has a playable video */
+            hasVideo: boolean;
+            /** @description Watchable without enrolling (T-STR-07) */
+            isFreePreview: boolean;
+            /** @description Locked until the student enrols (S-CRS-04) */
+            isLocked: boolean;
+        };
+        OutlineSubunitDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+            lessons: components["schemas"]["OutlineLessonDto"][];
+        };
+        OutlineUnitDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            syllabusUnit: components["schemas"]["SyllabusLabelDto"] | null;
+            subunits: components["schemas"]["OutlineSubunitDto"][];
+        };
+        CourseQuizSummaryDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            /** @description Must be passed to complete the course */
+            isRequired: boolean;
+            questionCount: number;
+            /**
+             * @description Set for quizzes attached to a lesson
+             * @example 42
+             */
+            lessonId?: string | null;
+        };
+        RatingBucketDto: {
+            stars: number;
+            count: number;
+        };
+        RatingSummaryDto: {
+            /** @example 4.6 */
+            average: number;
+            /** @example 25 */
+            count: number;
+            /** @description 5 stars first */
+            distribution: components["schemas"]["RatingBucketDto"][];
+        };
+        CourseDetailDto: {
+            /** @example 42 */
+            id: string;
+            slug: string;
+            title: string;
+            shortDescription: string | null;
+            fullDescription: string | null;
+            thumbnailUrl: string | null;
+            /**
+             * @description UNPUBLISHED is only ever shown to students already enrolled
+             * @enum {string}
+             */
+            status: "PUBLISHED" | "UNPUBLISHED";
+            subject: components["schemas"]["SubjectDto"];
+            /** @enum {string} */
+            medium: "SINHALA" | "ENGLISH" | "TAMIL";
+            /** @enum {string} */
+            targetStream: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+            /** @description Target exam year */
+            targetExamYear: number | null;
+            /** Format: date-time */
+            publishedAt: string | null;
+            learningOutcomes: string[];
+            lessonCount: number;
+            totalDurationSeconds: number;
+            /** @description Preview video (S-CRS-02) */
+            previewVideo: components["schemas"]["PlaybackDto"] | null;
+            tutor: components["schemas"]["CourseTutorDto"];
+            /** @description Ready lessons only (S-CRS-04) */
+            outline: components["schemas"]["OutlineUnitDto"][];
+            quizzes: components["schemas"]["CourseQuizSummaryDto"][];
+            rating: components["schemas"]["RatingSummaryDto"];
+            /** @description The signed-in student is enrolled (false for visitors) */
+            isEnrolled: boolean;
+        };
+        PublicReviewReplyDto: {
+            body: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PublicReviewDto: {
+            /** @example 42 */
+            id: string;
+            rating: number;
+            comment: string | null;
+            /**
+             * @description First name and initial only: many students are minors
+             * @example Kasun P.
+             */
+            reviewerName: string;
+            /** Format: date-time */
+            createdAt: string;
+            isEdited: boolean;
+            /** @description Tutor's reply (T-INS-07) */
+            reply: components["schemas"]["PublicReviewReplyDto"] | null;
+        };
+        ComingSoonItemDto: {
+            id: number;
+            title: string;
+            description: string | null;
+            /**
+             * @description YYYY-MM-DD
+             * @example 2027-03-01
+             */
+            expectedLaunch: string | null;
+            subject: components["schemas"]["SubjectDto"] | null;
+        };
+        QuoteDto: {
+            id: number;
+            quoteText: string | null;
+            attribution: string | null;
+            /** @description Signed URL */
+            imageUrl: string | null;
+        };
+        SocialLinkDto: {
+            /** @enum {string} */
+            platform: "WEBSITE" | "FACEBOOK" | "YOUTUBE" | "LINKEDIN" | "OTHER";
+            url: string;
+        };
+        AchievementDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            description: string | null;
+            achievedYear: number | null;
+        };
+        TutorPublicProfileDto: {
+            /** @example 42 */
+            id: string;
+            displayName: string;
+            bio: string | null;
+            teachingExperienceYears: number | null;
+            teachingExperience: string | null;
+            photoUrl: string | null;
+            isVerified: boolean;
+            subjects: components["schemas"]["SubjectDto"][];
+            socialLinks: components["schemas"]["SocialLinkDto"][];
+            qualifications: components["schemas"]["PublicQualificationDto"][];
+            achievements: components["schemas"]["AchievementDto"][];
+            courses: components["schemas"]["CourseCardDto"][];
+        };
+        StudentProfileDto: {
+            /** @example 42 */
+            id: string;
+            /** @example කසුන් පෙරේරා */
+            fullName: string;
+            /** @description Owner only */
+            email?: string | null;
+            /** @description Owner only */
+            phone?: string | null;
+            /**
+             * @description App language (S-PRO-04)
+             * @enum {string}
+             */
+            preferredLanguage: "SI" | "EN";
+            school: components["schemas"]["SchoolDto"] | null;
+            district: components["schemas"]["DistrictDto"] | null;
+            /** @example 2027 */
+            alYear: number | null;
+            /** @enum {string} */
+            medium: "SINHALA" | "ENGLISH" | "TAMIL";
+            /** @enum {string} */
+            stream: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+            /** @description Signed URL (S-PRO-03) */
+            photoUrl: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UpdateStudentProfileDto: {
+            fullName?: string;
+            /** @description School name; needs a district (sent now or already saved) */
+            schoolName?: string | null;
+            /** @description From GET /public/districts */
+            districtId?: number | null;
+            alYear?: number | null;
+            /** @enum {string} */
+            medium?: "SINHALA" | "ENGLISH" | "TAMIL";
+            /** @enum {string} */
+            stream?: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+            /**
+             * @description S-PRO-04
+             * @enum {string}
+             */
+            preferredLanguage?: "SI" | "EN";
+        };
+        EnrolmentDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            courseId: string;
+            /** @enum {string} */
+            status: "ACTIVE" | "UNENROLLED";
+            /** Format: date-time */
+            enrolledAt: string;
+            /** Format: date-time */
+            unenrolledAt: string | null;
+            /** Format: date-time */
+            completedAt: string | null;
+        };
+        ContinueLearningItemDto: {
+            /** @example 42 */
+            courseId: string;
+            courseTitle: string;
+            courseSlug: string;
+            thumbnailUrl: string | null;
+            /** @example 42 */
+            lessonId: string;
+            lessonTitle: string;
+            resumePositionSeconds: number;
+            durationSeconds: number | null;
+            progressPercent: number;
+        };
+        ContinueLearningDto: {
+            /** @description null: nothing to resume */
+            item: components["schemas"]["ContinueLearningItemDto"] | null;
+        };
+        MyCourseDto: {
+            course: components["schemas"]["CourseCardDto"];
+            /** @enum {string} */
+            status: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+            progressPercent: number;
+            lessonsCompleted: number;
+            lessonsTotal: number;
+            /** Format: date-time */
+            enrolledAt: string;
+            /** Format: date-time */
+            completedAt: string | null;
+            /** Format: date-time */
+            lastActivityAt: string | null;
+            /** @description The tutor unpublished the course; enrolled students keep access (DESIGN A8) */
+            isUnpublished: boolean;
+        };
+        UnitProgressDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            lessonsCompleted: number;
+            lessonsTotal: number;
+        };
+        QuizResultDto: {
+            /** @example 42 */
+            quizId: string;
+            title: string;
+            isRequired: boolean;
+            /**
+             * @description Set for quizzes attached to a lesson
+             * @example 42
+             */
+            lessonId?: string | null;
+            questionCount: number;
+            /** @enum {string} */
+            status: "NOT_ATTEMPTED" | "IN_PROGRESS" | "PASSED" | "FAILED";
+            attemptCount: number;
+            bestScorePercent: number | null;
+            lastScorePercent: number | null;
+            /** Format: date-time */
+            lastAttemptAt: string | null;
+        };
+        CourseProgressDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /** @enum {string} */
+            status: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+            progressPercent: number;
+            lessonsCompleted: number;
+            lessonsTotal: number;
+            requiredQuizzesPassed: number;
+            requiredQuizzesTotal: number;
+            /**
+             * Format: date-time
+             * @description Set once the course is completed
+             */
+            completedAt: string | null;
+            units: components["schemas"]["UnitProgressDto"][];
+            quizzes: components["schemas"]["QuizResultDto"][];
+        };
+        WeakAreaLessonDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+        };
+        WeakAreaDto: {
+            /**
+             * @description Course subunit id
+             * @example 42
+             */
+            subunitId: string;
+            subunitTitle: string;
+            unitTitle: string;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+            /** @description Questions still answered wrongly in the latest attempt */
+            wrongAnswerCount: number;
+            /** @description Lessons to revise */
+            lessons: components["schemas"]["WeakAreaLessonDto"][];
+        };
+        WeakAreasDto: {
+            /** @description Most wrong answers first */
+            areas: components["schemas"]["WeakAreaDto"][];
+            /** @description Wrong answers on questions not linked to any lesson */
+            unlinkedWrongAnswerCount: number;
+            /** @description Submitted attempts the analysis is based on */
+            submittedAttempts: number;
+        };
+        StudyDayDto: {
+            /** @example 2026-12-08 */
+            date: string;
+            seconds: number;
+        };
+        StudyStreakDto: {
+            currentStreakDays: number;
+            longestStreakDays: number;
+            todaySeconds: number;
+            last7DaysSeconds: number;
+            /** @description Days with activity in the last 30 days */
+            days: components["schemas"]["StudyDayDto"][];
+        };
+        PlayerLessonItemDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            durationSeconds: number | null;
+            hasVideo: boolean;
+            /** @enum {string} */
+            status: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+            resumePositionSeconds: number;
+        };
+        PlayerSubunitDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+            lessons: components["schemas"]["PlayerLessonItemDto"][];
+        };
+        PlayerUnitDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            syllabusUnit: components["schemas"]["SyllabusLabelDto"] | null;
+            subunits: components["schemas"]["PlayerSubunitDto"][];
+        };
+        CourseOutlineDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /** @enum {string} */
+            courseStatus: "PUBLISHED" | "UNPUBLISHED";
+            progressPercent: number;
+            lessonsCompleted: number;
+            lessonsTotal: number;
+            /** Format: date-time */
+            completedAt: string | null;
+            /**
+             * @description Lesson to open first: the last one opened, else the first lesson
+             * @example 42
+             */
+            currentLessonId?: string | null;
+            units: components["schemas"]["PlayerUnitDto"][];
+            quizzes: components["schemas"]["QuizResultDto"][];
+        };
+        LessonCourseRefDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            slug: string;
+        };
+        LessonPlaceDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+        };
+        LessonVideoDto: {
+            /** @example 42 */
+            id: string;
+            durationSeconds: number | null;
+            /**
+             * @example [
+             *       "360p",
+             *       "720p"
+             *     ]
+             */
+            qualities: string[];
+            thumbnailUrl: string | null;
+        };
+        ChapterDto: {
+            /** @example 42 */
+            id: string;
+            startSeconds: number;
+            title: string;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+        };
+        PastPaperQuestionDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 2019 */
+            paperYear: number;
+            /** @example 12 */
+            questionNumber: number;
+            questionText: string | null;
+            /** @description Signed URL */
+            imageUrl: string | null;
+            /** @description Jump to the explanation in the video */
+            chapterStartSeconds: number | null;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+        };
+        QuestionDocumentDto: {
+            fileName: string;
+            /** @description Signed download URL (5 minutes) */
+            downloadUrl: string;
+        };
+        AttachmentDto: {
+            /** @example 42 */
+            id: string;
+            displayName: string;
+            /** @enum {string} */
+            kind: "QUESTION_DOCUMENT" | "NOTES" | "FORMULA_SHEET" | "OTHER";
+            /** @example application/pdf */
+            mimeType: string;
+            sizeBytes: number;
+            /** @description Signed download URL (5 minutes) */
+            downloadUrl: string;
+        };
+        LessonQuizDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            isRequired: boolean;
+            questionCount: number;
+        };
+        LessonProgressDto: {
+            /** @example 42 */
+            lessonId: string;
+            /** @enum {string} */
+            status: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+            resumePositionSeconds: number;
+            furthestPositionSeconds: number;
+            /** Format: date-time */
+            completedAt: string | null;
+            /** @enum {string|null} */
+            completionMethod: "MANUAL" | "AUTO_WATCH" | null;
+            /** @description The whole course is completed */
+            courseCompleted: boolean;
+        };
+        LessonDetailDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            description: string | null;
+            course: components["schemas"]["LessonCourseRefDto"];
+            unit: components["schemas"]["LessonPlaceDto"];
+            subunit: components["schemas"]["LessonPlaceDto"];
+            /** @description Syllabus unit and subunit labels, inherited from the course structure (S-PLY-03) */
+            syllabusLabels: components["schemas"]["SyllabusLabelDto"][];
+            /** @description null when the lesson has no ready video; play it via the playback endpoint */
+            video: components["schemas"]["LessonVideoDto"] | null;
+            chapters: components["schemas"]["ChapterDto"][];
+            /**
+             * @description Lesson setting, else the course setting
+             * @enum {string}
+             */
+            ppqDisplayMode: "ON_SCREEN" | "DOCUMENT" | "BOTH";
+            /** @description Empty in DOCUMENT mode */
+            pastPaperQuestions: components["schemas"]["PastPaperQuestionDto"][];
+            /** @description Series question PDF (DOCUMENT and BOTH modes) */
+            questionDocument: components["schemas"]["QuestionDocumentDto"] | null;
+            attachments: components["schemas"]["AttachmentDto"][];
+            quizzes: components["schemas"]["LessonQuizDto"][];
+            /** @example 42 */
+            previousLessonId?: string | null;
+            /** @example 42 */
+            nextLessonId?: string | null;
+            progress: components["schemas"]["LessonProgressDto"];
+        };
+        ProgressHeartbeatDto: {
+            /**
+             * @description Current playback position
+             * @example 754
+             */
+            positionSeconds: number;
+            /**
+             * @description Seconds actually watched since the previous heartbeat (study time, S-DASH-05)
+             * @example 30
+             */
+            watchedSeconds: number;
+        };
+        NoteDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            lessonId: string;
+            body: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        SaveNoteDto: {
+            /** @example v = u + at: check the sign of a */
+            body: string;
+        };
+        SaleDto: {
+            /** @example 42 */
+            id: string;
+            label: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /** @description Percent (1-100) or LKR */
+            value: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+        };
+        PriceHistoryEntryDto: {
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            amount: number;
+            /** Format: date-time */
+            validFrom: string;
+            /**
+             * Format: date-time
+             * @description null: the current price
+             */
+            validTo: string | null;
+        };
+        CoursePricingDto: {
+            /** @example 42 */
+            courseId: string;
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description Current list price; 0 when free or never set
+             * @example 2500
+             */
+            amount: number;
+            isFree: boolean;
+            /** @description False until the tutor sets a price */
+            priceSet: boolean;
+            /** Format: date-time */
+            validFrom: string | null;
+            /** @description Sale running now */
+            activeSale: components["schemas"]["SaleDto"] | null;
+            /**
+             * @description What a student pays now before promo codes
+             * @example 2500
+             */
+            effectivePrice: number;
+            /** @description Sales that have not started yet */
+            upcomingSales: components["schemas"]["SaleDto"][];
+            /** @description Newest first */
+            history: components["schemas"]["PriceHistoryEntryDto"][];
+        };
+        SetCoursePriceDto: {
+            /**
+             * @description List price in LKR, up to two decimals. 0 makes the course free.
+             * @example 2500
+             */
+            amount: number;
+        };
+        PeriodIncomeDto: {
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            income: number;
+            /** @description Courses sold */
+            sales: number;
+        };
+        MonthlyIncomeDto: {
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            income: number;
+            /** @description Courses sold */
+            sales: number;
+            month: number;
+        };
+        CourseEarningsDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+            thumbnailUrl: string | null;
+            subject: components["schemas"]["SubjectDto"];
+            /**
+             * @description Current list price
+             * @example 2500
+             */
+            currentPrice: number;
+            /** @description All-time sales */
+            sales: number;
+            /**
+             * @description All-time income
+             * @example 2500
+             */
+            income: number;
+            /** @description Sales in the selected year */
+            yearSales: number;
+            /**
+             * @description Income in the selected year
+             * @example 2500
+             */
+            yearIncome: number;
+        };
+        TutorEarningsDto: {
+            /** @example LKR */
+            currency: string;
+            /** @description Year of `monthly` and of the per-course year figures */
+            year: number;
+            /** @description Years with sales, plus this year, newest first */
+            availableYears: number[];
+            thisMonth: components["schemas"]["PeriodIncomeDto"];
+            lastMonth: components["schemas"]["PeriodIncomeDto"];
+            thisYear: components["schemas"]["PeriodIncomeDto"];
+            lastYear: components["schemas"]["PeriodIncomeDto"];
+            allTime: components["schemas"]["PeriodIncomeDto"];
+            /** @description Total of the selected year */
+            selectedYear: components["schemas"]["PeriodIncomeDto"];
+            /** @description Always 12 entries, January first */
+            monthly: components["schemas"]["MonthlyIncomeDto"][];
+            /** @description Every course, highest income first */
+            courses: components["schemas"]["CourseEarningsDto"][];
+        };
+        PublicCoursePricingDto: {
+            /** @example 42 */
+            courseId: string;
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            listPrice: number;
+            isFree: boolean;
+            sale: components["schemas"]["SaleDto"] | null;
+            /**
+             * @description Price after the sale
+             * @example 2500
+             */
+            price: number;
+        };
+        OrderRequestDto: {
+            /**
+             * @example [
+             *       "12"
+             *     ]
+             */
+            courseIds: string[];
+            /** @example AL2027 */
+            promoCode?: string;
+        };
+        OrderLineDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            listPrice: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            finalAmount: number;
+        };
+        OrderQuoteDto: {
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            subtotal: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            total: number;
+            items: components["schemas"]["OrderLineDto"][];
+            promoCode: string | null;
+        };
+        OrderDto: {
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            subtotal: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            total: number;
+            items: components["schemas"]["OrderLineDto"][];
+            promoCode: string | null;
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            status: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description A pending order must be paid by then
+             */
+            expiresAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** Format: date-time */
+            closedAt: string | null;
+        };
+        CourseDiscountDto: {
+            /** @example 42 */
+            id: string;
+            label: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /** @description Percent (1-100) or LKR */
+            value: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            /** @example 42 */
+            courseId: string;
+            courseTitle: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateCourseDiscountDto: {
+            /** @example Avurudu sale */
+            label?: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /**
+             * @description Percent (1-100) or LKR
+             * @example 20
+             */
+            value: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+        };
+        UpdateCourseDiscountDto: {
+            label?: string | null;
+            /** @enum {string} */
+            discountType?: "PERCENT" | "FIXED_AMOUNT";
+            value?: number;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+        };
+        PromoCodeDto: {
+            /** @example 42 */
+            id: string;
+            code: string;
+            description: string | null;
+            /**
+             * @description null: platform-wide
+             * @example 42
+             */
+            tutorId?: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            value: number;
+            /** @enum {string} */
+            scope: "ALL_COURSES" | "SELECTED_COURSES";
+            courseIds: string[];
+            appliesToSaleItems: boolean;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string | null;
+            maxRedemptions: number | null;
+            maxPerStudent: number;
+            isActive: boolean;
+            /** @description Paid orders that used the code */
+            redemptionCount: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreatePromoCodeDto: {
+            /**
+             * @description Letters, digits, - and _; stored upper-case
+             * @example AL2027
+             */
+            code: string;
+            description?: string | null;
+            /**
+             * @description Only this tutor's courses; omit for a platform-wide code
+             * @example 3
+             */
+            tutorId?: string | null;
+            /** @enum {string} */
+            discountType: "PERCENT" | "FIXED_AMOUNT";
+            /**
+             * @description Percent (1-100) or LKR off each eligible course
+             * @example 10
+             */
+            value: number;
+            /**
+             * @default SELECTED_COURSES
+             * @enum {string}
+             */
+            scope?: "ALL_COURSES" | "SELECTED_COURSES";
+            /** @description Required for SELECTED_COURSES */
+            courseIds?: string[];
+            /**
+             * @description Also usable on courses already on sale
+             * @default true
+             */
+            appliesToSaleItems?: boolean;
+            /**
+             * Format: date-time
+             * @description Default: now
+             */
+            startsAt?: string;
+            /**
+             * Format: date-time
+             * @description null: no end
+             */
+            endsAt?: string | null;
+            /** @description null: unlimited */
+            maxRedemptions?: number | null;
+            /** @default 1 */
+            maxPerStudent?: number;
+            /** @default true */
+            isActive?: boolean;
+        };
+        UpdatePromoCodeDto: {
+            description?: string | null;
+            /** @enum {string} */
+            discountType?: "PERCENT" | "FIXED_AMOUNT";
+            value?: number;
+            /** @enum {string} */
+            scope?: "ALL_COURSES" | "SELECTED_COURSES";
+            courseIds?: string[];
+            appliesToSaleItems?: boolean;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string | null;
+            maxRedemptions?: number | null;
+            maxPerStudent?: number;
+            isActive?: boolean;
+        };
+        OrderStudentDto: {
+            /** @example 42 */
+            id: string;
+            fullName: string;
+            phone: string | null;
+        };
+        RefundDto: {
+            /** @example 42 */
+            id: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            amount: number;
+            reason: string;
+            providerReference: string | null;
+            refundedBy: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        PaymentDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            provider: "PAYHERE" | "CARD" | "BANK_TRANSFER" | "MANUAL";
+            providerReference: string | null;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            amount: number;
+            /** @enum {string} */
+            status: "INITIATED" | "SUCCEEDED" | "FAILED";
+            failureReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            completedAt: string | null;
+            refunds: components["schemas"]["RefundDto"][];
+        };
+        BackofficeOrderDto: {
+            /** @example LKR */
+            currency: string;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            subtotal: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            saleDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            promoDiscount: number;
+            /**
+             * @description LKR
+             * @example 2500
+             */
+            total: number;
+            items: components["schemas"]["OrderLineDto"][];
+            promoCode: string | null;
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            status: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description A pending order must be paid by then
+             */
+            expiresAt: string;
+            /** Format: date-time */
+            paidAt: string | null;
+            /** Format: date-time */
+            closedAt: string | null;
+            student: components["schemas"]["OrderStudentDto"];
+            payments: components["schemas"]["PaymentDto"][];
+        };
+        RecordPaymentDto: {
+            /**
+             * @example BANK_TRANSFER
+             * @enum {string}
+             */
+            provider: "PAYHERE" | "CARD" | "BANK_TRANSFER" | "MANUAL";
+            /**
+             * @description Must equal the order total
+             * @example 2000
+             */
+            amount: number;
+            /** @example BOC-2026-12-18-0042 */
+            providerReference?: string;
+        };
+        CreateRefundDto: {
+            /** @example 2000 */
+            amount: number;
+            reason: string;
+            providerReference?: string;
+        };
+        TutorQuizSummaryDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            /** @example 42 */
+            courseId?: string | null;
+            /**
+             * @description Set for practice quizzes on a lesson (T-QZ-10)
+             * @example 42
+             */
+            lessonId?: string | null;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED";
+            isRequired: boolean;
+            passMarkPercent: number;
+            questionCount: number;
+            attemptCount: number;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreateQuizDto: {
+            /** @example Unit 1 end-of-series quiz */
+            title: string;
+            instructions?: string | null;
+            /**
+             * @description Default from QUIZ_DEFAULT_PASS_MARK
+             * @example 80
+             */
+            passMarkPercent?: number;
+            /**
+             * @description Must be passed to complete the course. Course-level quizzes only.
+             * @default false
+             */
+            isRequired?: boolean;
+            /** @default false */
+            shuffleQuestions?: boolean;
+            /** @default false */
+            shuffleOptions?: boolean;
+            /** @description S-QZ-13 */
+            timeLimitSeconds?: number | null;
+        };
+        SuggestedLessonDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+        };
+        TutorQuizOptionDto: {
+            /** @example 42 */
+            id: string;
+            position: number;
+            optionText: string | null;
+            imageUrl: string | null;
+            isCorrect: boolean;
+        };
+        TutorQuizQuestionDto: {
+            /** @example 42 */
+            id: string;
+            position: number;
+            questionText: string | null;
+            imageUrl: string | null;
+            explanation: string | null;
+            reviewLesson: components["schemas"]["SuggestedLessonDto"] | null;
+            options: components["schemas"]["TutorQuizOptionDto"][];
+            /** @description Times students answered it. When > 0, options can no longer be restructured. */
+            answerCount: number;
+        };
+        TutorQuizDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            /** @example 42 */
+            courseId?: string | null;
+            /**
+             * @description Set for practice quizzes on a lesson (T-QZ-10)
+             * @example 42
+             */
+            lessonId?: string | null;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED";
+            isRequired: boolean;
+            passMarkPercent: number;
+            questionCount: number;
+            attemptCount: number;
+            /** Format: date-time */
+            updatedAt: string;
+            instructions: string | null;
+            shuffleQuestions: boolean;
+            shuffleOptions: boolean;
+            timeLimitSeconds: number | null;
+            questions: components["schemas"]["TutorQuizQuestionDto"][];
+        };
+        UpdateQuizDto: {
+            title?: string;
+            instructions?: string | null;
+            passMarkPercent?: number;
+            isRequired?: boolean;
+            shuffleQuestions?: boolean;
+            shuffleOptions?: boolean;
+            timeLimitSeconds?: number | null;
+        };
+        StudentQuizOptionDto: {
+            /** @example 42 */
+            id: string;
+            /** @description May contain LaTeX (T-QZ-08) */
+            optionText: string | null;
+            imageUrl: string | null;
+        };
+        StudentQuizQuestionDto: {
+            /** @example 42 */
+            id: string;
+            /** @description Number shown to the student (shuffled order) */
+            number: number;
+            /** @description May contain LaTeX (T-QZ-08) */
+            questionText: string | null;
+            imageUrl: string | null;
+            options: components["schemas"]["StudentQuizOptionDto"][];
+            /**
+             * @description Saved answer (autosave, S-QZ-03)
+             * @example 42
+             */
+            selectedOptionId?: string | null;
+        };
+        QuizPreviewDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            instructions: string | null;
+            passMarkPercent: number;
+            timeLimitSeconds: number | null;
+            questions: components["schemas"]["StudentQuizQuestionDto"][];
+        };
+        QuizOptionInputDto: {
+            /** @description Existing option id (keep it when only fixing text of an answered question) */
+            id?: string;
+            /** @example $v = u + at$ */
+            optionText: string;
+            isCorrect: boolean;
+        };
+        QuizQuestionInputDto: {
+            /** @description Text with optional LaTeX */
+            questionText: string;
+            explanation?: string | null;
+            /** @description Lesson to revise when answered wrongly */
+            reviewLessonId?: string | null;
+            options: components["schemas"]["QuizOptionInputDto"][];
+        };
+        ReorderDto: {
+            /**
+             * @description All ids, new order
+             * @example [
+             *       "12",
+             *       "10",
+             *       "11"
+             *     ]
+             */
+            orderedIds: string[];
+        };
+        QuizImportResultDto: {
+            importedCount: number;
+            quiz: components["schemas"]["TutorQuizDto"];
+        };
+        UpdateQuizQuestionDto: {
+            questionText?: string;
+            explanation?: string | null;
+            reviewLessonId?: string | null;
+            options?: components["schemas"]["QuizOptionInputDto"][];
+        };
+        QuizOverviewDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            instructions: string | null;
+            /** @example 42 */
+            courseId?: string | null;
+            /** @example 42 */
+            lessonId?: string | null;
+            /** @description Required for course completion */
+            isRequired: boolean;
+            /** @example 80 */
+            passMarkPercent: number;
+            questionCount: number;
+            /** @description S-QZ-13 */
+            timeLimitSeconds: number | null;
+            /** @enum {string} */
+            status: "NOT_ATTEMPTED" | "IN_PROGRESS" | "PASSED" | "FAILED";
+            attemptCount: number;
+            bestScorePercent: number | null;
+            /**
+             * @description Resume this attempt instead of starting a new one
+             * @example 42
+             */
+            openAttemptId?: string | null;
+        };
+        AttemptDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            quizId: string;
+            quizTitle: string;
+            attemptNumber: number;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            deadlineAt: string | null;
+            /** @description Seconds left; null without a time limit */
+            remainingSeconds: number | null;
+            passMarkPercent: number;
+            answeredCount: number;
+            questions: components["schemas"]["StudentQuizQuestionDto"][];
+        };
+        AttemptHistoryItemDto: {
+            /** @example 42 */
+            id: string;
+            attemptNumber: number;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            submittedAt: string | null;
+            scorePercent: number | null;
+            passed: boolean | null;
+            isOpen: boolean;
+        };
+        SaveAnswerDto: {
+            /**
+             * @description Chosen option id; null clears the answer
+             * @example 57
+             */
+            selectedOptionId: string | null;
+        };
+        SavedAnswerDto: {
+            /** @example 42 */
+            questionId: string;
+            /** @example 42 */
+            selectedOptionId?: string | null;
+            /** Format: date-time */
+            answeredAt: string | null;
+            answeredCount: number;
+            remainingSeconds: number | null;
+        };
+        AttemptResultDto: {
+            /** @example 42 */
+            attemptId: string;
+            /** @example 42 */
+            quizId: string;
+            attemptNumber: number;
+            /** Format: date-time */
+            submittedAt: string;
+            questionCount: number;
+            correctCount: number;
+            /** @example 85 */
+            scorePercent: number;
+            /** @example 80 */
+            passMarkPercent: number;
+            passed: boolean;
+            /** @description The course is now (or was already) completed */
+            courseCompleted: boolean;
+            /** @description Lessons to revise, from wrongly answered questions (S-QZ-08); empty when passed */
+            suggestedLessons: components["schemas"]["SuggestedLessonDto"][];
+        };
+        ReviewOptionDto: {
+            /** @example 42 */
+            id: string;
+            optionText: string | null;
+            imageUrl: string | null;
+            isCorrect: boolean;
+            isSelected: boolean;
+        };
+        ReviewQuestionDto: {
+            /** @example 42 */
+            id: string;
+            number: number;
+            questionText: string | null;
+            imageUrl: string | null;
+            options: components["schemas"]["ReviewOptionDto"][];
+            /** @example 42 */
+            selectedOptionId?: string | null;
+            isCorrect: boolean;
+            explanation: string | null;
+            reviewLesson: components["schemas"]["SuggestedLessonDto"] | null;
+        };
+        AttemptReviewDto: {
+            result: components["schemas"]["AttemptResultDto"];
+            questions: components["schemas"]["ReviewQuestionDto"][];
+        };
+        MyReviewDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            courseId: string;
+            rating: number;
+            comment: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** @description Hidden by moderation; not shown publicly or counted */
+            isHidden: boolean;
+            reply: components["schemas"]["PublicReviewReplyDto"] | null;
+        };
+        MyReviewStateDto: {
+            /** @description May write a review now */
+            canReview: boolean;
+            /** @description Why not, when canReview is false */
+            reason: string | null;
+            review: components["schemas"]["MyReviewDto"] | null;
+        };
+        CreateReviewDto: {
+            /** @example 5 */
+            rating: number;
+            comment?: string | null;
+        };
+        UpdateReviewDto: {
+            rating?: number;
+            comment?: string | null;
+        };
+        CreateProblemReportDto: {
+            /** @example 42 */
+            lessonId?: string;
+            quizQuestionId?: string;
+            pastPaperQuestionId?: string;
+            /** @enum {string} */
+            category: "WRONG_ANSWER" | "VIDEO_ISSUE" | "CONTENT_ERROR" | "OTHER";
+            /** @example The answer marked correct for Q3 looks wrong. */
+            description: string;
+        };
+        ProblemReportDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            lessonId?: string | null;
+            /** @example 42 */
+            quizQuestionId?: string | null;
+            /** @example 42 */
+            pastPaperQuestionId?: string | null;
+            /** @enum {string} */
+            category: "WRONG_ANSWER" | "VIDEO_ISSUE" | "CONTENT_ERROR" | "OTHER";
+            description: string;
+            /** @enum {string} */
+            status: "OPEN" | "IN_REVIEW" | "RESOLVED" | "DISMISSED";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+        };
+        CreateFeedbackDto: {
+            rating?: number | null;
+            message: string;
+            /**
+             * @description Screen it was sent from
+             * @example player/lesson
+             */
+            pageContext?: string | null;
+        };
+        FeedbackReceiptDto: {
+            /** @example 42 */
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        TutorProfileDto: {
+            /** @example 42 */
+            id: string;
+            /** @description Login e-mail (owner only) */
+            email: string;
+            fullName: string;
+            displayName: string;
+            bio: string | null;
+            teachingExperienceYears: number | null;
+            teachingExperience: string | null;
+            /** @description Owner only */
+            contactEmail: string | null;
+            photoUrl: string | null;
+            /**
+             * @description T-AUTH-06
+             * @enum {string}
+             */
+            approvalStatus: "PENDING" | "APPROVED" | "SUSPENDED";
+            /** Format: date-time */
+            approvedAt: string | null;
+            subjects: components["schemas"]["SubjectDto"][];
+            socialLinks: components["schemas"]["SocialLinkDto"][];
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        SocialLinkInputDto: {
+            /** @enum {string} */
+            platform: "WEBSITE" | "FACEBOOK" | "YOUTUBE" | "LINKEDIN" | "OTHER";
+            /** @example https://www.youtube.com/@samansir */
+            url: string;
+        };
+        UpdateTutorProfileDto: {
+            /** @example සමන් කුමාර */
+            fullName?: string;
+            /**
+             * @description Name shown to students
+             * @example සමන් සර්
+             */
+            displayName?: string;
+            bio?: string | null;
+            teachingExperienceYears?: number | null;
+            /** @description Schools, institutes, results */
+            teachingExperience?: string | null;
+            /**
+             * Format: email
+             * @description Public contact e-mail for students; not the login e-mail
+             */
+            contactEmail?: string | null;
+            /** @description Subjects taught; replaces the list */
+            subjectIds?: number[];
+            /** @description One per platform; replaces the list */
+            socialLinks?: components["schemas"]["SocialLinkInputDto"][];
+        };
+        QualificationDocumentDto: {
+            /** @example 42 */
+            id: string;
+            fileName: string;
+            mimeType: string;
+            sizeBytes: number;
+            /** Format: date-time */
+            uploadedAt: string;
+            /** @description Short-lived download link */
+            downloadUrl: string;
+        };
+        QualificationDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            qualificationType: "DEGREE" | "DIPLOMA" | "CERTIFICATE" | "OTHER";
+            title: string;
+            institution: string;
+            fieldOfStudy: string | null;
+            startYear: number;
+            endYear: number | null;
+            isCurrentlyStudying: boolean;
+            description: string | null;
+            /** @description 1-based display order (T-QUA-05) */
+            position: number;
+            /**
+             * @description Verified badge when VERIFIED (T-QUA-07)
+             * @enum {string}
+             */
+            verificationStatus: "UNVERIFIED" | "PENDING" | "VERIFIED" | "REJECTED";
+            /** Format: date-time */
+            verifiedAt: string | null;
+            documents: components["schemas"]["QualificationDocumentDto"][];
+        };
+        CreateQualificationDto: {
+            /** @enum {string} */
+            qualificationType: "DEGREE" | "DIPLOMA" | "CERTIFICATE" | "OTHER";
+            /** @example BSc (Hons) in Physics */
+            title: string;
+            /** @example University of Colombo */
+            institution: string;
+            fieldOfStudy?: string | null;
+            /** @example 2012 */
+            startYear: number;
+            /**
+             * @description Empty while currently studying
+             * @example 2016
+             */
+            endYear?: number | null;
+            /** @default false */
+            isCurrentlyStudying?: boolean;
+            description?: string | null;
+        };
+        UpdateQualificationDto: {
+            /** @enum {string} */
+            qualificationType?: "DEGREE" | "DIPLOMA" | "CERTIFICATE" | "OTHER";
+            title?: string;
+            institution?: string;
+            fieldOfStudy?: string | null;
+            startYear?: number;
+            endYear?: number | null;
+            isCurrentlyStudying?: boolean;
+            description?: string | null;
+        };
+        TutorAchievementDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            description: string | null;
+            achievedYear: number | null;
+            position: number;
+        };
+        SaveAchievementDto: {
+            /** @example Island 3rd in A/L Physics (students), 2023 */
+            title: string;
+            description?: string | null;
+            /** @example 2023 */
+            achievedYear?: number | null;
+        };
+        UpdateAchievementDto: {
+            title?: string;
+            description?: string | null;
+            achievedYear?: number | null;
+        };
+        TutorCourseSummaryDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            slug: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+            /** @description Unpublished with structural changes: needs a new review */
+            requiresReview: boolean;
+            subject: components["schemas"]["SubjectDto"];
+            thumbnailUrl: string | null;
+            /** @description Active enrolments */
+            enrolmentCount: number;
+            averageRating: number;
+            ratingCount: number;
+            lessonCount: number;
+            /** @description Current list price in LKR; 0 = free */
+            price: number;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        CreateCourseDto: {
+            /** @example යාන්ත්‍ර විද්‍යාව - 2027 Theory */
+            title: string;
+            /** @example 2 */
+            subjectId: number;
+            shortDescription?: string | null;
+            fullDescription?: string | null;
+            /** @example 2027 */
+            targetExamYear?: number | null;
+            /**
+             * @default PHYSICAL_SCIENCE
+             * @enum {string}
+             */
+            targetStream?: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+            /**
+             * @default SINHALA
+             * @enum {string}
+             */
+            medium?: "SINHALA" | "ENGLISH" | "TAMIL";
+            /**
+             * @description T-PPQ-01
+             * @default BOTH
+             * @enum {string}
+             */
+            ppqDisplayMode?: "ON_SCREEN" | "DOCUMENT" | "BOTH";
+            /** @description In display order */
+            learningOutcomes?: string[];
+            /**
+             * @description List price in LKR (0 = free). Change it later with PUT /tutor/courses/{id}/price.
+             * @example 2500
+             */
+            price?: number;
+        };
+        CourseFileDto: {
+            fileName: string;
+            /** @description Short-lived download link */
+            downloadUrl: string;
+        };
+        CourseSubmissionDto: {
+            /** @example 42 */
+            id: string;
+            /** Format: date-time */
+            submittedAt: string;
+            /** @enum {string|null} */
+            decision: "APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | null;
+            /** @description The team's comment */
+            reviewerComment: string | null;
+            /** Format: date-time */
+            decidedAt: string | null;
+        };
+        TutorCourseDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            slug: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+            /** @description Unpublished with structural changes: needs a new review */
+            requiresReview: boolean;
+            subject: components["schemas"]["SubjectDto"];
+            thumbnailUrl: string | null;
+            /** @description Active enrolments */
+            enrolmentCount: number;
+            averageRating: number;
+            ratingCount: number;
+            lessonCount: number;
+            /** @description Current list price in LKR; 0 = free */
+            price: number;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+            shortDescription: string | null;
+            fullDescription: string | null;
+            targetExamYear: number | null;
+            /** @enum {string} */
+            targetStream: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+            /** @enum {string} */
+            medium: "SINHALA" | "ENGLISH" | "TAMIL";
+            /** @enum {string} */
+            ppqDisplayMode: "ON_SCREEN" | "DOCUMENT" | "BOTH";
+            learningOutcomes: string[];
+            /** @description T-CRS-05 */
+            previewVideo: components["schemas"]["VideoStatusDto"] | null;
+            /** @description Series question PDF (T-VID-08) */
+            questionDocument: components["schemas"]["CourseFileDto"] | null;
+            latestSubmission: components["schemas"]["CourseSubmissionDto"] | null;
+            /** @description Can be deleted (never published, T-CRS-03) */
+            canDelete: boolean;
+        };
+        UpdateCourseDto: {
+            title?: string;
+            subjectId?: number;
+            shortDescription?: string | null;
+            fullDescription?: string | null;
+            targetExamYear?: number | null;
+            /** @enum {string} */
+            targetStream?: "PHYSICAL_SCIENCE" | "BIOLOGICAL_SCIENCE" | "COMMERCE" | "ARTS" | "TECHNOLOGY";
+            /** @enum {string} */
+            medium?: "SINHALA" | "ENGLISH" | "TAMIL";
+            /** @enum {string} */
+            ppqDisplayMode?: "ON_SCREEN" | "DOCUMENT" | "BOTH";
+            /** @description Replaces the list */
+            learningOutcomes?: string[];
+        };
+        AttachVideoDto: {
+            /** @example 12 */
+            videoId: string;
+        };
+        ReadinessItemDto: {
+            /** @enum {string} */
+            key: "THUMBNAIL" | "PREVIEW_VIDEO" | "READY_VIDEO_LESSON" | "REQUIRED_QUIZ" | "QUALIFICATION" | "TUTOR_APPROVED";
+            passed: boolean;
+            message: string;
+        };
+        ReadinessDto: {
+            /** @description All items pass: the course can be submitted */
+            ready: boolean;
+            items: components["schemas"]["ReadinessItemDto"][];
+        };
+        TutorLessonSummaryDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            position: number;
+            /** @enum {string} */
+            visibility: "DRAFT" | "READY";
+            isFreePreview: boolean;
+            /** @enum {string|null} */
+            ppqDisplayMode: "ON_SCREEN" | "DOCUMENT" | "BOTH" | null;
+            /** @example 42 */
+            videoId?: string | null;
+            /** @description UPLOADING | PROCESSING | READY | FAILED */
+            videoStatus: string | null;
+            durationSeconds: number | null;
+            attachmentCount: number;
+            pastPaperQuestionCount: number;
+            quizCount: number;
+        };
+        TutorSubunitDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            position: number;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+            lessons: components["schemas"]["TutorLessonSummaryDto"][];
+        };
+        TutorUnitDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            position: number;
+            syllabusUnit: components["schemas"]["SyllabusLabelDto"] | null;
+            subunits: components["schemas"]["TutorSubunitDto"][];
+        };
+        CurriculumDto: {
+            /** @example 42 */
+            courseId: string;
+            units: components["schemas"]["TutorUnitDto"][];
+        };
+        CreateUnitDto: {
+            /** @example ගතිකය */
+            title: string;
+            /** @description National syllabus unit (T-STR-05) */
+            syllabusUnitId?: number | null;
+        };
+        UpdateUnitDto: {
+            title?: string;
+            syllabusUnitId?: number | null;
+        };
+        CreateSubunitDto: {
+            /** @example නිව්ටන්ගේ නියම */
+            title: string;
+            /** @description National syllabus subunit (T-STR-05) */
+            syllabusSubunitId?: number | null;
+        };
+        UpdateSubunitDto: {
+            title?: string;
+            syllabusSubunitId?: number | null;
+        };
+        CreateLessonDto: {
+            /** @example Lesson 1: බලය සහ ත්වරණය */
+            title: string;
+            description?: string | null;
+            /**
+             * @default DRAFT
+             * @enum {string}
+             */
+            visibility?: "DRAFT" | "READY";
+            /**
+             * @description Open to visitors (T-STR-07)
+             * @default false
+             */
+            isFreePreview?: boolean;
+            /**
+             * @description Null: use the course setting
+             * @enum {string|null}
+             */
+            ppqDisplayMode?: "ON_SCREEN" | "DOCUMENT" | "BOTH" | null;
+        };
+        TutorAttachmentDto: {
+            /** @example 42 */
+            id: string;
+            displayName: string;
+            /** @enum {string} */
+            kind: "QUESTION_DOCUMENT" | "NOTES" | "FORMULA_SHEET" | "OTHER";
+            position: number;
+            fileName: string;
+            sizeBytes: number;
+            /** @description Short-lived download link */
+            downloadUrl: string;
+        };
+        TutorLessonDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            subunitId: string;
+            title: string;
+            description: string | null;
+            position: number;
+            /** @enum {string} */
+            visibility: "DRAFT" | "READY";
+            isFreePreview: boolean;
+            /** @enum {string|null} */
+            ppqDisplayMode: "ON_SCREEN" | "DOCUMENT" | "BOTH" | null;
+            /**
+             * @description Lesson setting, else the course setting
+             * @enum {string}
+             */
+            effectivePpqDisplayMode: "ON_SCREEN" | "DOCUMENT" | "BOTH";
+            video: components["schemas"]["VideoStatusDto"] | null;
+            attachments: components["schemas"]["TutorAttachmentDto"][];
+            chapterCount: number;
+            pastPaperQuestionCount: number;
+        };
+        UpdateLessonDto: {
+            title?: string;
+            description?: string | null;
+            /** @enum {string} */
+            visibility?: "DRAFT" | "READY";
+            isFreePreview?: boolean;
+            /** @enum {string|null} */
+            ppqDisplayMode?: "ON_SCREEN" | "DOCUMENT" | "BOTH" | null;
+        };
+        UpdateAttachmentDto: {
+            displayName?: string;
+            /** @enum {string} */
+            kind?: "QUESTION_DOCUMENT" | "NOTES" | "FORMULA_SHEET" | "OTHER";
+        };
+        TutorChapterDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            videoId: string;
+            startSeconds: number;
+            title: string;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+            /**
+             * @description Past-paper question linked to this chapter (T-PPQ-03)
+             * @example 42
+             */
+            pastPaperQuestionId?: string | null;
+        };
+        VideoChaptersDto: {
+            /** @example 42 */
+            videoId: string;
+            durationSeconds: number | null;
+            chapters: components["schemas"]["TutorChapterDto"][];
+        };
+        CreateChapterDto: {
+            /**
+             * @description Seconds from the start; less than the video duration
+             * @example 754
+             */
+            startSeconds: number;
+            /** @example 2019 Q4: ප්‍රක්ෂේපණ චලිතය */
+            title: string;
+            /** @description Syllabus subunit of the course subject */
+            syllabusSubunitId?: number | null;
+        };
+        UpdateChapterDto: {
+            startSeconds?: number;
+            title?: string;
+            syllabusSubunitId?: number | null;
+        };
+        LinkedChapterDto: {
+            /** @example 42 */
+            id: string;
+            startSeconds: number;
+            title: string;
+        };
+        TutorPastPaperQuestionDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            lessonId: string;
+            position: number;
+            paperYear: number;
+            questionNumber: number;
+            questionText: string | null;
+            /** @description Short-lived link */
+            imageUrl: string | null;
+            syllabusSubunit: components["schemas"]["SyllabusLabelDto"] | null;
+            chapter: components["schemas"]["LinkedChapterDto"] | null;
+        };
+        LessonPastPaperQuestionsDto: {
+            /** @example 42 */
+            lessonId: string;
+            /**
+             * @description Lesson setting, else the course setting
+             * @enum {string}
+             */
+            displayMode: "ON_SCREEN" | "DOCUMENT" | "BOTH";
+            questions: components["schemas"]["TutorPastPaperQuestionDto"][];
+        };
+        UpdatePastPaperQuestionDto: {
+            paperYear?: number;
+            questionNumber?: number;
+            questionText?: string | null;
+            syllabusSubunitId?: number | null;
+            /** @example 31 */
+            chapterId?: string | null;
+        };
+        EnrolmentStatsDto: {
+            /** @description Students enrolled now */
+            active: number;
+            /** @description Everyone who ever enrolled */
+            total: number;
+            /** @description Enrolments that completed the course (sticky) */
+            completed: number;
+            /** @description completed / total, in percent (0 when nobody enrolled) */
+            completionRatePercent: number;
+        };
+        RatingStatsDto: {
+            /** @example 4.6 */
+            average: number;
+            count: number;
+            /** @description Count of 1★ … 5★, in that order */
+            stars: number[];
+        };
+        CourseInsightsSummaryDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+            enrolments: components["schemas"]["EnrolmentStatsDto"];
+            rating: components["schemas"]["RatingStatsDto"];
+            /** @description Reports still OPEN or IN_REVIEW */
+            openReportCount: number;
+        };
+        QuizInsightsDto: {
+            /** @example 42 */
+            quizId: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "PUBLISHED";
+            /** @description Counts towards course completion */
+            isRequired: boolean;
+            /**
+             * @description Set for practice quizzes
+             * @example 42
+             */
+            lessonId?: string | null;
+            /** @description Submitted attempts */
+            attemptCount: number;
+            /** @description Students with at least one submitted attempt */
+            studentCount: number;
+            /** @description Students who passed at least once */
+            studentsPassed: number;
+            /** @description Mean score of submitted attempts */
+            averageScorePercent: number | null;
+            /** @description Passed attempts / submitted attempts */
+            passRatePercent: number | null;
+            /** @description Submitted attempts by score: [0-9%, 10-19%, …, 80-89%, 90-100%] (T-INS-03 chart) */
+            scoreDistribution: number[];
+        };
+        CourseInsightsDto: {
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+            enrolments: components["schemas"]["EnrolmentStatsDto"];
+            rating: components["schemas"]["RatingStatsDto"];
+            /** @description Visible reviews without a reply */
+            unrepliedReviewCount: number;
+            openReportCount: number;
+            quizzes: components["schemas"]["QuizInsightsDto"][];
+        };
+        LessonInsightsDto: {
+            /** @example 42 */
+            lessonId: string;
+            unitTitle: string;
+            subunitTitle: string;
+            title: string;
+            /** @description Students who opened the lesson at least once */
+            viewCount: number;
+            /** @description Students who completed it */
+            completionCount: number;
+            /** @description completionCount / viewCount, in percent */
+            completionRatePercent: number;
+        };
+        LessonInsightsListDto: {
+            /** @example 42 */
+            courseId: string;
+            /** @description Students enrolled now, for scale */
+            activeEnrolments: number;
+            /** @description In course order */
+            lessons: components["schemas"]["LessonInsightsDto"][];
+        };
+        CommonWrongOptionDto: {
+            /** @example 42 */
+            optionId: string;
+            /**
+             * @description Letter in authoring order
+             * @example B
+             */
+            label: string;
+            optionText: string | null;
+            /** @description Times chosen in submitted attempts */
+            pickCount: number;
+        };
+        HardQuestionDto: {
+            /** @example 42 */
+            questionId: string;
+            /** @example 42 */
+            quizId: string;
+            quizTitle: string;
+            /** @description LaTeX allowed */
+            questionText: string | null;
+            hasImage: boolean;
+            /** @description Deleted by the tutor after students answered it */
+            isArchived: boolean;
+            /** @description Times it appeared in a submitted attempt */
+            answerCount: number;
+            /** @description Wrong or unanswered */
+            wrongCount: number;
+            unansweredCount: number;
+            /** @example 62.5 */
+            wrongRatePercent: number;
+            mostCommonWrongOption: components["schemas"]["CommonWrongOptionDto"] | null;
+        };
+        ReviewReplyDto: {
+            body: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        TutorReviewDto: {
+            /** @example 42 */
+            id: string;
+            rating: number;
+            comment: string | null;
+            /**
+             * @description First name and initial only
+             * @example Kasun P.
+             */
+            reviewerName: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            reply: components["schemas"]["ReviewReplyDto"] | null;
+        };
+        SaveReviewReplyDto: {
+            /** @example ස්තුතියි! ඊළඟ පාඩම් මාලාව ඉක්මනින්. */
+            body: string;
+        };
+        ReportTargetDto: {
+            /** @enum {string} */
+            type: "LESSON" | "QUIZ_QUESTION" | "PAST_PAPER_QUESTION";
+            /** @example 42 */
+            id: string;
+            /** @description Lesson title, question text (shortened) or "2019 Q4" */
+            label: string;
+            /**
+             * @description Lesson that holds the target, when there is one
+             * @example 42
+             */
+            lessonId?: string | null;
+            /**
+             * @description Quiz of a reported quiz question
+             * @example 42
+             */
+            quizId?: string | null;
+        };
+        CourseReportDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            category: "WRONG_ANSWER" | "VIDEO_ISSUE" | "CONTENT_ERROR" | "OTHER";
+            description: string;
+            /** @enum {string} */
+            status: "OPEN" | "IN_REVIEW" | "RESOLVED" | "DISMISSED";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            target: components["schemas"]["ReportTargetDto"];
+        };
+        CreateTutorInviteDto: {
+            /**
+             * Format: email
+             * @example new.tutor@example.com
+             */
+            email: string;
+        };
+        TutorInviteResponseDto: {
+            /**
+             * Format: int64
+             * @example 12
+             */
+            userId: number;
+            /** @example tutor@example.com */
+            email: string;
+            /** @description Single-use link; valid until expiresAt */
+            inviteUrl: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        BackofficeTutorSummaryDto: {
+            /** @example 42 */
+            id: string;
+            email: string;
+            fullName: string;
+            displayName: string;
+            /** @enum {string} */
+            approvalStatus: "PENDING" | "APPROVED" | "SUSPENDED";
+            /** Format: date-time */
+            approvedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            courseCount: number;
+            qualificationCount: number;
+            /** @description Qualifications waiting for verification */
+            pendingQualificationCount: number;
+        };
+        BackofficeCourseRefDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+            /** @enum {string} */
+            status: "DRAFT" | "SUBMITTED" | "CHANGES_REQUESTED" | "PUBLISHED" | "UNPUBLISHED";
+        };
+        BackofficeTutorDto: {
+            /** @description Includes login and contact e-mail */
+            profile: components["schemas"]["TutorProfileDto"];
+            /** @description With private supporting documents */
+            qualifications: components["schemas"]["QualificationDto"][];
+            courses: components["schemas"]["BackofficeCourseRefDto"][];
+        };
+        VerifyQualificationDto: {
+            /** @enum {string} */
+            status: "VERIFIED" | "REJECTED";
+        };
+        PendingSubmissionDto: {
+            /** @example 42 */
+            submissionId: string;
+            /** Format: date-time */
+            submittedAt: string;
+            /** @example 42 */
+            courseId: string;
+            title: string;
+            slug: string;
+            /** @description Published before: this is a re-review */
+            wasPublished: boolean;
+            /** @example 42 */
+            tutorId: string;
+            tutorDisplayName: string;
+            /** @enum {string} */
+            tutorApprovalStatus: "PENDING" | "APPROVED" | "SUSPENDED";
+        };
+        BackofficeCourseTutorDto: {
+            /** @example 42 */
+            id: string;
+            displayName: string;
+            /** @enum {string} */
+            approvalStatus: "PENDING" | "APPROVED" | "SUSPENDED";
+        };
+        BackofficeCourseDto: {
+            tutor: components["schemas"]["BackofficeCourseTutorDto"];
+            course: components["schemas"]["TutorCourseDto"];
+            readiness: components["schemas"]["ReadinessDto"];
+            curriculum: components["schemas"]["CurriculumDto"];
+            submissions: components["schemas"]["CourseSubmissionDto"][];
+        };
+        CourseDecisionDto: {
+            /**
+             * @description APPROVED publishes the course; REJECTED returns it to the tutor as a draft
+             * @enum {string}
+             */
+            decision: "APPROVED" | "CHANGES_REQUESTED" | "REJECTED";
+            /** @description Required unless APPROVED; the tutor sees it */
+            comment?: string;
+        };
+        BackofficeReviewDto: {
+            /** @example 42 */
+            id: string;
+            /** @example 42 */
+            courseId: string;
+            courseTitle: string;
+            rating: number;
+            comment: string | null;
+            /** @example Kasun P. */
+            reviewerName: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            hiddenAt: string | null;
+            hiddenReason: string | null;
+            /** @description The tutor's reply */
+            replyBody: string | null;
+        };
+        HideReviewDto: {
+            /** @example Personal information about another student */
+            reason: string;
+        };
+        BackofficeReportCourseDto: {
+            /** @example 42 */
+            id: string;
+            title: string;
+        };
+        BackofficeReportDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            category: "WRONG_ANSWER" | "VIDEO_ISSUE" | "CONTENT_ERROR" | "OTHER";
+            description: string;
+            /** @enum {string} */
+            status: "OPEN" | "IN_REVIEW" | "RESOLVED" | "DISMISSED";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            resolvedAt: string | null;
+            target: components["schemas"]["ReportTargetDto"];
+            course: components["schemas"]["BackofficeReportCourseDto"];
+        };
+        UpdateReportStatusDto: {
+            /**
+             * @description RESOLVED and DISMISSED set resolvedAt
+             * @enum {string}
+             */
+            status: "OPEN" | "IN_REVIEW" | "RESOLVED" | "DISMISSED";
+        };
+        BackofficeFeedbackDto: {
+            /** @example 42 */
+            id: string;
+            /**
+             * @description Null when the account was deleted
+             * @enum {string|null}
+             */
+            role: "STUDENT" | "TUTOR" | "ADMIN" | null;
+            rating: number | null;
+            message: string;
+            pageContext: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        BackofficeComingSoonDto: {
+            id: number;
+            title: string;
+            description: string | null;
+            /**
+             * @description YYYY-MM-DD
+             * @example 2027-02-01
+             */
+            expectedLaunch: string | null;
+            subject: components["schemas"]["SubjectDto"] | null;
+            /** @description Shown to students when true */
+            isActive: boolean;
+        };
+        CreateComingSoonDto: {
+            /** @example කාබනික රසායනය - 2027 A/L */
+            title: string;
+            description?: string | null;
+            /** @description An active subject */
+            subjectId?: number | null;
+            /** @example 2027-02-01 */
+            expectedLaunch?: string | null;
+            /** @default true */
+            isActive?: boolean;
+        };
+        UpdateComingSoonDto: {
+            title?: string;
+            description?: string | null;
+            subjectId?: number | null;
+            /** @example 2027-02-01 */
+            expectedLaunch?: string | null;
+            isActive?: boolean;
+        };
+        BackofficeQuoteDto: {
+            id: number;
+            /** @description Null for an image-only item */
+            quoteText: string | null;
+            attribution: string | null;
+            /**
+             * @description HOME: home screen; EMPTY_STATE: empty lists; BOTH
+             * @enum {string}
+             */
+            placement: "HOME" | "EMPTY_STATE" | "BOTH";
+            /** @description Has an image (images are not managed here yet) */
+            hasImage: boolean;
+            /** @description Shown to students when true */
+            isActive: boolean;
+        };
+        CreateQuoteDto: {
+            /** @example Small steps every day add up. */
+            quoteText: string;
+            attribution?: string | null;
+            /**
+             * @default BOTH
+             * @enum {string}
+             */
+            placement?: "HOME" | "EMPTY_STATE" | "BOTH";
+            /** @default true */
+            isActive?: boolean;
+        };
+        UpdateQuoteDto: {
+            quoteText?: string;
+            attribution?: string | null;
+            /** @enum {string} */
+            placement?: "HOME" | "EMPTY_STATE" | "BOTH";
+            isActive?: boolean;
+        };
+        TerminusHealthIndicatorResult: {
+            /**
+             * @description The status of this health indicator
+             * @enum {string}
+             */
+            status: "up" | "degraded" | "down";
+            /** @description Time the health indicator took to respond, in ms */
+            responseTime?: number;
+            /** @description Whether this result was served from the cache */
+            cachedResponse?: boolean;
+        };
+        TerminusHealthCheckResult: {
+            /**
+             * @example ok
+             * @enum {string}
+             */
+            status: "error" | "ok" | "degraded" | "shutting_down";
+            /**
+             * @example {
+             *       "database": {
+             *         "status": "up",
+             *         "responseTime": 12
+             *       }
+             *     }
+             */
+            info?: {
+                [key: string]: components["schemas"]["TerminusHealthIndicatorResult"] & {
+                    [key: string]: unknown;
+                };
+            } | null;
+            /** @example {} */
+            error?: {
+                [key: string]: components["schemas"]["TerminusHealthIndicatorResult"] & {
+                    [key: string]: unknown;
+                };
+            } | null;
+            /**
+             * @example {
+             *       "database": {
+             *         "status": "up",
+             *         "responseTime": 12
+             *       }
+             *     }
+             */
+            details: {
+                [key: string]: components["schemas"]["TerminusHealthIndicatorResult"] & {
+                    [key: string]: unknown;
+                };
+            };
+        };
     };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type ErrorResponseDto = components['schemas']['ErrorResponseDto'];
 export type InitiateVideoUploadDto = components['schemas']['InitiateVideoUploadDto'];
@@ -4757,6 +5718,31 @@ export type LessonDetailDto = components['schemas']['LessonDetailDto'];
 export type ProgressHeartbeatDto = components['schemas']['ProgressHeartbeatDto'];
 export type NoteDto = components['schemas']['NoteDto'];
 export type SaveNoteDto = components['schemas']['SaveNoteDto'];
+export type SaleDto = components['schemas']['SaleDto'];
+export type PriceHistoryEntryDto = components['schemas']['PriceHistoryEntryDto'];
+export type CoursePricingDto = components['schemas']['CoursePricingDto'];
+export type SetCoursePriceDto = components['schemas']['SetCoursePriceDto'];
+export type PeriodIncomeDto = components['schemas']['PeriodIncomeDto'];
+export type MonthlyIncomeDto = components['schemas']['MonthlyIncomeDto'];
+export type CourseEarningsDto = components['schemas']['CourseEarningsDto'];
+export type TutorEarningsDto = components['schemas']['TutorEarningsDto'];
+export type PublicCoursePricingDto = components['schemas']['PublicCoursePricingDto'];
+export type OrderRequestDto = components['schemas']['OrderRequestDto'];
+export type OrderLineDto = components['schemas']['OrderLineDto'];
+export type OrderQuoteDto = components['schemas']['OrderQuoteDto'];
+export type OrderDto = components['schemas']['OrderDto'];
+export type CourseDiscountDto = components['schemas']['CourseDiscountDto'];
+export type CreateCourseDiscountDto = components['schemas']['CreateCourseDiscountDto'];
+export type UpdateCourseDiscountDto = components['schemas']['UpdateCourseDiscountDto'];
+export type PromoCodeDto = components['schemas']['PromoCodeDto'];
+export type CreatePromoCodeDto = components['schemas']['CreatePromoCodeDto'];
+export type UpdatePromoCodeDto = components['schemas']['UpdatePromoCodeDto'];
+export type OrderStudentDto = components['schemas']['OrderStudentDto'];
+export type RefundDto = components['schemas']['RefundDto'];
+export type PaymentDto = components['schemas']['PaymentDto'];
+export type BackofficeOrderDto = components['schemas']['BackofficeOrderDto'];
+export type RecordPaymentDto = components['schemas']['RecordPaymentDto'];
+export type CreateRefundDto = components['schemas']['CreateRefundDto'];
 export type TutorQuizSummaryDto = components['schemas']['TutorQuizSummaryDto'];
 export type CreateQuizDto = components['schemas']['CreateQuizDto'];
 export type SuggestedLessonDto = components['schemas']['SuggestedLessonDto'];
@@ -4859,8491 +5845,9972 @@ export type BackofficeReportCourseDto = components['schemas']['BackofficeReportC
 export type BackofficeReportDto = components['schemas']['BackofficeReportDto'];
 export type UpdateReportStatusDto = components['schemas']['UpdateReportStatusDto'];
 export type BackofficeFeedbackDto = components['schemas']['BackofficeFeedbackDto'];
+export type BackofficeComingSoonDto = components['schemas']['BackofficeComingSoonDto'];
+export type CreateComingSoonDto = components['schemas']['CreateComingSoonDto'];
+export type UpdateComingSoonDto = components['schemas']['UpdateComingSoonDto'];
+export type BackofficeQuoteDto = components['schemas']['BackofficeQuoteDto'];
+export type CreateQuoteDto = components['schemas']['CreateQuoteDto'];
+export type UpdateQuoteDto = components['schemas']['UpdateQuoteDto'];
 export type TerminusHealthIndicatorResult = components['schemas']['TerminusHealthIndicatorResult'];
 export type TerminusHealthCheckResult = components['schemas']['TerminusHealthCheckResult'];
 export type $defs = Record<string, never>;
 export interface operations {
-  PlaybackController_playlist_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /** @description Playback token from a playback response */
-        token: string;
-        /** @description Playlist path, e.g. master.m3u8 or 720p/index.m3u8 */
-        path: unknown;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description M3U8 playlist */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/vnd.apple.mpegurl': string;
-        };
-      };
-      /** @description Expired or invalid token */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/vnd.apple.mpegurl': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/vnd.apple.mpegurl': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_initiate_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['InitiateVideoUploadDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['UploadSessionDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_get_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        uploadId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['UploadSessionDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_partUrls_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        uploadId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['PartUrlsRequestDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PartUrlsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description UPLOAD_SESSION_CLOSED */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_complete_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        uploadId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CompleteVideoUploadDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoStatusDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_abort_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        uploadId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_status_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        videoId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoStatusDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorVideosController_playback_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        videoId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PlaybackDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  VideoWebhookController_receive_v1: {
-    parameters: {
-      query?: never;
-      header: {
-        'x-signature-timestamp': string;
-        'x-signature': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['VideoWebhookDto'];
-      };
-    };
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description WEBHOOK_SIGNATURE_INVALID */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_registerStudent_v1: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Send "mobile" to also receive/send the refresh token in the body */
-        'x-client-type'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['StudentRegisterDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AuthResponseDto'];
-        };
-      };
-      /** @description VALIDATION_FAILED or AUTH_WEAK_PASSWORD */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description ACCOUNT_ALREADY_EXISTS */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_studentLogin_v1: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Send "mobile" to also receive/send the refresh token in the body */
-        'x-client-type'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['StudentLoginDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AuthResponseDto'];
-        };
-      };
-      /** @description AUTH_INVALID_CREDENTIALS */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description RATE_LIMITED or AUTH_ACCOUNT_LOCKED */
-      429: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_tutorLogin_v1: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Send "mobile" to also receive/send the refresh token in the body */
-        'x-client-type'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['EmailLoginDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AuthResponseDto'];
-        };
-      };
-      /** @description AUTH_INVALID_CREDENTIALS (also for non-tutors) */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_backofficeLogin_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['EmailLoginDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AuthResponseDto'];
-        };
-      };
-      /** @description AUTH_INVALID_CREDENTIALS */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_acceptInvite_v1: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Send "mobile" to also receive/send the refresh token in the body */
-        'x-client-type'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['AcceptInviteDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AuthResponseDto'];
-        };
-      };
-      /** @description AUTH_INVITE_INVALID or AUTH_WEAK_PASSWORD */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_refresh_v1: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Which web app is calling, so the API uses the refresh cookie of that app. Required when several apps are signed in on one browser. */
-        'x-app'?: 'student' | 'tutor' | 'backoffice';
-        /** @description Send "mobile" to also receive/send the refresh token in the body */
-        'x-client-type'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['RefreshTokenBodyDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AuthResponseDto'];
-        };
-      };
-      /** @description AUTH_REFRESH_TOKEN_MISSING, AUTH_REFRESH_TOKEN_INVALID or AUTH_REFRESH_TOKEN_REUSED */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description AUTH_ORIGIN_REJECTED */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_logout_v1: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Which web app is calling, so the API uses the refresh cookie of that app. Required when several apps are signed in on one browser. */
-        'x-app'?: 'student' | 'tutor' | 'backoffice';
-        /** @description Send "mobile" to also receive/send the refresh token in the body */
-        'x-client-type'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['RefreshTokenBodyDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MessageResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_logoutAll_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MessageResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_forgotPassword_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ForgotPasswordDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MessageResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_resetPassword_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ResetPasswordDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MessageResponseDto'];
-        };
-      };
-      /** @description AUTH_RESET_TOKEN_INVALID, AUTH_RESET_CODE_INVALID or AUTH_WEAK_PASSWORD */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_changePassword_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ChangePasswordDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MessageResponseDto'];
-        };
-      };
-      /** @description AUTH_CURRENT_PASSWORD_INCORRECT, AUTH_PASSWORD_REUSED or AUTH_WEAK_PASSWORD */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_deleteAccount_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['DeleteAccountDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MessageResponseDto'];
-        };
-      };
-      /** @description AUTH_CURRENT_PASSWORD_INCORRECT */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AuthController_me_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MeResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  SubjectsController_listSubjects_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['SubjectDto'][];
-        };
-      };
-    };
-  };
-  SubjectsController_getSyllabus_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        subjectId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['SyllabusUnitDto'][];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  SubjectsController_listDistricts_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['DistrictDto'][];
-        };
-      };
-    };
-  };
-  SubjectsController_searchSchools_v1: {
-    parameters: {
-      query: {
-        districtId: number;
-        /** @description Part of the school name (2+ characters) */
-        q?: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['SchoolDto'][];
-        };
-      };
-    };
-  };
-  CatalogueController_listCourses_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        /** @description Search course titles, tutor names and topics (Sinhala or English) */
-        q?: string;
-        /** @description Filter by subject (S-CAT-02) */
-        subjectId?: number;
-        /** @description S-CAT-04 */
-        sort?: 'newest' | 'rating';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['CourseCardDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-    };
-  };
-  CatalogueController_getCourse_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /** @description Course id or slug */
-        courseRef: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CourseDetailDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CatalogueController_listReviews_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        /** @description Only reviews with this rating */
-        rating?: number;
-      };
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['PublicReviewDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CatalogueController_getFreePreviewPlayback_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PlaybackDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CatalogueController_listComingSoon_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ComingSoonItemDto'][];
-        };
-      };
-    };
-  };
-  CatalogueController_listQuotes_v1: {
-    parameters: {
-      query?: {
-        placement?: 'home' | 'empty_state';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QuoteDto'][];
-        };
-      };
-    };
-  };
-  CatalogueController_getTutorProfile_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tutorId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorPublicProfileDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  StudentsController_getProfile_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['StudentProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  StudentsController_updateProfile_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateStudentProfileDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['StudentProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  StudentsController_setPhoto_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['StudentProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      413: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  StudentsController_removePhoto_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['StudentProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  EnrolmentsController_enrol_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Already enrolled, or re-enrolled */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['EnrolmentDto'];
-        };
-      };
-      /** @description Enrolled */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['EnrolmentDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description COURSE_NOT_ENROLLABLE */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  EnrolmentsController_unenrol_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['EnrolmentDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  DashboardController_getContinueLearning_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ContinueLearningDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  DashboardController_listMyCourses_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        status?: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['MyCourseDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  DashboardController_getCourseProgress_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CourseProgressDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  DashboardController_getWeakAreas_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['WeakAreasDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  DashboardController_getStudyStreak_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['StudyStreakDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PlayerController_getOutline_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CourseOutlineDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PlayerController_getLesson_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonDetailDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PlayerController_getPlayback_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PlaybackDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PlayerController_recordHeartbeat_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ProgressHeartbeatDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonProgressDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PlayerController_markComplete_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonProgressDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PlayerController_markIncomplete_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonProgressDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  NotesController_list_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['NoteDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  NotesController_create_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SaveNoteDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['NoteDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  NotesController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        noteId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  NotesController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        noteId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SaveNoteDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['NoteDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_list_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizSummaryDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_createForCourse_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateQuizDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_createForLesson_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateQuizDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_get_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateQuizDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_publish_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_unpublish_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_preview_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QuizPreviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_addQuestion_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['QuizQuestionInputDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizQuestionDto'];
-        };
-      };
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_reorder_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_importCsv_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QuizImportResultDto'];
-        };
-      };
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_removeQuestion_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        questionId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_updateQuestion_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        questionId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateQuizQuestionDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizQuestionDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_setImage_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        questionId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizQuestionDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizBuilderController_removeImage_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        questionId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorQuizQuestionDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_overview_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QuizOverviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_history_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AttemptHistoryItemDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_start_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        quizId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AttemptDto'];
-        };
-      };
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AttemptDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description QUIZ_EMPTY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_get_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attemptId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AttemptDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description QUIZ_ATTEMPT_ALREADY_SUBMITTED */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_saveAnswer_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attemptId: number;
-        questionId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SaveAnswerDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['SavedAnswerDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description QUIZ_ATTEMPT_ALREADY_SUBMITTED, QUIZ_ATTEMPT_EXPIRED */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_submit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attemptId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AttemptResultDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QuizAttemptsController_review_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attemptId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AttemptReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description QUIZ_ATTEMPT_NOT_SUBMITTED */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReviewsController_getMine_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MyReviewStateDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReviewsController_create_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateReviewDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MyReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description REVIEW_ALREADY_EXISTS */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReviewsController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReviewsController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateReviewDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MyReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not visible */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReportsController_listMine_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['ProblemReportDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReportsController_createReport_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateProblemReportDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ProblemReportDto'];
-        };
-      };
-      /** @description REPORT_TARGET_INVALID */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReportsController_studentFeedback_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateFeedbackDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['FeedbackReceiptDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ReportsController_tutorFeedback_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateFeedbackDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['FeedbackReceiptDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorsController_get_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorsController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateTutorProfileDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorsController_preview_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorPublicProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorsController_setPhoto_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      413: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  TutorsController_removePhoto_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorProfileDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_list_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_create_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateQualificationDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_reorder_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        qualificationId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        qualificationId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateQualificationDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_addDocument_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        qualificationId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_removeDocument_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        qualificationId: number;
-        documentId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_listAchievements_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorAchievementDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_createAchievement_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SaveAchievementDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorAchievementDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_reorderAchievements_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorAchievementDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_removeAchievement_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        achievementId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  QualificationsController_updateAchievement_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        achievementId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateAchievementDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorAchievementDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_list_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseSummaryDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_create_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateCourseDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_get_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateCourseDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_duplicate_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_setThumbnail_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_removeThumbnail_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_setQuestionDocument_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_removeQuestionDocument_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_setPreviewVideo_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['AttachVideoDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoStatusDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description VIDEO_IN_USE, VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_removePreviewVideo_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_readiness_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ReadinessDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_submit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_withdraw_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_unpublish_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_republish_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CoursesController_submissions_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CourseSubmissionDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_tree_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_createUnit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateUnitDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_reorderUnits_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_deleteUnit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        unitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_updateUnit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        unitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateUnitDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_createSubunit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        unitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateSubunitDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_reorderSubunits_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        unitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_deleteSubunit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        subunitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_updateSubunit_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        subunitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateSubunitDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_createLesson_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        subunitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateLessonDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_reorderLessons_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        subunitId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_lesson_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_deleteLesson_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CurriculumDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_updateLesson_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateLessonDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_setVideo_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['AttachVideoDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoStatusDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description VIDEO_IN_USE, VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  CurriculumController_removeVideo_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AttachmentsController_add_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-          displayName?: string;
-          /** @enum {string} */
-          kind?: 'QUESTION_DOCUMENT' | 'NOTES' | 'FORMULA_SHEET' | 'OTHER';
-        };
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AttachmentsController_reorder_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AttachmentsController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attachmentId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AttachmentsController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attachmentId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateAttachmentDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  AttachmentsController_replaceFile_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        attachmentId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorLessonDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ChaptersController_list_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        videoId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoChaptersDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ChaptersController_create_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        videoId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateChapterDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoChaptersDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description CHAPTER_TIME_TAKEN, VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ChaptersController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        chapterId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoChaptersDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  ChaptersController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        chapterId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateChapterDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['VideoChaptersDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_list_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_create_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /** @example 2019 */
-          paperYear: number;
-          /** @example 4 */
-          questionNumber: number;
-          questionText?: string;
-          syllabusSubunitId?: number;
-          /** @example 31 */
-          chapterId?: string;
-          /** Format: binary */
-          file?: string;
-        };
-        'multipart/form-data': {
-          /** @example 2019 */
-          paperYear: number;
-          /** @example 4 */
-          questionNumber: number;
-          questionText?: string;
-          syllabusSubunitId?: number;
-          /** @example 31 */
-          chapterId?: string;
-          /** Format: binary */
-          file?: string;
-        };
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_reorder_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        lessonId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ReorderDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_remove_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ppqId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_update_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ppqId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdatePastPaperQuestionDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_setImage_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ppqId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-        };
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      415: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  PastPaperQuestionsController_removeImage_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        ppqId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonPastPaperQuestionsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_overview_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CourseInsightsSummaryDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_course_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CourseInsightsDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_lessons_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['LessonInsightsListDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_hardestQuestions_v1: {
-    parameters: {
-      query?: {
-        /** @description Only this quiz of the course */
-        quizId?: string;
-        limit?: number;
-        /** @description Ignore questions answered fewer times (small samples mislead) */
-        minAnswers?: number;
-      };
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['HardQuestionDto'][];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_reviews_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        rating?: number;
-        /** @description true: only replied; false: only unreplied */
-        replied?: boolean;
-      };
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['TutorReviewDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_saveReply_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        reviewId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['SaveReviewReplyDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_deleteReply_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        reviewId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  InsightsController_reports_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        status?: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DISMISSED';
-      };
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['CourseReportDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Not found or not yours */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeTutorsController_invite_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateTutorInviteDto'];
-      };
-    };
-    responses: {
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorInviteResponseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description ACCOUNT_ALREADY_EXISTS */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeTutorsController_list_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        approvalStatus?: 'PENDING' | 'APPROVED' | 'SUSPENDED';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['BackofficeTutorSummaryDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeTutorsController_detail_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tutorId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeTutorDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeTutorsController_approve_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tutorId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeTutorDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeTutorsController_suspend_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        tutorId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeTutorDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeTutorsController_verifyQualification_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        qualificationId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['VerifyQualificationDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['QualificationDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeCoursesController_queue_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['PendingSubmissionDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeCoursesController_detail_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeCoursesController_decide_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        courseId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CourseDecisionDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TutorCourseDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeCoursesController_playback_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        videoId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PlaybackDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description VIDEO_NOT_READY */
-      409: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeModerationController_reviews_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        /** @description true: only hidden; false: only visible */
-        hidden?: boolean;
-        courseId?: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['BackofficeReviewDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeModerationController_hide_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        reviewId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['HideReviewDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeModerationController_unhide_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        reviewId: number;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeReviewDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeModerationController_reports_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        status?: 'OPEN' | 'IN_REVIEW' | 'RESOLVED' | 'DISMISSED';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['BackofficeReportDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeModerationController_setReportStatus_v1: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        reportId: number;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdateReportStatusDto'];
-      };
-    };
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BackofficeReportDto'];
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  BackofficeModerationController_feedback_v1: {
-    parameters: {
-      query?: {
-        page?: number;
-        pageSize?: number;
-        role?: 'STUDENT' | 'TUTOR';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['BackofficeFeedbackDto'][];
-            meta: components['schemas']['PageMetaDto'];
-          };
-        };
-      };
-      /** @description Missing or expired access token */
-      401: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-      /** @description Role or permission not granted */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ErrorResponseDto'];
-        };
-      };
-    };
-  };
-  HealthController_check: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description The Health Check is successful */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
+    PlaybackController_playlist_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Playback token from a playback response */
+                token: string;
+                /** @description Playlist path, e.g. master.m3u8 or 720p/index.m3u8 */
+                path: unknown;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description M3U8 playlist */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.apple.mpegurl": string;
+                };
+            };
+            /** @description Expired or invalid token */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.apple.mpegurl": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.apple.mpegurl": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_initiate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InitiateVideoUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSessionDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSessionDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_partUrls_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartUrlsRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartUrlsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description UPLOAD_SESSION_CLOSED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_complete_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteVideoUploadDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoStatusDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_abort_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_status_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoStatusDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_playback_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaybackDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    VideoWebhookController_receive_v1: {
+        parameters: {
+            query?: never;
+            header: {
+                "x-signature-timestamp": string;
+                "x-signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VideoWebhookDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description WEBHOOK_SIGNATURE_INVALID */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_registerStudent_v1: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send "mobile" to also receive/send the refresh token in the body */
+                "x-client-type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentRegisterDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponseDto"];
+                };
+            };
+            /** @description VALIDATION_FAILED or AUTH_WEAK_PASSWORD */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description ACCOUNT_ALREADY_EXISTS */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_studentLogin_v1: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send "mobile" to also receive/send the refresh token in the body */
+                "x-client-type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StudentLoginDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponseDto"];
+                };
+            };
+            /** @description AUTH_INVALID_CREDENTIALS */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description RATE_LIMITED or AUTH_ACCOUNT_LOCKED */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_tutorLogin_v1: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send "mobile" to also receive/send the refresh token in the body */
+                "x-client-type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailLoginDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponseDto"];
+                };
+            };
+            /** @description AUTH_INVALID_CREDENTIALS (also for non-tutors) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_backofficeLogin_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailLoginDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponseDto"];
+                };
+            };
+            /** @description AUTH_INVALID_CREDENTIALS */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_acceptInvite_v1: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send "mobile" to also receive/send the refresh token in the body */
+                "x-client-type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptInviteDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponseDto"];
+                };
+            };
+            /** @description AUTH_INVITE_INVALID or AUTH_WEAK_PASSWORD */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_refresh_v1: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Which web app is calling, so the API uses the refresh cookie of that app. Required when several apps are signed in on one browser. */
+                "x-app"?: "student" | "tutor" | "backoffice";
+                /** @description Send "mobile" to also receive/send the refresh token in the body */
+                "x-client-type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenBodyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthResponseDto"];
+                };
+            };
+            /** @description AUTH_REFRESH_TOKEN_MISSING, AUTH_REFRESH_TOKEN_INVALID or AUTH_REFRESH_TOKEN_REUSED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description AUTH_ORIGIN_REJECTED */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_logout_v1: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Which web app is calling, so the API uses the refresh cookie of that app. Required when several apps are signed in on one browser. */
+                "x-app"?: "student" | "tutor" | "backoffice";
+                /** @description Send "mobile" to also receive/send the refresh token in the body */
+                "x-client-type"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefreshTokenBodyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_logoutAll_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_forgotPassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgotPasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_resetPassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageResponseDto"];
+                };
+            };
+            /** @description AUTH_RESET_TOKEN_INVALID, AUTH_RESET_CODE_INVALID or AUTH_WEAK_PASSWORD */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_changePassword_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageResponseDto"];
+                };
+            };
+            /** @description AUTH_CURRENT_PASSWORD_INCORRECT, AUTH_PASSWORD_REUSED or AUTH_WEAK_PASSWORD */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_deleteAccount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageResponseDto"];
+                };
+            };
+            /** @description AUTH_CURRENT_PASSWORD_INCORRECT */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AuthController_me_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    SubjectsController_listSubjects_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubjectDto"][];
+                };
+            };
+        };
+    };
+    SubjectsController_getSyllabus_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subjectId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyllabusUnitDto"][];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    SubjectsController_listDistricts_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DistrictDto"][];
+                };
+            };
+        };
+    };
+    SubjectsController_searchSchools_v1: {
+        parameters: {
+            query: {
+                districtId: number;
+                /** @description Part of the school name (2+ characters) */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SchoolDto"][];
+                };
+            };
+        };
+    };
+    CatalogueController_listCourses_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                /** @description Search course titles, tutor names and topics (Sinhala or English) */
+                q?: string;
+                /** @description Filter by subject (S-CAT-02) */
+                subjectId?: number;
+                /** @description S-CAT-04 */
+                sort?: "newest" | "rating";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CourseCardDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+        };
+    };
+    CatalogueController_getCourse_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Course id or slug */
+                courseRef: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetailDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CatalogueController_listReviews_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                /** @description Only reviews with this rating */
+                rating?: number;
+            };
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["PublicReviewDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CatalogueController_getFreePreviewPlayback_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaybackDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CatalogueController_listComingSoon_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComingSoonItemDto"][];
+                };
+            };
+        };
+    };
+    CatalogueController_listQuotes_v1: {
+        parameters: {
+            query?: {
+                placement?: "home" | "empty_state";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuoteDto"][];
+                };
+            };
+        };
+    };
+    CatalogueController_getTutorProfile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tutorId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPublicProfileDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentsController_getProfile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentsController_updateProfile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStudentProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentsController_setPhoto_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentsController_removePhoto_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    EnrolmentsController_enrol_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Already enrolled, or re-enrolled */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnrolmentDto"];
+                };
+            };
+            /** @description Enrolled */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnrolmentDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description COURSE_NOT_ENROLLABLE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    EnrolmentsController_unenrol_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnrolmentDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    DashboardController_getContinueLearning_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContinueLearningDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    DashboardController_listMyCourses_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["MyCourseDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    DashboardController_getCourseProgress_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseProgressDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    DashboardController_getWeakAreas_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeakAreasDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    DashboardController_getStudyStreak_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudyStreakDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PlayerController_getOutline_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseOutlineDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PlayerController_getLesson_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonDetailDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PlayerController_getPlayback_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaybackDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PlayerController_recordHeartbeat_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgressHeartbeatDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonProgressDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PlayerController_markComplete_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonProgressDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PlayerController_markIncomplete_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonProgressDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    NotesController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    NotesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveNoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    NotesController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                noteId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    NotesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                noteId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveNoteDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorPricingController_getPricing_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePricingDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorPricingController_setPrice_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetCoursePriceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoursePricingDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorPricingController_getEarnings_v1: {
+        parameters: {
+            query?: {
+                /** @description Year of the monthly chart; default: this year */
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorEarningsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PublicPricingController_getPricing_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicCoursePricingDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_quote_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderQuoteDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description COURSE_ALREADY_OWNED, COURSE_IS_FREE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PROMO_CODE_INVALID, PROMO_CODE_EXHAUSTED, PROMO_CODE_NOT_APPLICABLE */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_list_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["OrderDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderRequestDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    StudentOrdersController_cancel_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description ORDER_NOT_CANCELLABLE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_listDiscounts_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDiscountDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_createDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourseDiscountDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDiscountDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PERIOD_OVERLAP */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_removeDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                discountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_updateDiscount_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                discountId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourseDiscountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDiscountDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PERIOD_OVERLAP */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_listPromoCodes_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                /** @description Part of the code */
+                search?: string;
+                active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["PromoCodeDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_createPromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePromoCodeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description The code is taken */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_getPromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                promoCodeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_removePromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                promoCodeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PROMO_CODE_IN_USE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficePricingController_updatePromoCode_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                promoCodeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePromoCodeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PromoCodeDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_list_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["BackofficeOrderDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeOrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_recordPayment_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orderId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeOrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description ORDER_NOT_PAYABLE */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description PAYMENT_AMOUNT_MISMATCH */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeOrdersController_refund_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRefundDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeOrderDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description REFUND_NOT_ALLOWED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizSummaryDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_createForCourse_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateQuizDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_createForLesson_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateQuizDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateQuizDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_publish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_unpublish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_preview_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizPreviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_addQuestion_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuizQuestionInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizQuestionDto"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_reorder_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_importCsv_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizImportResultDto"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_removeQuestion_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_updateQuestion_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateQuizQuestionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizQuestionDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_setImage_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizQuestionDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizBuilderController_removeImage_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                questionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorQuizQuestionDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_overview_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizOverviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_history_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptHistoryItemDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_start_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quizId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptDto"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description QUIZ_EMPTY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description QUIZ_ATTEMPT_ALREADY_SUBMITTED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_saveAnswer_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: number;
+                questionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveAnswerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAnswerDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description QUIZ_ATTEMPT_ALREADY_SUBMITTED, QUIZ_ATTEMPT_EXPIRED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_submit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptResultDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QuizAttemptsController_review_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description QUIZ_ATTEMPT_NOT_SUBMITTED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReviewsController_getMine_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyReviewStateDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReviewsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReviewDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description REVIEW_ALREADY_EXISTS */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReviewsController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReviewsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateReviewDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not visible */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReportsController_listMine_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["ProblemReportDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReportsController_createReport_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateProblemReportDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProblemReportDto"];
+                };
+            };
+            /** @description REPORT_TARGET_INVALID */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReportsController_studentFeedback_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFeedbackDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackReceiptDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ReportsController_tutorFeedback_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFeedbackDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackReceiptDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorsController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTutorProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorsController_preview_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorPublicProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorsController_setPhoto_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorsController_removePhoto_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorProfileDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateQualificationDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_reorder_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qualificationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qualificationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateQualificationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_addDocument_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qualificationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_removeDocument_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qualificationId: number;
+                documentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_listAchievements_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorAchievementDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_createAchievement_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveAchievementDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorAchievementDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_reorderAchievements_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorAchievementDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_removeAchievement_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                achievementId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    QualificationsController_updateAchievement_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                achievementId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAchievementDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorAchievementDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseSummaryDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourseDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_duplicate_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_setThumbnail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_removeThumbnail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_setQuestionDocument_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_removeQuestionDocument_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_setPreviewVideo_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachVideoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoStatusDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description VIDEO_IN_USE, VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_removePreviewVideo_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_readiness_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadinessDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_submit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_withdraw_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_unpublish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_republish_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CoursesController_submissions_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseSubmissionDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_tree_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_createUnit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateUnitDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_reorderUnits_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_deleteUnit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_updateUnit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUnitDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_createSubunit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSubunitDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_reorderSubunits_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_deleteSubunit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subunitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_updateSubunit_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subunitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSubunitDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_createLesson_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subunitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLessonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_reorderLessons_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                subunitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_lesson_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_deleteLesson_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurriculumDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_updateLesson_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateLessonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_setVideo_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttachVideoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoStatusDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description VIDEO_IN_USE, VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    CurriculumController_removeVideo_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AttachmentsController_add_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    displayName?: string;
+                    /** @enum {string} */
+                    kind?: "QUESTION_DOCUMENT" | "NOTES" | "FORMULA_SHEET" | "OTHER";
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AttachmentsController_reorder_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AttachmentsController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attachmentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AttachmentsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attachmentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAttachmentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    AttachmentsController_replaceFile_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attachmentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorLessonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ChaptersController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoChaptersDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ChaptersController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChapterDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoChaptersDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description CHAPTER_TIME_TAKEN, VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ChaptersController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chapterId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoChaptersDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    ChaptersController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chapterId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateChapterDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoChaptersDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example 2019 */
+                    paperYear: number;
+                    /** @example 4 */
+                    questionNumber: number;
+                    questionText?: string;
+                    syllabusSubunitId?: number;
+                    /** @example 31 */
+                    chapterId?: string;
+                    /** Format: binary */
+                    file?: string;
+                };
+                "multipart/form-data": {
+                    /** @example 2019 */
+                    paperYear: number;
+                    /** @example 4 */
+                    questionNumber: number;
+                    questionText?: string;
+                    syllabusSubunitId?: number;
+                    /** @example 31 */
+                    chapterId?: string;
+                    /** Format: binary */
+                    file?: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_reorder_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lessonId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_remove_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ppqId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ppqId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePastPaperQuestionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_setImage_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ppqId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    PastPaperQuestionsController_removeImage_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ppqId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPastPaperQuestionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_overview_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseInsightsSummaryDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_course_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseInsightsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_lessons_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonInsightsListDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_hardestQuestions_v1: {
+        parameters: {
+            query?: {
+                /** @description Only this quiz of the course */
+                quizId?: string;
+                limit?: number;
+                /** @description Ignore questions answered fewer times (small samples mislead) */
+                minAnswers?: number;
+            };
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HardQuestionDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_reviews_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                rating?: number;
+                /** @description true: only replied; false: only unreplied */
+                replied?: boolean;
+            };
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["TutorReviewDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_saveReply_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveReviewReplyDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_deleteReply_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    InsightsController_reports_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "OPEN" | "IN_REVIEW" | "RESOLVED" | "DISMISSED";
+            };
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["CourseReportDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeTutorsController_invite_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTutorInviteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorInviteResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description ACCOUNT_ALREADY_EXISTS */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeTutorsController_list_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                approvalStatus?: "PENDING" | "APPROVED" | "SUSPENDED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["BackofficeTutorSummaryDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeTutorsController_detail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tutorId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeTutorDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeTutorsController_approve_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tutorId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeTutorDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeTutorsController_suspend_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tutorId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeTutorDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeTutorsController_verifyQualification_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                qualificationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyQualificationDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualificationDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeCoursesController_queue_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["PendingSubmissionDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeCoursesController_detail_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeCoursesController_decide_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CourseDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorCourseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeCoursesController_playback_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaybackDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description VIDEO_NOT_READY */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeModerationController_reviews_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                /** @description true: only hidden; false: only visible */
+                hidden?: boolean;
+                courseId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["BackofficeReviewDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeModerationController_hide_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HideReviewDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeModerationController_unhide_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reviewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeReviewDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeModerationController_reports_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                status?: "OPEN" | "IN_REVIEW" | "RESOLVED" | "DISMISSED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["BackofficeReportDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeModerationController_setReportStatus_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateReportStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeReportDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeModerationController_feedback_v1: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                role?: "STUDENT" | "TUTOR";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["BackofficeFeedbackDto"][];
+                        meta: components["schemas"]["PageMetaDto"];
+                    };
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_comingSoon_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeComingSoonDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_createComingSoon_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateComingSoonDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeComingSoonDto"];
+                };
+            };
+            /** @description VALIDATION_FAILED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_reorderComingSoon_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeComingSoonDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_deleteComingSoon_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description RESOURCE_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_updateComingSoon_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                itemId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateComingSoonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeComingSoonDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description RESOURCE_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_quotes_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeQuoteDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_createQuote_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateQuoteDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeQuoteDto"];
+                };
+            };
+            /** @description VALIDATION_FAILED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_reorderQuotes_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeQuoteDto"][];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_deleteQuote_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quoteId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description RESOURCE_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    BackofficeContentController_updateQuote_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quoteId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateQuoteDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackofficeQuoteDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description RESOURCE_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    HealthController_check: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The Health Check is successful */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @example ok
+                         * @enum {unknown}
+                         */
+                        status?: "ok" | "degraded";
+                        /** @example {} */
+                        error?: unknown;
+                        /**
+                         * @example {
+                         *       "database": {
+                         *         "status": "up",
+                         *         "responseTime": 12
+                         *       }
+                         *     }
+                         */
+                        details?: unknown;
+                    } & components["schemas"]["TerminusHealthCheckResult"];
+                };
+            };
             /**
-             * @example ok
-             * @enum {unknown}
+             * @description The database is unreachable
+             *
+             *     The Health Check is not successful
              */
-            status?: 'ok' | 'degraded';
-            /** @example {} */
-            error?: unknown;
-            /**
-             * @example {
-             *       "database": {
-             *         "status": "up",
-             *         "responseTime": 12
-             *       }
-             *     }
-             */
-            details?: unknown;
-          } & components['schemas']['TerminusHealthCheckResult'];
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @example error
+                         * @enum {unknown}
+                         */
+                        status?: "error" | "shutting_down";
+                        /**
+                         * @example {
+                         *       "redis": {
+                         *         "status": "down",
+                         *         "message": "Could not connect",
+                         *         "responseTime": 3005
+                         *       }
+                         *     }
+                         */
+                        error?: unknown;
+                        /**
+                         * @example {
+                         *       "database": {
+                         *         "status": "up",
+                         *         "responseTime": 12
+                         *       },
+                         *       "redis": {
+                         *         "status": "down",
+                         *         "message": "Could not connect",
+                         *         "responseTime": 3005
+                         *       }
+                         *     }
+                         */
+                        details?: unknown;
+                    } & components["schemas"]["TerminusHealthCheckResult"];
+                };
+            };
         };
-      };
-      /**
-       * @description The database is unreachable
-       *
-       *     The Health Check is not successful
-       */
-      503: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /**
-             * @example error
-             * @enum {unknown}
-             */
-            status?: 'error' | 'shutting_down';
-            /**
-             * @example {
-             *       "redis": {
-             *         "status": "down",
-             *         "message": "Could not connect",
-             *         "responseTime": 3005
-             *       }
-             *     }
-             */
-            error?: unknown;
-            /**
-             * @example {
-             *       "database": {
-             *         "status": "up",
-             *         "responseTime": 12
-             *       },
-             *       "redis": {
-             *         "status": "down",
-             *         "message": "Could not connect",
-             *         "responseTime": 3005
-             *       }
-             *     }
-             */
-            details?: unknown;
-          } & components['schemas']['TerminusHealthCheckResult'];
-        };
-      };
     };
-  };
 }

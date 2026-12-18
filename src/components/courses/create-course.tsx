@@ -15,6 +15,8 @@ import { useForm } from 'react-hook-form';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { routes } from '@/lib/routes';
 import { useLeaveWarning } from '@/lib/use-leave-warning';
+import { parsePrice, type PriceDraft, type PriceProblem } from '@/lib/price';
+import { PriceField } from '@/components/pricing/price-field';
 import {
   BASICS_FIELDS,
   courseBody,
@@ -24,7 +26,8 @@ import {
 } from './course-form';
 import { BasicsFields, DetailsFields } from './course-fields';
 
-const STEPS = ['basics', 'details'] as const;
+const STEPS = ['basics', 'details', 'price'] as const;
+const LAST_STEP = STEPS.length - 1;
 
 function Stepper({ step }: { step: number }) {
   const t = useTranslations('courses.create');
@@ -36,7 +39,7 @@ function Stepper({ step }: { step: number }) {
         return (
           <li
             key={key}
-            className="flex flex-1 items-center gap-3"
+            className="flex flex-1 items-center gap-2 sm:gap-3"
             aria-current={current ? 'step' : undefined}
           >
             <span
@@ -47,7 +50,12 @@ function Stepper({ step }: { step: number }) {
             >
               {done ? <Check aria-hidden="true" className="size-5" /> : index + 1}
             </span>
-            <span className={cn('font-medium', current ? 'text-text' : 'text-text-muted')}>
+            <span
+              className={cn(
+                'font-medium',
+                current ? 'text-text' : 'text-text-muted max-sm:sr-only',
+              )}
+            >
               {t(`steps.${key}`)}
             </span>
             {index < STEPS.length - 1 ? (
@@ -60,7 +68,7 @@ function Stepper({ step }: { step: number }) {
   );
 }
 
-/** T-CRS-01: two short steps, then the course editor opens. */
+/** T-CRS-01: three short steps (basics, details, price), then the course editor opens. */
 export function CreateCourse() {
   const t = useTranslations('courses.create');
   const tf = useTranslations('courses.form');
@@ -72,6 +80,8 @@ export function CreateCourse() {
   const [step, setStep] = useState(0);
   const [formError, setFormError] = useState<string | null>(null);
   const [created, setCreated] = useState(false);
+  const [price, setPrice] = useState<PriceDraft>({ free: false, amount: '' });
+  const [priceProblem, setPriceProblem] = useState<PriceProblem | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const form = useForm<CourseValues>({
@@ -89,8 +99,13 @@ export function CreateCourse() {
 
   const onSubmit = form.handleSubmit(async (values) => {
     setFormError(null);
+    const parsed = parsePrice(price);
+    if ('problem' in parsed) {
+      setPriceProblem(parsed.problem);
+      return;
+    }
     try {
-      const course = await coursesApi.create(courseBody(values));
+      const course = await coursesApi.create({ ...courseBody(values), price: parsed.amount });
       setCreated(true);
       storeCourse(course);
       toast.success(t('created'));
@@ -112,6 +127,11 @@ export function CreateCourse() {
             void form.trigger([...BASICS_FIELDS], { shouldFocus: true }).then((valid) => {
               if (valid) goTo(1);
             });
+          } else if (step < LAST_STEP) {
+            event.preventDefault();
+            void form.trigger(undefined, { shouldFocus: true }).then((valid) => {
+              if (valid) goTo(step + 1);
+            });
           } else {
             void onSubmit(event);
           }
@@ -122,7 +142,21 @@ export function CreateCourse() {
           {t(`steps.${STEPS[step] ?? 'basics'}`)}
         </h2>
         <FormAlert message={formError} />
-        {step === 0 ? <BasicsFields form={form} /> : <DetailsFields form={form} />}
+        {step === 0 ? <BasicsFields form={form} /> : null}
+        {step === 1 ? <DetailsFields form={form} /> : null}
+        {step === 2 ? (
+          <>
+            <p className="text-text-muted">{t('priceIntro')}</p>
+            <PriceField
+              value={price}
+              problem={priceProblem}
+              onChange={(next) => {
+                setPrice(next);
+                setPriceProblem(null);
+              }}
+            />
+          </>
+        ) : null}
         <div className="mt-2 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
           {step === 0 ? (
             <span />
@@ -131,14 +165,14 @@ export function CreateCourse() {
               type="button"
               variant="outline"
               onClick={() => {
-                goTo(0);
+                goTo(step - 1);
               }}
             >
               <ArrowLeft aria-hidden="true" className="size-5" />
               {tc('back')}
             </Button>
           )}
-          {step === 0 ? (
+          {step < LAST_STEP ? (
             <Button type="submit">
               {tc('continue')}
               <ArrowRight aria-hidden="true" className="size-5" />

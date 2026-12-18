@@ -17,6 +17,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { routes } from '@/lib/routes';
+import { EarningsOverview } from './earnings';
 import { OnboardingChecklist } from './onboarding-checklist';
 
 /** A course published this recently counts as news on the dashboard. */
@@ -229,6 +230,7 @@ export function Dashboard() {
       />
       <OnboardingChecklist />
       <Stats />
+      <EarningsOverview />
       {courses.isError ? (
         <ErrorState
           title={t('loadError')}
