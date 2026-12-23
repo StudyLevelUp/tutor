@@ -192,7 +192,9 @@ export function VideoUploadPanel({
         </p>
         {failed ? (
           <p role="alert" className="text-sm text-danger">
-            {upload.error instanceof ApiError ? errorMessage(upload.error) : t('failedHint')}
+            {upload.error instanceof ApiError
+              ? errorMessage(upload.error)
+              : t(upload.method === 'mux' ? 'failedHintRestart' : 'failedHint')}
           </p>
         ) : null}
         <div className="flex flex-wrap gap-2">
