@@ -925,6 +925,7 @@
       "cancel": "Cancel upload",
       "finishing": "Finishing the upload…",
       "failedHint": "The connection dropped. Your progress is kept: try again when you're back online.",
+      "failedHintRestart": "The connection dropped. Try again when you're back online: the upload starts from the beginning.",
       "status": {
         "UPLOADING": "Uploading",
         "PROCESSING": "Processing",

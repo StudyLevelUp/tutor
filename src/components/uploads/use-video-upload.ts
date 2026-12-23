@@ -6,6 +6,11 @@ import { mimeTypeOf } from '@/lib/files';
 import { useLeaveWarning } from '@/lib/use-leave-warning';
 import { readVideoDuration } from '@/lib/video-duration';
 import {
+  MuxVideoUpload,
+  type CreateChunkUploader,
+  type DirectUploadApi,
+} from '@/lib/mux-video-upload';
+import {
   VideoUpload,
   forgetSavedUpload,
   readSavedUpload,
@@ -18,10 +23,18 @@ import {
 
 const ACTIVE: UploadPhase[] = ['preparing', 'uploading', 'completing'];
 
+/** Chunks sent to Mux: small enough that a retry on a weak connection is cheap. */
+const MUX_CHUNK_KB = 8 * 1024;
+
+type Upload = VideoUpload | MuxVideoUpload;
+type UploadMethod = 'storage' | 'mux';
+
 /**
- * React wrapper around VideoUpload for one place (a course preview, a lesson).
- * `onUploaded` gets the video id once the API has the whole file; attaching
- * it to the course or lesson is the caller's job.
+ * React wrapper around one upload for one place (a course preview, a lesson).
+ * The API says how to upload: to our storage (VideoUpload, resumable after a
+ * reload) or straight to Mux (MuxVideoUpload). `onUploaded` gets the video id
+ * once the file has arrived; attaching it to the course or lesson is the
+ * caller's job.
  */
 export function useVideoUpload({
   storageKey,
@@ -31,7 +44,8 @@ export function useVideoUpload({
   onUploaded: (videoId: string) => Promise<void> | void;
 }) {
   const videosApi = useVideosApi();
-  const uploadRef = useRef<VideoUpload | null>(null);
+  const uploadRef = useRef<Upload | null>(null);
+  const [method, setMethod] = useState<UploadMethod>('storage');
   const [phase, setPhase] = useState<UploadPhase>('idle');
   const [progress, setProgress] = useState<UploadProgress | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -68,8 +82,27 @@ export function useVideoUpload({
     [videosApi],
   );
 
+  const directApi = useMemo<DirectUploadApi>(
+    () => ({
+      initiate: (file) => videosApi.initiateDirectUpload(file),
+      complete: async (videoId) => (await videosApi.completeDirectUpload(videoId)).status,
+      abort: (videoId) => videosApi.abortDirectUpload(videoId),
+    }),
+    [videosApi],
+  );
+
+  /** Asked before each upload, so switching the API over needs no new app version. */
+  const chooseMethod = useCallback(async (): Promise<UploadMethod> => {
+    try {
+      return (await videosApi.getUploadOptions()).method;
+    } catch {
+      // An API without direct upload: the resumable upload always works.
+      return 'storage';
+    }
+  }, [videosApi]);
+
   const run = useCallback(
-    async (upload: VideoUpload, resume: boolean) => {
+    async (upload: Upload, resume: boolean) => {
       const videoId = resume ? await upload.resume() : await upload.start();
       if (upload.phase === 'failed') setError(upload.error);
       if (videoId) {
@@ -94,22 +127,44 @@ export function useVideoUpload({
       setFileName(file.name);
       setPhase('preparing');
       // The API keeps the browser's reading of the length until processing reports the real one.
-      const durationSeconds = await readVideoDuration(file);
-      const upload = new VideoUpload({
-        api: uploadApi,
-        putPart: xhrPutPart,
+      const [durationSeconds, chosen] = await Promise.all([
+        readVideoDuration(file),
+        chooseMethod(),
+      ]);
+      setMethod(chosen);
+      const common = {
         file,
         durationSeconds,
         mimeType: mimeTypeOf(file),
-        storageKey,
         onPhase: setPhase,
         onProgress: setProgress,
-      });
+      };
+      let upload: Upload;
+      if (chosen === 'mux') {
+        // Loaded only in the browser, and only when it is needed.
+        const { UpChunk } = await import('@mux/upchunk');
+        const createUploader: CreateChunkUploader = ({ endpoint, file: body }) =>
+          UpChunk.createUpload({
+            endpoint,
+            file: body,
+            chunkSize: MUX_CHUNK_KB,
+            attempts: 5,
+            delayBeforeAttempt: 2,
+          });
+        upload = new MuxVideoUpload({ ...common, api: directApi, createUploader });
+      } else {
+        upload = new VideoUpload({
+          ...common,
+          api: uploadApi,
+          putPart: xhrPutPart,
+          storageKey,
+        });
+      }
       uploadRef.current = upload;
       setProgress(upload.progress());
       void run(upload, false);
     },
-    [run, storageKey, uploadApi],
+    [chooseMethod, directApi, run, storageKey, uploadApi],
   );
 
   const pause = useCallback(() => {
@@ -140,6 +195,8 @@ export function useVideoUpload({
   }, [storageKey]);
 
   return {
+    /** `mux` uploads start over after a failure; `storage` uploads keep their progress. */
+    method,
     phase,
     progress,
     error,

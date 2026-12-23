@@ -24,6 +24,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tutor/video-uploads/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How to upload a video: to our storage or straight to Mux
+         * @description Ask before each upload. `storage`: POST /tutor/video-uploads (resumable parts). `mux`: POST /tutor/video-uploads/direct.
+         */
+        get: operations["TutorVideosController_options_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/direct": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a direct upload to Mux (MUX_DIRECT_UPLOAD)
+         * @description Creates the video (UPLOADING) and a one-time Mux upload link. PUT the file to `uploadUrl`, then poll GET /tutor/videos/{videoId}: PROCESSING once Mux has the file, then READY. Attach it to a lesson once it is PROCESSING or READY.
+         */
+        post: operations["TutorVideosController_initiateDirect_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/direct/{videoId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tell the API a direct upload to Mux has finished
+         * @description Call after the browser has sent the whole file. Safe to retry. Returns the video status: UPLOADING while Mux is still receiving the file (call again in a few seconds), then PROCESSING or READY.
+         */
+        post: operations["TutorVideosController_completeDirect_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tutor/video-uploads/direct/{videoId}/abort": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a direct upload Mux has not received yet; the video is deleted */
+        post: operations["TutorVideosController_abortDirect_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tutor/video-uploads": {
         parameters: {
             query?: never;
@@ -2910,6 +2987,22 @@ export interface components {
             /** @example 3a5b4363-054d-4ddc-aa3c-568d55acb037 */
             requestId: string;
         };
+        VideoUploadOptionsDto: {
+            /**
+             * @description `storage`: resumable upload to our storage (POST /tutor/video-uploads). `mux`: POST /tutor/video-uploads/direct, then PUT the file to Mux.
+             * @enum {string}
+             */
+            method: "storage" | "mux";
+            /** @example 4294967296 */
+            maxSizeBytes: number;
+            /**
+             * @example [
+             *       "video/mp4",
+             *       "video/quicktime"
+             *     ]
+             */
+            allowedTypes: string[];
+        };
         InitiateVideoUploadDto: {
             /** @example Lesson 3 - ගම්‍යතාව.mp4 */
             fileName: string;
@@ -2925,6 +3018,39 @@ export interface components {
             sizeBytes: number;
             /** @description Duration read by the browser before uploading; used by the development stub */
             durationSeconds?: number;
+        };
+        DirectVideoUploadDto: {
+            /**
+             * @description Video id (UPLOADING); poll GET /tutor/videos/{videoId} for its status
+             * @example 42
+             */
+            videoId: string;
+            /** @description PUT the file here from the tutor app (no auth header). Large files may be sent in chunks with Content-Range, e.g. with @mux/upchunk, which also resumes after a dropped connection. */
+            uploadUrl: string;
+            /**
+             * Format: date-time
+             * @description The link stops accepting the file after this time
+             */
+            expiresAt: string;
+        };
+        VideoStatusDto: {
+            /** @example 42 */
+            id: string;
+            /** @enum {string} */
+            status: "UPLOADING" | "PROCESSING" | "READY" | "FAILED";
+            failureReason: string | null;
+            durationSeconds: number | null;
+            /**
+             * @example [
+             *       "360p",
+             *       "720p"
+             *     ]
+             */
+            qualities: string[];
+            thumbnailUrl: string | null;
+            fileName: string | null;
+            /** Format: date-time */
+            updatedAt: string;
         };
         UploadedPartDto: {
             partNumber: number;
@@ -2976,25 +3102,6 @@ export interface components {
         CompleteVideoUploadDto: {
             /** @description Parts with their ETags. Omit to use the parts the storage has received. */
             parts?: components["schemas"]["CompletedPartDto"][];
-        };
-        VideoStatusDto: {
-            /** @example 42 */
-            id: string;
-            /** @enum {string} */
-            status: "UPLOADING" | "PROCESSING" | "READY" | "FAILED";
-            failureReason: string | null;
-            durationSeconds: number | null;
-            /**
-             * @example [
-             *       "360p",
-             *       "720p"
-             *     ]
-             */
-            qualities: string[];
-            thumbnailUrl: string | null;
-            fileName: string | null;
-            /** Format: date-time */
-            updatedAt: string;
         };
         PlaybackDto: {
             /**
@@ -5638,7 +5745,10 @@ export interface components {
     pathItems: never;
 }
 export type ErrorResponseDto = components['schemas']['ErrorResponseDto'];
+export type VideoUploadOptionsDto = components['schemas']['VideoUploadOptionsDto'];
 export type InitiateVideoUploadDto = components['schemas']['InitiateVideoUploadDto'];
+export type DirectVideoUploadDto = components['schemas']['DirectVideoUploadDto'];
+export type VideoStatusDto = components['schemas']['VideoStatusDto'];
 export type UploadedPartDto = components['schemas']['UploadedPartDto'];
 export type UploadSessionDto = components['schemas']['UploadSessionDto'];
 export type PartUrlsRequestDto = components['schemas']['PartUrlsRequestDto'];
@@ -5646,7 +5756,6 @@ export type PartUrlDto = components['schemas']['PartUrlDto'];
 export type PartUrlsDto = components['schemas']['PartUrlsDto'];
 export type CompletedPartDto = components['schemas']['CompletedPartDto'];
 export type CompleteVideoUploadDto = components['schemas']['CompleteVideoUploadDto'];
-export type VideoStatusDto = components['schemas']['VideoStatusDto'];
 export type PlaybackDto = components['schemas']['PlaybackDto'];
 export type WebhookRenditionDto = components['schemas']['WebhookRenditionDto'];
 export type VideoWebhookDto = components['schemas']['VideoWebhookDto'];
@@ -5893,6 +6002,213 @@ export interface operations {
                 };
                 content: {
                     "application/vnd.apple.mpegurl": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_options_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoUploadOptionsDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_initiateDirect_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InitiateVideoUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DirectVideoUploadDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description DIRECT_UPLOAD_DISABLED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_completeDirect_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoStatusDto"];
+                };
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description UPLOAD_INVALID */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+        };
+    };
+    TutorVideosController_abortDirect_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                videoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or expired access token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Role or permission not granted */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description Not found or not yours */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
+                };
+            };
+            /** @description UPLOAD_SESSION_CLOSED */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponseDto"];
                 };
             };
         };
@@ -6879,7 +7195,7 @@ export interface operations {
             query?: {
                 page?: number;
                 pageSize?: number;
-                /** @description Search course titles, tutor names and topics (Sinhala or English) */
+                /** @description Search in Sinhala, English or both: every word must be found in the course (title, descriptions, subject, tutor, exam year, medium or outline). Sinhala joiners and case are ignored; short subject names such as "maths" match. */
                 q?: string;
                 /** @description Filter by subject (S-CAT-02) */
                 subjectId?: number;
