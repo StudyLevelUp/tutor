@@ -7,7 +7,7 @@ import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import { ProgressBar } from '@/ui/components/progress-bar';
-import { Spinner } from '@/ui/components/spinner';
+import { LoadingState, Spinner } from '@/ui/components/spinner';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
 import { useQuery } from '@tanstack/react-query';
@@ -208,10 +208,7 @@ export function VideoUploadPanel({
             </Button>
           ) : null}
           {upload.phase === 'completing' ? (
-            <p className="inline-flex items-center gap-2 text-sm text-text-muted">
-              <Spinner className="size-4" />
-              {t('finishing')}
-            </p>
+            <LoadingState label={t('finishing')} className="text-sm" />
           ) : (
             <Button type="button" variant="ghost" size="sm" onClick={() => void upload.cancel()}>
               <X aria-hidden="true" className="size-4" />

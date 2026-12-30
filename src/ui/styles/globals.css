@@ -105,16 +105,26 @@
   /* ---- Motion: subtle, 150-200 ms ----------------------------------------- */
   --ease-calm: cubic-bezier(0.2, 0, 0, 1);
   --animate-check-pop: check-pop 200ms var(--ease-calm) both;
-  /* Loading squares: each lights up, then fades until its next turn. */
-  --animate-dot-trail: dot-trail 1s linear infinite;
+  /* Loading: squares that light up in turn, and words with a light passing over. */
+  --animate-dot-drive: dot-drive 800ms ease-in-out infinite;
+  --animate-text-shine: text-shine 1.6s linear infinite;
 
-  @keyframes dot-trail {
-    from {
+  @keyframes dot-drive {
+    from,
+    to {
+      fill-opacity: 0.14;
+    }
+    50% {
       fill-opacity: 1;
     }
-    75%,
+  }
+
+  @keyframes text-shine {
+    from {
+      mask-position: 200% 0;
+    }
     to {
-      fill-opacity: 0.15;
+      mask-position: -200% 0;
     }
   }
 
@@ -206,6 +216,14 @@
       transition-duration: 1ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* The words of LoadingState: a mask, so they keep the text colour on any background. */
+@utility shine-mask {
+  @media (prefers-reduced-motion: no-preference) {
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.6) 35%, #000 50%, rgb(0 0 0 / 0.6) 65%);
+    mask-size: 200% 100%;
   }
 }
 

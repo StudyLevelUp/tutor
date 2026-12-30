@@ -2,7 +2,7 @@
 
 import { useAuth } from '@/api/auth';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { Spinner } from '@/ui/components/spinner';
+import { LoadingState } from '@/ui/components/spinner';
 import { useTranslations } from 'next-intl';
 import { useEffect, type ReactNode } from 'react';
 import { loginHref } from '../lib/return-to';
@@ -27,9 +27,8 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 
   if (status !== 'authenticated') {
     return (
-      <div role="status" className="flex flex-col items-center gap-3 py-24 text-text-muted">
-        <Spinner className="size-8 text-primary" />
-        {t('checking')}
+      <div className="flex justify-center py-24">
+        <LoadingState label={t('checking')} />
       </div>
     );
   }
