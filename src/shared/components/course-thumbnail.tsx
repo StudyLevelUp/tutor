@@ -11,12 +11,15 @@ import { SubjectThumbnail } from './subject-thumbnail';
 export function CourseThumbnail({
   url,
   subject,
+  seed,
   sizes,
   priority = false,
   className,
 }: {
   url: string | null;
-  subject: SubjectDto;
+  subject: Pick<SubjectDto, 'code'> | null;
+  /** The course id: picks one of the subject's drawings. */
+  seed?: string | number;
   sizes: string;
   priority?: boolean;
   className?: string;
@@ -34,7 +37,7 @@ export function CourseThumbnail({
           className="object-cover"
         />
       ) : (
-        <SubjectThumbnail subject={subject} className="absolute inset-0" />
+        <SubjectThumbnail subject={subject} seed={seed} />
       )}
     </div>
   );

@@ -145,9 +145,9 @@
     "TECHNOLOGY": "Technology"
   },
   "duration": {
-    "hoursMinutes": "{hours}h {minutes}m",
-    "hours": "{hours}h",
-    "minutes": "{minutes}m",
+    "hoursMinutes": "{hours} h {minutes} min",
+    "hours": "{hours} h",
+    "minutes": "{minutes} min",
     "clock": "{minutes}:{seconds}"
   },
   "home": {
@@ -228,7 +228,6 @@
     "tutorTitle": "Your tutor",
     "experience": "{years, plural, one {# year} other {# years}} of teaching experience",
     "viewTutor": "View full profile",
-    "qualificationsTitle": "Qualifications",
     "reviewsTitle": "Ratings and reviews",
     "averageOutOf": "{rating} out of 5",
     "ratingCount": "{count, plural, =0 {No ratings yet} one {# rating} other {# ratings}}",
@@ -249,14 +248,14 @@
     "enrolError": "We couldn't enrol you. Please try again.",
     "successTitle": "You're enrolled!",
     "successText": "“{title}” is now in My Courses. Let's start with the first lesson.",
-    "notAvailable": "This course is not available right now."
+    "notAvailable": "This course is not available right now.",
+    "wasPrice": "Was"
   },
   "tutor": {
     "metaTitle": "{name}, tutor",
     "subjectsTitle": "Teaches",
     "experienceTitle": "Teaching experience",
     "achievementsTitle": "Achievements",
-    "coursesTitle": "Courses by {name}",
     "noCourses": "No published courses yet.",
     "linksTitle": "Links",
     "currentlyStudying": "Currently studying",
@@ -274,6 +273,14 @@
       "YOUTUBE": "YouTube",
       "LINKEDIN": "LinkedIn",
       "OTHER": "Link"
+    },
+    "about": "About {name}",
+    "verifiedTutor": "Verified tutor",
+    "coursesCount": "{count, plural, one {# course} other {# courses}}",
+    "qualificationsTitle": "Qualifications",
+    "checked": "Checked",
+    "stats": {
+      "label": "At a glance"
     }
   },
   "auth": {

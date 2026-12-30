@@ -352,6 +352,7 @@ export function IncomeByCourseCard({ data }: { data: TutorEarningsDto }) {
                     <CourseThumbnail
                       url={course.thumbnailUrl}
                       subject={course.subject}
+                      seed={course.courseId}
                       sizes="64px"
                       className="w-14 shrink-0 rounded-chip"
                     />
@@ -389,6 +390,7 @@ export function IncomeByCourseCard({ data }: { data: TutorEarningsDto }) {
               <CourseThumbnail
                 url={course.thumbnailUrl}
                 subject={course.subject}
+                seed={course.courseId}
                 sizes="64px"
                 className="w-14 shrink-0 rounded-chip"
               />

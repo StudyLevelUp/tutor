@@ -214,6 +214,7 @@ function DetailsForm({ course }: { course: TutorCourseDto }) {
               <CourseThumbnail
                 url={course.thumbnailUrl}
                 subject={course.subject}
+                seed={course.id}
                 sizes="240px"
                 className="w-full shrink-0 rounded-control sm:w-60"
               />

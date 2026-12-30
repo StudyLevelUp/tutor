@@ -372,6 +372,7 @@ export function CourseList() {
                             <CourseThumbnail
                               url={course.thumbnailUrl}
                               subject={course.subject}
+                              seed={course.id}
                               sizes="80px"
                               className="w-16 shrink-0 rounded-chip"
                             />
@@ -424,6 +425,7 @@ export function CourseList() {
                       <CourseThumbnail
                         url={course.thumbnailUrl}
                         subject={course.subject}
+                        seed={course.id}
                         sizes="64px"
                         className="w-16 shrink-0 rounded-chip"
                       />

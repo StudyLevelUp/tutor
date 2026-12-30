@@ -229,7 +229,6 @@
     "tutorTitle": "ඔබේ ගුරුවරයා",
     "experience": "{years, plural, one {අවුරුදු #} other {අවුරුදු #}}ක ඉගැන්වීමේ පළපුරුද්ද",
     "viewTutor": "සම්පූර්ණ පැතිකඩ බලන්න",
-    "qualificationsTitle": "සුදුසුකම්",
     "reviewsTitle": "ශ්‍රේණිගත කිරීම් සහ අදහස්",
     "averageOutOf": "5න් {rating}",
     "ratingCount": "{count, plural, =0 {තවම ශ්‍රේණිගත කර නැහැ} one {ශ්‍රේණිගත කිරීම් #} other {ශ්‍රේණිගත කිරීම් #}}",
@@ -250,14 +249,14 @@
     "enrolError": "ලියාපදිංචි කරන්න බැරි වුණා. ආයෙ උත්සාහ කරන්න.",
     "successTitle": "ඔබ ලියාපදිංචි වුණා!",
     "successText": "“{title}” දැන් මගේ පාඨමාලා තුළ තියෙනවා. පළමු පාඩමෙන් පටන් ගමු.",
-    "notAvailable": "මේ පාඨමාලාව දැන් ලබාගන්න බැහැ."
+    "notAvailable": "මේ පාඨමාලාව දැන් ලබාගන්න බැහැ.",
+    "wasPrice": "පෙර මිල"
   },
   "tutor": {
     "metaTitle": "{name}, ගුරුවරයා",
     "subjectsTitle": "උගන්වන විෂයයන්",
     "experienceTitle": "ඉගැන්වීමේ පළපුරුද්ද",
     "achievementsTitle": "ජයග්‍රහණ",
-    "coursesTitle": "{name} ගේ පාඨමාලා",
     "noCourses": "තවම පළ කළ පාඨමාලා නැහැ.",
     "linksTitle": "සබැඳි",
     "currentlyStudying": "දැනට හදාරමින්",
@@ -275,6 +274,14 @@
       "YOUTUBE": "YouTube",
       "LINKEDIN": "LinkedIn",
       "OTHER": "සබැඳිය"
+    },
+    "about": "{name} ගැන",
+    "verifiedTutor": "තහවුරු කළ ගුරුවරයා",
+    "coursesCount": "{count, plural, one {පාඨමාලා #} other {පාඨමාලා #}}",
+    "qualificationsTitle": "සුදුසුකම්",
+    "checked": "පරීක්ෂා කළා",
+    "stats": {
+      "label": "කෙටියෙන්"
     }
   },
   "auth": {
