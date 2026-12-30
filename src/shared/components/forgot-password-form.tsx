@@ -53,7 +53,7 @@ export function ForgotPasswordForm() {
   });
 
   const backToLogin = (
-    <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
+    <Link href="/login" className="font-medium text-text underline underline-offset-4 hover:no-underline">
       {t('forgot.backToLogin')}
     </Link>
   );
@@ -85,7 +85,7 @@ export function ForgotPasswordForm() {
             />
           )}
         </FormField>
-        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
+        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {t('forgot.submit')}
         </Button>
       </form>

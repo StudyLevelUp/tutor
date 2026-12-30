@@ -422,7 +422,7 @@ function BuilderLoaded({
                 {t('onLesson')}{' '}
                 <Link
                   href={routes.lesson(course.id, lesson.lesson.id)}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-text underline underline-offset-4 hover:no-underline"
                 >
                   {lesson.lesson.title}
                 </Link>

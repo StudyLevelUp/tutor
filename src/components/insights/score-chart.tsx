@@ -118,7 +118,7 @@ export function ScoreChart({
 
       {/* keyboard and screen-reader access to the same values */}
       <details className="text-sm">
-        <summary className="cursor-pointer text-primary underline-offset-4 hover:underline">
+        <summary className="cursor-pointer text-text underline underline-offset-4 hover:no-underline">
           {t('showTable')}
         </summary>
         <table className="mt-2 w-full max-w-sm text-left">

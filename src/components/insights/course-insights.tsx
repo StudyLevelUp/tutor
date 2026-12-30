@@ -230,7 +230,7 @@ function QuizSection({ courseId, insights }: { courseId: string; insights: Cours
                     {question.isArchived ? null : (
                       <Link
                         href={`${routes.quiz(courseId, question.quizId)}?question=${question.questionId}`}
-                        className="inline-flex min-h-11 items-center gap-1 text-primary underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center gap-1 text-text underline underline-offset-4 hover:no-underline"
                       >
                         {t('hardest.edit')}
                         <ArrowRight aria-hidden="true" className="size-4" />

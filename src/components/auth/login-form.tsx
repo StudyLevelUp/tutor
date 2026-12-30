@@ -92,12 +92,12 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
           </label>
           <Link
             href="/forgot-password"
-            className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center font-medium text-text underline underline-offset-4 hover:no-underline"
           >
             {t('login.forgot')}
           </Link>
         </div>
-        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
+        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {t('login.submit')}
         </Button>
       </form>

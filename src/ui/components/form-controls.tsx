@@ -3,14 +3,14 @@ import type { ComponentProps } from 'react';
 import { cn } from '../lib/utils';
 
 const controlBase =
-  'w-full rounded-control border border-border bg-surface px-3 text-base text-text md:text-ui transition-colors duration-150 placeholder:text-text-muted focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary/30 disabled:cursor-not-allowed disabled:bg-surface-muted aria-invalid:border-danger';
+  'w-full rounded-control border border-border-strong bg-surface px-3 text-base text-text md:text-sm transition-colors duration-150 placeholder:text-text-muted focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary/30 disabled:cursor-not-allowed disabled:bg-surface-muted aria-invalid:border-danger';
 
 /** Text input. 16px text, so iOS Safari does not zoom in on focus. */
 export function Input({ className, type = 'text', ...props }: ComponentProps<'input'>) {
   return (
     <input
       type={type}
-      className={cn(controlBase, 'min-h-11 py-2 md:min-h-10', className)}
+      className={cn(controlBase, 'min-h-11 py-2', className)}
       {...props}
     />
   );
@@ -50,7 +50,7 @@ export function Select({ className, ...props }: ComponentProps<'select'>) {
     <select
       className={cn(
         controlBase,
-        'min-h-11 appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235e6b73%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat py-2 pr-10 md:min-h-10',
+        'min-h-11 appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23151513%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat py-2 pr-10',
         className,
       )}
       {...props}

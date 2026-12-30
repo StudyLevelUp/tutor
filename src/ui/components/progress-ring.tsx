@@ -45,7 +45,7 @@ export function ProgressRing({
           r={radius}
           fill="none"
           strokeWidth={stroke}
-          className="stroke-primary-soft"
+          className="stroke-track"
         />
         <circle
           cx={size / 2}

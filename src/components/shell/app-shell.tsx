@@ -70,12 +70,16 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
       className="flex min-h-11 items-center gap-2 rounded-control"
     >
       <Logo name={brand.name} className="[&>span]:text-lg [&>svg]:size-8" />
-      <span className="rounded-md bg-primary-soft px-1.5 py-px text-xs font-semibold text-primary">
+      <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium text-text">
         {t('tutorBadge')}
       </span>
     </Link>
   );
 }
+
+/** Links at the foot of the side menu. */
+const FOOT_ROW =
+  'flex min-h-11 w-full items-center gap-3 rounded-control px-3 text-left text-base text-text-muted transition-colors hover:bg-surface-muted hover:text-text md:text-sm';
 
 /** Sidebar content, shared by the desktop column and the phone drawer. */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -84,8 +88,8 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const courses = useTutorCourses();
   const courseCount = courses.data?.length;
   return (
-    <div className="flex h-full flex-col px-3.5 pt-5 pb-4">
-      <div className="px-1.5 pb-5">
+    <div className="flex h-full flex-col px-4 pt-6 pb-5">
+      <div className="px-3 pb-4">
         <BrandLink onNavigate={onNavigate} />
       </div>
       <nav aria-label={t('mainNav')} className="flex-1">
@@ -100,21 +104,25 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors md:min-h-10 md:text-ui',
+                    'flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors md:text-sm',
                     active
-                      ? 'bg-primary-soft font-semibold text-primary'
-                      : 'font-medium text-text hover:bg-surface-muted',
+                      ? 'bg-highlight font-semibold text-text lg:bg-surface lg:ring-1 lg:ring-border'
+                      : 'text-text-muted hover:bg-surface-muted hover:text-text',
                   )}
                 >
                   <Icon
                     aria-hidden="true"
-                    className={cn('size-[1.125rem]', active ? 'text-primary' : 'text-text-muted')}
+                    className="size-[1.125rem]"
                   />
                   <span className="flex-1">{t(`nav.${item.label}`)}</span>
                   {item.label === 'courses' && courseCount ? (
-                    <span className="text-xs font-medium text-text-muted tabular-nums">
-                      {courseCount}
-                    </span>
+                    <span className="text-xs font-normal tabular-nums">{courseCount}</span>
+                  ) : null}
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="hidden size-2 rounded-full bg-highlight ring-1 ring-text lg:block"
+                    />
                   ) : null}
                 </Link>
               </li>
@@ -123,20 +131,19 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         </ul>
       </nav>
       <div className="flex flex-col gap-0.5">
+        <Link href={routes.profilePreview} onClick={onNavigate} className={FOOT_ROW}>
+          <ExternalLink aria-hidden="true" className="size-[1.125rem]" />
+          {t('publicProfile')}
+        </Link>
         <FeedbackDialog
           trigger={(open) => (
-            <button
-              type="button"
-              onClick={open}
-              className="flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-ui text-text transition-colors hover:bg-surface-muted"
-            >
-              <MessageSquare aria-hidden="true" className="size-[1.125rem] text-text-muted" />
+            <button type="button" onClick={open} className={FOOT_ROW}>
+              <MessageSquare aria-hidden="true" className="size-[1.125rem]" />
               {t('feedback')}
             </button>
           )}
         />
         <LanguageRow />
-        <div className="mx-1 my-2.5 h-px bg-border" />
         <AccountMenu variant="sidebar" onNavigate={onNavigate} />
       </div>
     </div>
@@ -169,7 +176,7 @@ function AccountMenu({
       {variant === 'sidebar' ? (
         <DropdownMenuTrigger
           aria-label={tn('account')}
-          className="flex w-full items-center gap-2.5 rounded-control p-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+          className="flex w-full items-center mt-2 gap-3 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
         >
           <TutorAvatar name={name} photoUrl={photo} size="xs" />
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -181,7 +188,7 @@ function AccountMenu({
       ) : (
         <DropdownMenuTrigger
           aria-label={tn('account')}
-          className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-primary-soft"
+          className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-border-strong"
         >
           <TutorAvatar name={name} photoUrl={photo} size="xs" />
         </DropdownMenuTrigger>
@@ -262,7 +269,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {tc('skipToContent')}
       </a>
-      <aside className="sticky top-0 hidden h-dvh w-62 shrink-0 border-r border-border bg-surface lg:block">
+      <aside className="sticky top-0 hidden h-dvh w-62 shrink-0 lg:block">
         <SidebarNav />
       </aside>
       <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -277,11 +284,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Phones: menu, logo, account. Desktop: the breadcrumb, except on the dashboard. */}
+        {/* Phones: menu, logo, account. Desktop: the breadcrumb, on pages inside another page. */}
         <header
           className={cn(
-            'sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b border-border bg-surface/95 px-2 backdrop-blur md:px-8 lg:min-h-14',
-            pathname === routes.dashboard && 'lg:hidden',
+            'sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b border-border bg-surface px-2 md:px-8 lg:static lg:mx-auto lg:mt-6 lg:min-h-0 lg:w-full lg:max-w-[71rem] lg:border-0 lg:bg-transparent',
+            // Desktop: only pages inside another page say where they are.
+            pathname.split('/').filter(Boolean).length < 2 && 'lg:hidden',
           )}
         >
           <Button

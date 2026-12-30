@@ -194,7 +194,7 @@ function FileRow({
           href={attachment.downloadUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="truncate font-medium text-primary underline-offset-4 hover:underline"
+          className="truncate font-medium text-text underline underline-offset-4 hover:no-underline"
         >
           {attachment.displayName}
         </a>

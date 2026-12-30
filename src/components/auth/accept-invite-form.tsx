@@ -143,7 +143,7 @@ export function AcceptInviteForm({ token }: { token: string | null }) {
             />
           )}
         </FormField>
-        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
+        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {tt('inviteSubmit')}
         </Button>
       </form>

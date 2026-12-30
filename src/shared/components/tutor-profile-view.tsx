@@ -127,7 +127,7 @@ export function TutorProfileView({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="inline-flex min-h-11 items-center gap-2 text-primary underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center gap-2 text-text underline underline-offset-4 hover:no-underline"
                     >
                       <ExternalLink aria-hidden="true" className="size-4" />
                       {t(`tutor.social.${link.platform}`)}

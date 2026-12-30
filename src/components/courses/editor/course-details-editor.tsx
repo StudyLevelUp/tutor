@@ -80,7 +80,7 @@ function QuestionDocument({ course, disabled }: { course: TutorCourseDto; disabl
             href={document.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-w-0 flex-1 truncate text-primary underline-offset-4 hover:underline"
+            className="min-w-0 flex-1 truncate text-text underline underline-offset-4 hover:no-underline"
           >
             {document.fileName}
           </a>

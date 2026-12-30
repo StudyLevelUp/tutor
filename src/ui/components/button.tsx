@@ -6,23 +6,26 @@ import { Spinner } from './spinner';
 
 export const buttonVariants = cva(
   // min-h-11 = 44px: the minimum tap target on mobile.
-  'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-control px-4 py-2 text-base font-semibold whitespace-nowrap transition-colors duration-150 ease-calm disabled:pointer-events-none disabled:opacity-50 md:min-h-10 md:text-ui [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-control px-4 py-2 text-base font-medium whitespace-nowrap transition-colors duration-150 ease-calm disabled:pointer-events-none disabled:opacity-50 md:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         primary: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-hover',
+        /** The one next step on a screen. */
+        highlight:
+          'bg-highlight font-semibold text-text hover:bg-highlight-hover active:bg-highlight-hover',
         secondary: 'bg-primary-soft text-primary-hover hover:bg-primary-soft/70',
         outline:
-          'border border-border bg-surface text-text hover:border-border-strong hover:bg-surface-muted',
+          'border border-border-strong bg-surface text-text hover:bg-surface-muted',
         ghost: 'text-text hover:bg-surface-muted',
         danger: 'bg-danger text-on-primary hover:bg-danger/90',
-        link: 'min-h-0 px-0 text-primary underline-offset-4 hover:underline',
+        link: 'min-h-0 px-0 text-primary underline underline-offset-4 hover:no-underline',
       },
       size: {
         sm: 'min-h-9 px-3 text-sm md:min-h-8 md:text-sm',
         md: '',
         lg: 'min-h-12 px-6 text-lg md:min-h-12 md:text-base',
-        icon: 'size-11 px-0 md:size-10',
+        icon: 'size-11 px-0',
       },
       fullWidth: {
         true: 'w-full',

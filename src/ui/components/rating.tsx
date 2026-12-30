@@ -24,7 +24,7 @@ export function RatingStars({
         const fill = Math.min(1, Math.max(0, Math.round((value - position + 1) * 2) / 2));
         return (
           <span key={position} className={cn('relative', iconSize)} aria-hidden="true">
-            <Star className={cn('absolute inset-0 text-border', iconSize)} fill="currentColor" />
+            <Star className={cn('absolute inset-0 text-border-strong', iconSize)} fill="currentColor" />
             {fill > 0 ? (
               <span
                 className="absolute inset-0 overflow-hidden"
@@ -69,7 +69,7 @@ export function RatingBreakdown({
             </span>
             <span
               aria-hidden="true"
-              className="h-2 flex-1 overflow-hidden rounded-full bg-surface-muted"
+              className="h-2 flex-1 overflow-hidden rounded-full bg-track"
             >
               <span
                 className="block h-full rounded-full bg-accent"

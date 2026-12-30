@@ -1,9 +1,16 @@
-import { Badge } from '@/ui/components/badge';
 import { cn } from '@/ui/lib/utils';
 import { useTranslations } from 'next-intl';
-import { statusTone, type CourseStatus } from '@/lib/course-status';
+import type { CourseStatus } from '@/lib/course-status';
 
-/** Draft / Submitted / Published / Changes requested / Unpublished (T-CRS-06). */
+const DOT: Record<CourseStatus, string> = {
+  DRAFT: 'bg-text',
+  SUBMITTED: 'bg-text',
+  CHANGES_REQUESTED: 'bg-warning',
+  PUBLISHED: 'bg-success',
+  UNPUBLISHED: 'bg-text-muted',
+};
+
+/** A coloured dot and the status name: Draft / Submitted / Published / Changes requested / Unpublished (T-CRS-06). */
 export function CourseStatusBadge({
   status,
   className,
@@ -13,15 +20,14 @@ export function CourseStatusBadge({
 }) {
   const t = useTranslations('courseStatus');
   return (
-    <Badge
-      tone={statusTone(status)}
+    <span
       className={cn(
-        'gap-1.5 rounded-full px-2.5 text-xs font-semibold whitespace-nowrap',
+        'inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap',
         className,
       )}
     >
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+      <span aria-hidden="true" className={cn('size-2 rounded-full', DOT[status])} />
       {t(status)}
-    </Badge>
+    </span>
   );
 }

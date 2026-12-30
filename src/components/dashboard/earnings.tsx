@@ -213,7 +213,7 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
       </div>
 
       <details className="border-t border-border pt-3 text-sm">
-        <summary className="cursor-pointer font-medium text-primary underline-offset-4 hover:underline">
+        <summary className="cursor-pointer font-medium text-text underline underline-offset-4 hover:no-underline">
           {t('showTable')}
         </summary>
         <div className="overflow-x-auto">
@@ -433,7 +433,7 @@ export function IncomeByCourseCard({ data }: { data: TutorEarningsDto }) {
       </ul>
       <Link
         href={routes.courses}
-        className="self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
+        className="self-start text-sm font-medium text-text underline underline-offset-4 hover:no-underline"
       >
         {td('allCourses')}
       </Link>

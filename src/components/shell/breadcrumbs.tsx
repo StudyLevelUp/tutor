@@ -78,7 +78,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
 
   return (
     <nav aria-label={t('breadcrumb')} className={cn('overflow-hidden', className)}>
-      <ol className="flex min-w-0 items-center gap-1 text-sm md:text-ui">
+      <ol className="flex min-w-0 items-center gap-1 text-[0.8125rem]">
         {crumbs.map((crumb, index) => (
           <li key={`${String(index)}-${crumb.label}`} className="flex min-w-0 items-center gap-1">
             {index > 0 ? (
@@ -98,7 +98,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
             ) : (
               <span
                 aria-current={index === last ? 'page' : undefined}
-                className="truncate font-semibold"
+                className="truncate"
               >
                 {crumb.label}
               </span>

@@ -18,8 +18,8 @@ export const brand = {
     tutor: 'eLearner Tutor',
     admin: 'eLearner Admin',
   },
-  /** Theme colour of the browser UI on mobile (matches --color-primary). */
-  themeColor: '#1C3AA9',
+  /** Theme colour of the browser UI on mobile (matches --color-background). */
+  themeColor: '#F8F8F5',
   /** Contact for the pilot (feedback, privacy questions). */
   supportEmail: 'info@elearner.lk',
 } as const;

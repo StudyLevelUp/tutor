@@ -2,7 +2,7 @@ import { brand } from '@/config/brand';
 import { routing } from '@/i18n/routing';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { Geist, Noto_Sans_Sinhala } from 'next/font/google';
+import { Geist, Geist_Mono, Noto_Sans_Sinhala } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 import type { ReactNode } from 'react';
@@ -14,6 +14,11 @@ import '../globals.css';
 const geist = Geist({
   subsets: ['latin'],
   variable: '--font-geist',
+  display: 'swap',
+});
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
   display: 'swap',
 });
 const notoSansSinhala = Noto_Sans_Sinhala({
@@ -50,7 +55,11 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
   return (
     // The app has its own English and Sinhala. A browser translating the page
     // rewrites text under React and crashes the next update (removeChild).
-    <html lang={locale} translate="no" className={`${geist.variable} ${notoSansSinhala.variable}`}>
+    <html
+      lang={locale}
+      translate="no"
+      className={`${geist.variable} ${geistMono.variable} ${notoSansSinhala.variable}`}
+    >
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

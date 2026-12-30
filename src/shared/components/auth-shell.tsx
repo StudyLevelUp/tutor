@@ -1,97 +1,68 @@
-import { brand } from '@/config/brand';
-import { Check } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { LETTER_E, LogoMark } from '@/ui/components/logo';
 
-/**
- * The sapphire side of the log in / password pages (desktop only): what the
- * tutor app is for, three facts and the brand sign-off.
- * Decorative apart from the facts.
- */
-function BrandPanel() {
-  const t = useTranslations();
-  const locale = useLocale();
+/** A lesson frame: the path of a projectile, its velocity split into two parts. */
+function LessonDrawing() {
+  return (
+    <svg viewBox="40 40 570 285" aria-hidden="true" className="w-full max-w-[36rem]">
+      <g fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round">
+        <path d="M70 285H580M70 285V60" stroke="#8F8F86" />
+        <path d="M70 285Q300 -40 530 285" strokeDasharray="7 9" />
+        <path d="M70 285H150V172" stroke="#C9C9C0" strokeDasharray="3 7" />
+        <path
+          d="M70 285L150 172M150 172l-4 17M150 172l-16 7"
+          stroke="var(--color-highlight)"
+          strokeWidth="4"
+        />
+        <path d="M104 285a34 34 0 0 0-14-28" />
+      </g>
+      <circle cx="300" cy="122" r="9" fill="var(--color-highlight)" />
+      <g fill="#FFFFFF" fontSize="17">
+        <text x="134" y="158">
+          u
+        </text>
+        <text x="112" y="270">
+          θ
+        </text>
+        <text x="84" y="311">
+          u cos θ
+        </text>
+        <text x="160" y="236">
+          u sin θ
+        </text>
+        <text x="300" y="315" textAnchor="middle">
+          Range R
+        </text>
+        <text x="372" y="70" fontSize="24">
+          R = u² sin 2θ / g
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+/** The dark side of the signed-out pages (desktop only): a lesson, and what the app is for. */
+export function BrandPanel() {
+  const t = useTranslations('auth.tutorPanel');
   return (
     <aside
-      aria-label={t('auth.tutorPanel.label')}
-      className="relative isolate hidden overflow-hidden rounded-[20px] bg-[linear-gradient(160deg,#1c3aa9_0%,#162f8c_60%,#11266f_100%)] p-10 text-on-primary lg:flex lg:flex-col lg:justify-between xl:p-12"
+      aria-label={t('label')}
+      className="hidden flex-col items-center justify-center gap-12 bg-stage p-12 text-on-primary lg:flex"
     >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 600 700"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 -z-10 size-full"
-      >
-        <path
-          d="M-20 640C160 470 360 410 640 430"
-          stroke="#FFFFFF"
-          strokeOpacity=".09"
-          strokeWidth="2"
-          fill="none"
-        />
-        <path
-          d="M-20 700C180 520 380 470 640 490"
-          stroke="#FFFFFF"
-          strokeOpacity=".06"
-          strokeWidth="2"
-          fill="none"
-        />
-        <path
-          d="M-20 760C200 580 400 530 640 550"
-          stroke="#C99A2E"
-          strokeOpacity=".28"
-          strokeWidth="2"
-          fill="none"
-        />
-      </svg>
-
-      <div className="flex flex-col gap-8">
-        <LogoMark tone="inverted" className="size-11 self-start" />
-        <p className="max-w-[16ch] text-4xl leading-[1.12] font-semibold tracking-[-0.03em] text-on-primary">
-          {t('auth.tutorPanel.title')}
-        </p>
-        <ul className="flex flex-col gap-3.5">
+      <LessonDrawing />
+      <div className="flex w-full max-w-[36rem] flex-col gap-4">
+        <p className="text-2xl leading-snug font-semibold tracking-[-0.02em]">{t('title')}</p>
+        <ul className="flex flex-col gap-2 text-ui text-white/80">
           {(['point1', 'point2', 'point3'] as const).map((key) => (
-            <li key={key} className="flex items-start gap-3 text-white/85">
-              <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-white/15">
-                <Check aria-hidden="true" className="size-3.5 text-white" strokeWidth={3} />
-              </span>
-              {t(`auth.tutorPanel.${key}`)}
-            </li>
+            <li key={key}>{t(key)}</li>
           ))}
         </ul>
-      </div>
-
-      <svg
-        aria-hidden="true"
-        viewBox="10 10 28 28"
-        className="pointer-events-none absolute -right-16 -bottom-16 -z-10 h-[22rem] w-auto opacity-[0.07]"
-      >
-        <path
-          d={LETTER_E}
-          stroke="#FFFFFF"
-          strokeWidth="5.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      </svg>
-
-      <div className="mt-10 flex items-center justify-between gap-4 border-t border-white/15 pt-6 text-sm">
-        <span className="font-semibold tracking-[-0.01em] text-white">{brand.name}.lk</span>
-        <span className="text-white/70">
-          {locale === 'en' ? brand.tagline.en : brand.tagline.si}
-        </span>
       </div>
     </aside>
   );
 }
 
-/**
- * Log in / register / password pages: the form on the left, the sapphire
- * brand panel on the right (desktop). Phones get the form alone.
- */
+/** Log in, invitation and password pages: a title and the form. */
 export function AuthShell({
   title,
   subtitle,
@@ -104,26 +75,15 @@ export function AuthShell({
   footer?: ReactNode;
 }) {
   return (
-    <div className="bg-surface">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-10 md:px-6 md:py-14 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-10">
-        <div className="flex flex-col justify-center">
-          <div className="mx-auto flex w-full max-w-[25rem] flex-col gap-7">
-            <div className="flex flex-col gap-2">
-              <h1 className="text-[1.75rem] leading-tight font-semibold tracking-[-0.025em] md:text-[2rem]">
-                {title}
-              </h1>
-              {subtitle ? <p className="text-text-muted">{subtitle}</p> : null}
-            </div>
-            {children}
-            {footer ? (
-              <div className="border-t border-border pt-6 text-center text-text-muted">
-                {footer}
-              </div>
-            ) : null}
-          </div>
-        </div>
-        <BrandPanel />
+    <div className="m-auto flex w-full max-w-[25rem] flex-col gap-7 py-10">
+      <div className="flex flex-col gap-2">
+        <h1 className="text-[1.75rem] leading-tight tracking-[-0.03em] md:text-[2.125rem]">
+          {title}
+        </h1>
+        {subtitle ? <p className="text-text-muted">{subtitle}</p> : null}
       </div>
+      {children}
+      {footer ? <div className="text-sm text-text-muted">{footer}</div> : null}
     </div>
   );
 }

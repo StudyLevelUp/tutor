@@ -185,7 +185,7 @@ function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
             </div>
             <Link
               href={routes.course(course.id)}
-              className="shrink-0 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+              className="shrink-0 text-sm font-semibold text-text underline underline-offset-4 hover:no-underline"
             >
               {t('fix')}
             </Link>
@@ -209,7 +209,7 @@ function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
           </div>
           <Link
             href={routes.course(course.id)}
-            className="shrink-0 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            className="shrink-0 text-sm font-semibold text-text underline underline-offset-4 hover:no-underline"
           >
             {t('open')}
           </Link>

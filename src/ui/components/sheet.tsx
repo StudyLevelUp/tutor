@@ -36,7 +36,7 @@ export function SheetContent({
       <DialogPrimitive.Content
         aria-describedby={undefined}
         className={cn(
-          'fixed z-50 flex flex-col overflow-y-auto bg-surface shadow-raised duration-200 focus:outline-none data-[state=closed]:animate-out data-[state=open]:animate-in',
+          'fixed z-50 flex flex-col overflow-y-auto bg-background shadow-raised duration-200 focus:outline-none data-[state=closed]:animate-out data-[state=open]:animate-in',
           SIDES[side],
           className,
         )}

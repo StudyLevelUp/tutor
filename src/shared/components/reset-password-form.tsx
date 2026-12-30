@@ -177,7 +177,7 @@ export function ResetPasswordForm({
             />
           )}
         </FormField>
-        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
+        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {t('reset.submit')}
         </Button>
       </form>

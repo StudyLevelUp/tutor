@@ -1,8 +1,8 @@
 /*
- * eLearner design system, "Ceylon Sapphire" (shared by the Student App and
- * the Tutor App). White work surfaces, deep ink text, one sapphire blue for
- * actions and progress, and a little gold for ratings and exam highlights. The content (video, text,
- * questions) leads; the interface recedes. Every text colour passes WCAG AA on
+ * eLearner design system, "Highlighter". Off-white pages, black text and
+ * buttons, and one highlighter yellow. Yellow marks where you are or what to do
+ * next, the way a student marks a textbook, so use it sparingly. The content
+ * (video, text, questions) leads; the interface recedes. Every text colour passes WCAG AA on
  * the background and on white.
  *
  * Apps import this file from their own globals.css. Tailwind scans the
@@ -16,38 +16,44 @@
 
 @theme {
   /* ---- Neutrals ------------------------------------------------------------ */
-  --color-background: #f6f7f9; /* page background (cool, quiet) */
+  --color-background: #f8f8f5; /* page background (off-white) */
   --color-surface: #ffffff; /* cards, sheets, dialogs, the reading column */
-  --color-surface-muted: #eef0f4; /* side panels, hovers, inactive tabs, skeletons */
-  --color-border: #e6e8ec; /* dividers, card and input borders */
-  --color-border-strong: #d0d5de; /* input borders on hover, emphasised rules */
-  --color-text: #0b1220; /* main text (ink) */
-  --color-text-muted: #545e6f; /* secondary text, captions (5.9:1 on background) */
+  --color-surface-muted: #f0f0eb; /* side panels, hovers, inactive tabs, skeletons */
+  --color-border: #e2e2db; /* dividers, card and input borders */
+  --color-border-strong: #cfcfc6; /* input borders on hover, emphasised rules */
+  --color-text: #151513; /* main text (ink) */
+  --color-text-muted: #5f5f58; /* secondary text, captions (6:1 on background) */
 
-  /* ---- Action / progress (sapphire) ----------------------------------------- */
-  --color-primary: #1c3aa9; /* buttons, links, active states, progress */
-  --color-primary-hover: #162f8c;
-  --color-primary-soft: #eef2fd; /* selected rows, progress track, info boxes */
-  --color-chart: #3d56d6; /* the one data colour of single-series charts (validated) */
+  /* ---- Action / progress (black) -------------------------------------------- */
+  --color-primary: #151513; /* buttons, links, active states, progress */
+  --color-primary-hover: #33332e;
+  --color-primary-soft: #ebebe5; /* selected rows, info boxes */
+  --color-track: #ddddd5; /* the empty part of a progress bar */
+  --color-chart: #151513; /* the one data colour of single-series charts */
+  --color-chart-muted: #a3a39a; /* the second state, e.g. attempts that did not pass */
   --color-on-primary: #ffffff;
-  --color-stage: #0b1220; /* the dark field around the lesson video */
+  --color-stage: #1d1d1a; /* the dark field around the lesson video */
 
-  /* Gold: ratings and small highlights (past-paper tags) only. Never text on
-   * light backgrounds: use accent-dark for gold text. */
-  --color-accent: #c99a2e;
-  --color-accent-dark: #7a5a12; /* accent-coloured text (6.6:1 on accent-soft) */
-  --color-accent-soft: #faf3e2;
+  /* Highlighter: "you are here" or "do this next". One thing per screen, as a
+   * background with black text on it. Never as a text colour. */
+  --color-highlight: #ffd21f;
+  --color-highlight-hover: #f5c600;
+
+  /* Ratings and small tags (past-paper questions). */
+  --color-accent: #151513;
+  --color-accent-dark: #4d4100; /* text on accent-soft */
+  --color-accent-soft: #fff3b8;
 
   /* ---- Status (always with an icon or a label, never colour alone) ---------- */
-  --color-success: #13774a;
-  --color-success-soft: #e6f4ec;
-  --color-warning: #8a4a05;
-  --color-warning-soft: #fdf3e1;
+  --color-success: #1f7a4c;
+  --color-success-soft: #e8f3ec;
+  --color-warning: #b5390f;
+  --color-warning-soft: #fbece5;
   --color-danger: #b3261e;
   --color-danger-soft: #fcebea;
 
   /* ---- Subject covers (each cover also shows the subject name and icon) ---- */
-  --color-subject-maths: #1c3aa9;
+  --color-subject-maths: #26324f;
   --color-subject-physics: #0b6584;
   --color-subject-chemistry: #8a3270;
   --color-subject-biology: #2a6a3b;
@@ -55,7 +61,7 @@
 
   /* ---- shadcn/ui aliases (components added with the shadcn CLI) ----------
    * shadcn's own `accent` (subtle hover) is NOT aliased: here `accent` is the
-   * brand amber. Use `surface-muted` for hover backgrounds instead. */
+   * brand accent. Use `surface-muted` for hover backgrounds instead. */
   --color-foreground: var(--color-text);
   --color-card: var(--color-surface);
   --color-card-foreground: var(--color-text);
@@ -77,6 +83,8 @@
   --font-sans:
     var(--font-geist), var(--font-noto-sinhala), 'Noto Sans Sinhala', 'Iskoola Pota', ui-sans-serif,
     system-ui, sans-serif;
+  /* Time codes and order numbers. */
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Interface text (buttons, menus, tabs, inputs, navigation) on desktop: one
    * step below body text, as in most professional apps. Phones keep 16 px. */
@@ -88,8 +96,8 @@
   --radius-card: 12px; /* cards, dialogs */
   --radius-chip: 6px; /* badges, tags */
   /* Cards sit on a border, not a cloud: shadows are for things that float. */
-  --shadow-soft: 0 1px 2px rgb(21 28 43 / 0.05);
-  --shadow-raised: 0 2px 6px rgb(21 28 43 / 0.06), 0 12px 28px rgb(21 28 43 / 0.1);
+  --shadow-soft: 0 0 0 0 transparent;
+  --shadow-raised: 0 2px 6px rgb(21 21 19 / 0.06), 0 12px 28px rgb(21 21 19 / 0.12);
 
   /* ---- Motion: subtle, 150-200 ms ----------------------------------------- */
   --ease-calm: cubic-bezier(0.2, 0, 0, 1);
@@ -138,7 +146,6 @@
   }
 
   h1 {
-    @apply font-bold;
     letter-spacing: -0.02em;
   }
 
@@ -153,7 +160,7 @@
   }
 
   ::selection {
-    @apply bg-primary/20 text-text;
+    @apply bg-highlight text-text;
   }
 
   ::placeholder {
@@ -310,7 +317,7 @@
   }
 }
 
-/* Checkbox in the brand style: soft border when off, sapphire with a white tick when on.
+/* Checkbox in the brand style: soft border when off, black with a white tick when on.
  * Still a native input, so forms, labels and keyboards work as before. */
 @layer components {
   .ui-checkbox {
@@ -407,5 +414,17 @@
         visibility: hidden;
       }
     }
+  }
+}
+
+/* Radio button in the brand style: a black dot. Native, like .ui-checkbox. */
+@layer components {
+  .ui-radio {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
   }
 }

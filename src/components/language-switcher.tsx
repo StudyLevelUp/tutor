@@ -58,11 +58,11 @@ export function LanguageRow({ className }: { className?: string }) {
         });
       }}
       className={cn(
-        'flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-ui text-text transition-colors hover:bg-surface-muted disabled:opacity-60',
+        'flex min-h-11 w-full items-center gap-3 rounded-control px-3 text-left text-base text-text-muted transition-colors hover:bg-surface-muted hover:text-text md:text-sm disabled:opacity-60',
         className,
       )}
     >
-      <Languages aria-hidden="true" className="size-[1.125rem] text-text-muted" />
+      <Languages aria-hidden="true" className="size-[1.125rem]" />
       <span className="flex-1">{t(next)}</span>
       <span lang={locale} className="text-xs text-text-muted">
         {t('label')}
