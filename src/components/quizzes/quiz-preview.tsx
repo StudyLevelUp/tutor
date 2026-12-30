@@ -48,7 +48,7 @@ function PreviewBody({ quizId }: { quizId: string }) {
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-col gap-2 border-b border-border px-5 pb-3">
+      <div className="flex flex-col gap-2 px-5 pt-4 sm:px-6">
         <p className="text-sm text-text-muted">
           {t('meta', { passMark: quiz.passMarkPercent, questions: total })}
           {quiz.timeLimitSeconds ? (
@@ -66,9 +66,9 @@ function PreviewBody({ quizId }: { quizId: string }) {
         <p className="font-semibold">{tq('questionOf', { number: current + 1, total })}</p>
         <ProgressBar value={(answered / total) * 100} label={tq('progressLabel')} className="h-1" />
       </div>
-      <div className="flex flex-col gap-5 px-5 py-5">
+      <div className="flex flex-col gap-5 px-5 py-5 sm:px-6">
         {question.questionText ? (
-          <p className="text-lg leading-relaxed font-medium whitespace-pre-line">
+          <p className="text-base leading-relaxed font-medium whitespace-pre-line">
             {question.questionText}
           </p>
         ) : null}
@@ -91,7 +91,7 @@ function PreviewBody({ quizId }: { quizId: string }) {
           optionLabel={(letter) => tq('optionLabel', { letter })}
         />
       </div>
-      <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-border bg-surface px-5 py-3">
+      <div className="sticky bottom-0 flex items-center justify-between gap-2 border-t border-border bg-surface px-5 py-3 sm:px-6">
         <Button
           variant="outline"
           disabled={current === 0}
@@ -103,7 +103,7 @@ function PreviewBody({ quizId }: { quizId: string }) {
           {tq('previous')}
         </Button>
         <Button
-          variant={current === total - 1 ? 'outline' : 'primary'}
+          variant={current === total - 1 ? 'outline' : 'highlight'}
           disabled={current === total - 1}
           onClick={() => {
             setIndex(current + 1);
@@ -141,12 +141,12 @@ export function QuizPreview({
         closeLabel={tc('close')}
         className="max-h-[92dvh] gap-0 overflow-y-auto p-0 sm:max-w-3xl"
       >
-        <div className="flex flex-col gap-2 p-5 pr-16">
-          <p className="inline-flex items-center gap-1.5 self-start rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent-dark">
+        <div className="flex flex-col gap-1 border-b border-border px-5 py-4 pr-16 sm:px-6">
+          <p className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium">
             <Eye aria-hidden="true" className="size-4" />
             {t('badge')}
           </p>
-          <DialogTitle className="text-xl font-semibold">{title}</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
           <p className="text-sm text-text-muted">{t('hint')}</p>
         </div>
         {open ? <PreviewBody quizId={quizId} /> : null}

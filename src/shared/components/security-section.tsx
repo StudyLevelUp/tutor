@@ -10,6 +10,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { Input } from '@/ui/components/form-controls';
@@ -94,7 +95,9 @@ function ChangePasswordDialog({
       }}
     >
       <DialogContent closeLabel={tc('close')}>
-        <DialogTitle className="pr-10">{t('changePassword')}</DialogTitle>
+        <DialogHeader>
+          <DialogTitle>{t('changePassword')}</DialogTitle>
+        </DialogHeader>
         <form
           noValidate
           onSubmit={(event) => void onSubmit(event)}
@@ -152,7 +155,7 @@ function ChangePasswordDialog({
             >
               {tc('cancel')}
             </Button>
-            <Button type="submit" loading={isSubmitting}>
+            <Button type="submit" variant="highlight" loading={isSubmitting}>
               {t('changePassword')}
             </Button>
           </DialogFooter>
@@ -219,10 +222,12 @@ function DeleteAccountDialog({
       }}
     >
       <DialogContent closeLabel={tc('close')}>
-        <DialogTitle className="pr-10">{t('deleteTitle')}</DialogTitle>
-        <DialogDescription className="mt-2">
-          {t('dangerText')} {t('deleteText')}
-        </DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{t('deleteTitle')}</DialogTitle>
+          <DialogDescription>
+            {t('dangerText')} {t('deleteText')}
+          </DialogDescription>
+        </DialogHeader>
         <form
           noValidate
           onSubmit={(event) => void onSubmit(event)}

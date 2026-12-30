@@ -15,6 +15,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { Checkbox, Input, Select, Textarea } from '@/ui/components/form-controls';
@@ -314,7 +315,7 @@ function QualificationForm({
           )}
         </FormField>
       </div>
-      <label className="inline-flex min-h-11 cursor-pointer items-center gap-2">
+      <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
         <Checkbox
           {...form.register('isCurrentlyStudying', {
             onChange: () => {
@@ -334,8 +335,8 @@ function QualificationForm({
         {(field) => <Textarea {...field} {...form.register('description')} rows={3} />}
       </FormField>
 
-      <fieldset className="flex flex-col gap-2 rounded-control border border-border p-4">
-        <legend className="px-1 font-medium">{t('documents')}</legend>
+      <fieldset className="flex flex-col gap-2 rounded-control bg-surface-muted p-4">
+        <legend className="float-left w-full text-sm font-medium">{t('documents')}</legend>
         <p className="flex items-center gap-2 text-sm text-text-muted">
           <Lock aria-hidden="true" className="size-4 shrink-0" />
           {t('documentsPrivate')}
@@ -364,7 +365,6 @@ function QualificationForm({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 className="self-start"
                 onClick={() => stagedInput.current?.click()}
               >
@@ -397,7 +397,7 @@ function QualificationForm({
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={isSubmitting}>
+        <Button type="submit" variant="highlight" loading={isSubmitting}>
           {qualification ? tc('save') : t('add')}
         </Button>
       </DialogFooter>
@@ -420,10 +420,10 @@ export function QualificationDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc('close')} className="sm:max-w-lg">
-        <DialogTitle className="pr-10">
-          {qualification ? t('editTitle') : t('addTitle')}
-        </DialogTitle>
-        <DialogDescription className="sr-only">{t('dialogHint')}</DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{qualification ? t('editTitle') : t('addTitle')}</DialogTitle>
+          <DialogDescription>{t('dialogHint')}</DialogDescription>
+        </DialogHeader>
         {open ? (
           <QualificationForm
             key={qualification?.id ?? 'new'}

@@ -3,7 +3,14 @@
 import { Minus, Plus } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Button } from './button';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from './dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from './dialog';
 import { Spinner } from './spinner';
 
 export interface ImageCropLabels {
@@ -176,8 +183,10 @@ function Cropper({
 
   return (
     <>
-      <DialogTitle>{labels.title}</DialogTitle>
-      <DialogDescription className="mt-1">{labels.hint}</DialogDescription>
+      <DialogHeader>
+        <DialogTitle>{labels.title}</DialogTitle>
+        <DialogDescription>{labels.hint}</DialogDescription>
+      </DialogHeader>
       <div
         ref={frameRef}
         role="img"
@@ -283,6 +292,7 @@ function Cropper({
         </Button>
         <Button
           type="button"
+          variant="highlight"
           loading={busy}
           disabled={!ready}
           onClick={() => {

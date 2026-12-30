@@ -17,6 +17,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { FieldMessage, Input, Select, Textarea } from '@/ui/components/form-controls';
@@ -379,7 +380,7 @@ function QuestionForm({
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={saving}>
+        <Button type="submit" variant="highlight" loading={saving}>
           {question ? tc('save') : t('add')}
         </Button>
       </DialogFooter>
@@ -408,8 +409,10 @@ export function PpqDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc('close')} className="sm:max-w-2xl">
-        <DialogTitle className="pr-10">{question ? t('editTitle') : t('addTitle')}</DialogTitle>
-        <DialogDescription className="text-text-muted">{t('dialogHint')}</DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{question ? t('editTitle') : t('addTitle')}</DialogTitle>
+          <DialogDescription>{t('dialogHint')}</DialogDescription>
+        </DialogHeader>
         {open ? (
           <QuestionForm
             key={question?.id ?? 'new'}

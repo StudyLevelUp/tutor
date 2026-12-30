@@ -8,6 +8,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { Input } from '@/ui/components/form-controls';
@@ -114,7 +115,7 @@ function SectionForm({
         <Button type="button" variant="outline" onClick={onCancel}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={saving}>
+        <Button type="submit" variant="highlight" loading={saving}>
           {submitLabel}
         </Button>
       </DialogFooter>
@@ -153,10 +154,10 @@ export function SectionDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc('close')}>
-        <DialogTitle className="pr-10">{t(`dialog.${mode}.${kind}`)}</DialogTitle>
-        <DialogDescription className="text-text-muted">
-          {t(`dialog.hint.${kind}`)}
-        </DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{t(`dialog.${mode}.${kind}`)}</DialogTitle>
+          <DialogDescription>{t(`dialog.hint.${kind}`)}</DialogDescription>
+        </DialogHeader>
         {open ? (
           <SectionForm
             kind={kind}

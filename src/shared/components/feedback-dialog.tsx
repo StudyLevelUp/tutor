@@ -9,11 +9,11 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { Label, Textarea } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
-import { MessageSquareHeart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -67,9 +67,12 @@ function FeedbackForm({ onDone }: { onDone: () => void }) {
       className="mt-4 flex flex-col gap-4"
     >
       <FormAlert message={formError} />
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5">
         <Label asChild>
-          <span>{t('ratingLabel')}</span>
+          <span>
+            {t('ratingLabel')}{' '}
+            <span className="font-normal text-text-muted">({tc('optional')})</span>
+          </span>
         </Label>
         <Controller
           control={form.control}
@@ -99,7 +102,7 @@ function FeedbackForm({ onDone }: { onDone: () => void }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={isSubmitting}>
+        <Button type="submit" variant="highlight" loading={isSubmitting}>
           {t('send')}
         </Button>
       </DialogFooter>
@@ -127,11 +130,10 @@ export function FeedbackDialog({
       })}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent closeLabel={tc('close')}>
-          <DialogTitle className="flex items-center gap-2 pr-10">
-            <MessageSquareHeart aria-hidden="true" className="size-6 text-primary" />
-            {t('title')}
-          </DialogTitle>
-          <DialogDescription className="mt-1">{t('intro')}</DialogDescription>
+          <DialogHeader>
+            <DialogTitle>{t('title')}</DialogTitle>
+            <DialogDescription>{t('intro')}</DialogDescription>
+          </DialogHeader>
           {open ? (
             <FeedbackForm
               onDone={() => {

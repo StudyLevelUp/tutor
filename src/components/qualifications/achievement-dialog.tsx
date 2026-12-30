@@ -11,6 +11,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { Input, Textarea } from '@/ui/components/form-controls';
@@ -126,7 +127,7 @@ function AchievementForm({
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={isSubmitting}>
+        <Button type="submit" variant="highlight" loading={isSubmitting}>
           {achievement ? tc('save') : t('add')}
         </Button>
       </DialogFooter>
@@ -149,10 +150,10 @@ export function AchievementDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc('close')}>
-        <DialogTitle className="pr-10">
-          {achievement ? t('editAchievement') : t('addAchievement')}
-        </DialogTitle>
-        <DialogDescription className="sr-only">{t('dialogHint')}</DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{achievement ? t('editAchievement') : t('addAchievement')}</DialogTitle>
+          <DialogDescription>{t('dialogHint')}</DialogDescription>
+        </DialogHeader>
         {open ? (
           <AchievementForm
             key={achievement?.id ?? 'new'}

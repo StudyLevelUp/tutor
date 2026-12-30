@@ -16,6 +16,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import {
@@ -66,10 +67,12 @@ function FileDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc('close')}>
-        <DialogTitle className="pr-10">{attachment ? t('editTitle') : t('addTitle')}</DialogTitle>
-        <DialogDescription className="text-text-muted">
-          {file ? t('addHint', { file: file.name }) : t('editHint')}
-        </DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{attachment ? t('editTitle') : t('addTitle')}</DialogTitle>
+          <DialogDescription>
+            {file ? t('addHint', { file: file.name }) : t('editHint')}
+          </DialogDescription>
+        </DialogHeader>
         {open ? (
           <FileForm
             key={attachment?.id ?? file?.name ?? 'new'}
@@ -160,7 +163,7 @@ function FileForm({
         <Button type="button" variant="outline" onClick={onCancel}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={saving}>
+        <Button type="submit" variant="highlight" loading={saving}>
           {submitLabel}
         </Button>
       </DialogFooter>

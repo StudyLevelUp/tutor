@@ -1234,7 +1234,7 @@
   "feedback": {
     "title": "Send feedback",
     "intro": "This is a pilot. Tell us what works, what doesn't, and what you'd like to see.",
-    "ratingLabel": "How is it going so far? (optional)",
+    "ratingLabel": "How is it going so far?",
     "messageLabel": "Your feedback",
     "messageRequired": "Write a few words.",
     "messageTooLong": "Use 4000 characters or fewer.",

@@ -2,6 +2,7 @@
 
 import { ApiError } from '@/api/core';
 import { type TutorQuizDto, useQuizzesApi, useStoreQuiz } from '@/api/quizzes';
+import { TABLE_HEAD } from '@/components/common/section';
 import { FormAlert } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Button } from '@/ui/components/button';
@@ -10,6 +11,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { toast } from '@/ui/components/toaster';
@@ -106,7 +108,7 @@ function ImportForm({
 
   return (
     <div className="mt-4 flex flex-col gap-4">
-      <ol className="flex list-decimal flex-col gap-1 pl-5 text-text-muted">
+      <ol className="flex list-decimal flex-col gap-1 pl-5 text-ui">
         <li>{t('step1')}</li>
         <li>{t('step2', { max: QUIZ_LIMITS.importMaxRows })}</li>
         <li>{t('step3')}</li>
@@ -119,10 +121,10 @@ function ImportForm({
         {t('template')}
       </Button>
 
-      <div className="flex flex-col gap-2 rounded-control border border-dashed border-border p-4">
+      <div className="flex flex-col gap-2 rounded-control bg-surface-muted p-4">
         <Button
           type="button"
-          variant="secondary"
+          variant="outline"
           className="self-start"
           onClick={() => input.current?.click()}
         >
@@ -152,15 +154,15 @@ function ImportForm({
         <div className="max-h-64 overflow-auto rounded-control border border-border">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{t('errorsCaption')}</caption>
-            <thead className="sticky top-0 bg-surface-muted">
+            <thead className={`sticky top-0 ${TABLE_HEAD}`}>
               <tr>
-                <th scope="col" className="px-3 py-2 font-semibold">
+                <th scope="col" className="px-3 py-2">
                   {t('row')}
                 </th>
-                <th scope="col" className="px-3 py-2 font-semibold">
+                <th scope="col" className="px-3 py-2">
                   {t('column')}
                 </th>
-                <th scope="col" className="px-3 py-2 font-semibold">
+                <th scope="col" className="px-3 py-2">
                   {t('problem')}
                 </th>
               </tr>
@@ -182,7 +184,13 @@ function ImportForm({
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
-        <Button type="button" loading={busy} disabled={!file} onClick={() => void upload()}>
+        <Button
+          type="button"
+          variant="highlight"
+          loading={busy}
+          disabled={!file}
+          onClick={() => void upload()}
+        >
           {t('submit')}
         </Button>
       </DialogFooter>
@@ -207,8 +215,10 @@ export function QuizImportDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent closeLabel={tc('close')} className="sm:max-w-2xl">
-        <DialogTitle className="pr-10">{t('title')}</DialogTitle>
-        <DialogDescription className="text-text-muted">{t('hint')}</DialogDescription>
+        <DialogHeader>
+          <DialogTitle>{t('title')}</DialogTitle>
+          <DialogDescription>{t('hint')}</DialogDescription>
+        </DialogHeader>
         {open ? (
           <ImportForm
             courseId={courseId}

@@ -31,7 +31,7 @@ export function StarPicker({
       role="radiogroup"
       aria-label={label ?? t('rating')}
       aria-invalid={invalid || undefined}
-      className="flex gap-1"
+      className={cn('flex gap-1', size === 'md' && '-ml-1')}
       onMouseLeave={() => {
         setHover(0);
       }}
@@ -57,11 +57,11 @@ export function StarPicker({
           />
           <Star
             aria-hidden="true"
-            fill="currentColor"
+            strokeWidth={1.75}
             className={cn(
-              size === 'lg' ? 'size-10' : 'size-8',
+              size === 'lg' ? 'size-10' : 'size-7',
               'transition-colors',
-              stars <= shown ? 'text-accent' : 'text-border',
+              stars <= shown ? 'fill-current text-text' : 'fill-transparent text-border-strong',
             )}
           />
         </label>

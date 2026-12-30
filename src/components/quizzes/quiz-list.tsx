@@ -12,6 +12,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
   DialogTitle,
 } from '@/ui/components/dialog';
 import { Checkbox, Input, Label, RadioOption, Select } from '@/ui/components/form-controls';
@@ -261,7 +262,7 @@ function CreateQuizForm({
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={saving}>
+        <Button type="submit" variant="highlight" loading={saving}>
           {t('submit')}
         </Button>
       </DialogFooter>
@@ -386,8 +387,10 @@ export function QuizList() {
 
       <Dialog open={creating} onOpenChange={setCreating}>
         <DialogContent closeLabel={tc('close')} className="sm:max-w-lg">
-          <DialogTitle className="pr-10">{t('create.heading')}</DialogTitle>
-          <DialogDescription className="text-text-muted">{t('create.hint')}</DialogDescription>
+          <DialogHeader>
+            <DialogTitle>{t('create.heading')}</DialogTitle>
+            <DialogDescription>{t('create.hint')}</DialogDescription>
+          </DialogHeader>
           {creating ? (
             <CreateQuizForm
               courseId={course.id}

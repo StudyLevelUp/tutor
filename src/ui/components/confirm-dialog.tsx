@@ -44,7 +44,7 @@ export function ConfirmDialog({
         <DialogTitle>{title}</DialogTitle>
         {description ? <DialogDescription className="mt-2">{description}</DialogDescription> : null}
         {children}
-        <DialogFooter className="mt-6">
+        <DialogFooter>
           <Button
             variant="outline"
             disabled={loading}
