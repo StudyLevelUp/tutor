@@ -1160,7 +1160,8 @@
       "changesRequestedText": "Fix the points below, then submit the course again.",
       "reviewer": "Reviewer · {date}",
       "needsReReviewTitle": "Your changes are waiting for review",
-      "unpublishedNeedsReviewTitle": "Our team will review it again"
+      "unpublishedNeedsReviewTitle": "Our team will review it again",
+      "seeChanges": "See the changes"
     },
     "sections": {
       "basics": "Basics",
@@ -1237,7 +1238,7 @@
     "metaTitle": "Curriculum",
     "title": "Curriculum",
     "subtitle": "Organise your course into units, subunits and lessons.",
-    "summary": "{units, plural, one {# unit} other {# units}} · {lessons, plural, one {# lesson} other {# lessons}} · {duration} of video",
+    "summary": "{units, plural, one {# unit} other {# units}}, {lessons, plural, one {# lesson} other {# lessons}}, {duration} of video",
     "loadError": "We couldn't load the curriculum.",
     "emptyTitle": "No units yet",
     "emptyText": "Start with a unit, for example a chapter of the syllabus. Then add subunits and lessons inside it.",
@@ -1319,7 +1320,12 @@
         "subunit": "Add subunit",
         "lesson": "Add lesson"
       }
-    }
+    },
+    "unitMeta": "{subunits, plural, one {# subunit} other {# subunits}}, {lessons, plural, one {# lesson} other {# lessons}}, {duration} of video",
+    "withoutVideo": "{count, plural, one {One lesson still needs a video.} other {# lessons still need a video.}}",
+    "allHaveVideo": "Drag to change the order.",
+    "openUnit": "Open {name}",
+    "closeUnit": "Close {name}"
   },
   "lessonEditor": {
     "metaTitle": "Edit lesson",
@@ -2419,7 +2425,8 @@
         "required": "Enter a price above zero, or choose Free course.",
         "invalid": "Enter a number, for example 2500 or 2499.50.",
         "tooHigh": "The price can be at most LKR {max}."
-      }
+      },
+      "freeHint2": "Good for a first course, to earn reviews."
     },
     "course": {
       "metaTitle": "Pricing",
@@ -2440,7 +2447,12 @@
       "salesAllTime": "Sold (all time)",
       "incomeAllTime": "Income (all time)",
       "salesThisYear": "Sold this year",
-      "incomeThisYear": "Income this year"
+      "incomeThisYear": "Income this year",
+      "currentChoice": "Current choice",
+      "makeFree": "Make it free",
+      "isFree": "This course is free",
+      "makeFreeTitle": "Make this course free?",
+      "makeFreeText": "New students can enrol without paying. You can set a price again later."
     },
     "sales": {
       "title": "Sales by our team",

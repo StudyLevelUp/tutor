@@ -10,13 +10,13 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-hover',
+        primary:
+          'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-hover disabled:not-aria-busy:bg-primary-soft disabled:not-aria-busy:text-text-muted disabled:not-aria-busy:opacity-100',
         /** The one next step on a screen. */
         highlight:
-          'bg-highlight font-semibold text-text hover:bg-highlight-hover active:bg-highlight-hover',
+          'bg-highlight font-semibold text-text hover:bg-highlight-hover active:bg-highlight-hover disabled:not-aria-busy:bg-primary-soft disabled:not-aria-busy:font-medium disabled:not-aria-busy:text-text-muted disabled:not-aria-busy:opacity-100',
         secondary: 'bg-primary-soft text-primary-hover hover:bg-primary-soft/70',
-        outline:
-          'border border-border-strong bg-surface text-text hover:bg-surface-muted',
+        outline: 'border border-border-strong bg-surface text-text hover:bg-surface-muted',
         ghost: 'text-text hover:bg-surface-muted',
         danger: 'bg-danger text-on-primary hover:bg-danger/90',
         link: 'min-h-0 px-0 text-primary underline underline-offset-4 hover:no-underline',

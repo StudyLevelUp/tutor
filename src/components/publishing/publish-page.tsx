@@ -18,22 +18,10 @@ import { Skeleton } from '@/ui/components/skeleton';
 import { ErrorState } from '@/ui/components/states';
 import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Circle,
-  CircleDashed,
-  EyeOff,
-  Hourglass,
-  MessageSquareWarning,
-  RotateCcw,
-  Send,
-  Undo2,
-  XCircle,
-} from 'lucide-react';
+import { ArrowRight, Check, EyeOff, RotateCcw, Send, Undo2 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { Section, StatusDot } from '@/components/common/section';
 import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { routes } from '@/lib/routes';
 import { useDialogTarget } from '@/lib/use-dialog-target';
@@ -66,8 +54,10 @@ function previewState(course: TutorCourseDto): 'missing' | 'processing' | 'faile
 
 function Checklist({ course, items }: { course: TutorCourseDto; items: ReadinessItemDto[] }) {
   const t = useTranslations('publishing.checklist');
+  // The first thing the tutor can fix is the next step.
+  const next = items.find((item) => !item.passed && fixHref(item.key, course.id))?.key;
   return (
-    <ul className="flex flex-col divide-y divide-border">
+    <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
       {items.map((item) => {
         const href = item.passed ? null : fixHref(item.key, course.id);
         const text = item.passed
@@ -76,27 +66,41 @@ function Checklist({ course, items }: { course: TutorCourseDto; items: Readiness
             ? t(`preview.${previewState(course)}`)
             : t(`failed.${item.key}`);
         return (
-          <li key={item.key} className="flex flex-wrap items-center gap-3 py-3">
-            {item.passed ? (
-              <CheckCircle2 aria-hidden="true" className="size-6 shrink-0 text-success" />
-            ) : (
-              <Circle aria-hidden="true" className="size-6 shrink-0 text-text-muted" />
+          <li
+            key={item.key}
+            className={cn(
+              'flex flex-wrap items-center gap-4 px-5 py-3.5',
+              item.key === next && 'bg-highlight',
             )}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                'flex size-[1.125rem] shrink-0 items-center justify-center rounded-full',
+                item.passed ? 'bg-text text-surface' : 'border border-text-muted bg-surface',
+              )}
+            >
+              {item.passed ? <Check className="size-3" strokeWidth={3} /> : null}
+            </span>
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="font-medium">
+              <span className="text-ui font-semibold">
                 <span className="sr-only">{item.passed ? t('done') : t('todo')}: </span>
                 {t(`labels.${item.key}`)}
               </span>
-              <span className="text-sm text-text-muted">{text}</span>
+              <span className={cn('text-sm', item.key !== next && 'text-text-muted')}>{text}</span>
             </div>
             {href ? (
-              <Button asChild variant="outline" size="sm">
+              <Button asChild variant={item.key === next ? 'primary' : 'outline'}>
                 <Link href={href} aria-label={`${t('fix')}: ${t(`labels.${item.key}`)}`}>
                   {t('fix')}
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               </Button>
-            ) : null}
+            ) : (
+              <span aria-hidden="true" className="text-sm text-text-muted">
+                {item.passed ? t('done') : t('todo')}
+              </span>
+            )}
           </li>
         );
       })}
@@ -104,64 +108,39 @@ function Checklist({ course, items }: { course: TutorCourseDto; items: Readiness
   );
 }
 
-const STEPS = ['DRAFT', 'SUBMITTED', 'PUBLISHED'] as const;
+type Step = TutorCourseDto['status'];
 
-/** Draft → Submitted → Published, with where this course is now (T-PUB-03). */
-function StatusSteps({ status }: { status: TutorCourseDto['status'] }) {
+/** The way to being published, with where this course is now (T-PUB-03). */
+function StatusSteps({ status }: { status: Step }) {
   const t = useTranslations('publishing.steps');
-  const current =
-    status === 'SUBMITTED' ? 1 : status === 'PUBLISHED' || status === 'UNPUBLISHED' ? 2 : 0;
-  const labelOf = (step: (typeof STEPS)[number]) => {
-    if (step === 'DRAFT' && status === 'CHANGES_REQUESTED') return t('CHANGES_REQUESTED');
-    if (step === 'PUBLISHED' && status === 'UNPUBLISHED') return t('UNPUBLISHED');
-    return t(step);
-  };
+  const steps: Step[] = [
+    'DRAFT',
+    ...(status === 'CHANGES_REQUESTED' ? (['CHANGES_REQUESTED'] as const) : []),
+    'SUBMITTED',
+    status === 'UNPUBLISHED' ? 'UNPUBLISHED' : 'PUBLISHED',
+  ];
+  const current = steps.indexOf(status);
   return (
-    <ol className="flex items-start" aria-label={t('label')}>
-      {STEPS.map((step, index) => {
-        const done = index < current;
-        const active = index === current;
-        return (
-          <li
-            key={step}
-            aria-current={active ? 'step' : undefined}
-            className="flex flex-1 flex-col items-center gap-2 text-center"
-          >
-            <div className="flex w-full items-center">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'h-0.5 flex-1',
-                  index === 0 ? 'invisible' : done || active ? 'bg-primary' : 'bg-border',
-                )}
-              />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'flex size-9 shrink-0 items-center justify-center rounded-full border-2 font-semibold',
-                  done && 'border-primary bg-primary text-on-primary',
-                  active && 'border-primary bg-primary-soft text-primary-hover',
-                  !done && !active && 'border-border text-text-muted',
-                )}
-              >
-                {done ? <CheckCircle2 className="size-5" /> : index + 1}
-              </span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'h-0.5 flex-1',
-                  index === STEPS.length - 1 ? 'invisible' : done ? 'bg-primary' : 'bg-border',
-                )}
-              />
-            </div>
-            <span
-              className={cn('px-1 text-sm', active ? 'font-semibold text-text' : 'text-text-muted')}
-            >
-              {labelOf(step)}
-            </span>
-          </li>
-        );
-      })}
+    <ol className="flex gap-2 px-5 py-5 md:px-6" aria-label={t('label')}>
+      {steps.map((step, index) => (
+        <li
+          key={step}
+          aria-current={index === current ? 'step' : undefined}
+          className={cn(
+            'flex min-w-0 flex-1 flex-col gap-2 text-[0.8125rem] md:text-sm',
+            index === current ? 'font-semibold' : 'text-text-muted',
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              'h-1.5 rounded-full',
+              index < current ? 'bg-text' : index === current ? 'bg-highlight' : 'bg-track',
+            )}
+          />
+          {t(step)}
+        </li>
+      ))}
     </ol>
   );
 }
@@ -170,46 +149,48 @@ function History({ submissions }: { submissions: CourseSubmissionDto[] }) {
   const t = useTranslations('publishing.history');
   const format = useFormatter();
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
-  if (submissions.length === 0) return <p className="text-text-muted">{t('empty')}</p>;
+  if (submissions.length === 0) {
+    return (
+      <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+        {t('empty')}
+      </p>
+    );
+  }
   return (
-    <ol className="flex flex-col gap-4">
+    <ol className="divide-y divide-border rounded-card border border-border bg-surface">
       {submissions.map((submission) => {
         const decision = submission.decision;
-        const Icon =
-          decision === 'APPROVED'
-            ? CheckCircle2
-            : decision === 'CHANGES_REQUESTED'
-              ? MessageSquareWarning
-              : decision === 'REJECTED'
-                ? XCircle
-                : Hourglass;
         return (
-          <li key={submission.id} className="flex gap-3">
-            <Icon
-              aria-hidden="true"
-              className={cn(
-                'mt-0.5 size-5 shrink-0',
-                decision === 'APPROVED' && 'text-success',
-                decision === 'CHANGES_REQUESTED' && 'text-warning',
-                decision === 'REJECTED' && 'text-danger',
-                decision === null && 'text-primary',
-              )}
-            />
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="font-medium">{decision ? t(`decision.${decision}`) : t('pending')}</p>
+          <li key={submission.id} className="flex flex-col gap-3 px-5 py-4 md:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <StatusDot
+                tone={
+                  decision === 'APPROVED'
+                    ? 'success'
+                    : decision === 'CHANGES_REQUESTED'
+                      ? 'warning'
+                      : decision === 'REJECTED'
+                        ? 'danger'
+                        : 'ink'
+                }
+              >
+                {decision ? t(`decision.${decision}`) : t('pending')}
+              </StatusDot>
               <p className="text-sm text-text-muted">
                 {t('submittedOn', { date: date(submission.submittedAt) })}
                 {submission.decidedAt
-                  ? ` · ${t('decidedOn', { date: date(submission.decidedAt) })}`
+                  ? `, ${t('decidedOn', { date: date(submission.decidedAt) })}`
                   : ''}
               </p>
-              {submission.reviewerComment ? (
-                <blockquote className="rounded-control border-l-4 border-warning/60 bg-surface-muted px-3 py-2 whitespace-pre-line">
-                  <span className="sr-only">{t('comment')}: </span>
+            </div>
+            {submission.reviewerComment ? (
+              <div className="flex max-w-2xl flex-col gap-0.5">
+                <p className="text-sm text-text-muted">{t('comment')}</p>
+                <blockquote className="text-ui whitespace-pre-line">
                   {submission.reviewerComment}
                 </blockquote>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </li>
         );
       })}
@@ -261,7 +242,6 @@ export function PublishPage() {
     actions = (
       <div className="flex flex-col gap-2 sm:items-end">
         <Button
-          size="lg"
           disabled={!ready}
           loading={busy}
           aria-describedby="submit-hint"
@@ -269,10 +249,10 @@ export function PublishPage() {
             setConfirm('submit');
           }}
         >
-          <Send aria-hidden="true" className="size-5" />
+          <Send aria-hidden="true" className="size-4" />
           {t('actions.submit')}
         </Button>
-        <p id="submit-hint" className="text-sm text-text-muted sm:text-right">
+        <p id="submit-hint" className="text-sm sm:text-right">
           {ready ? t('actions.submitHint') : t('actions.submitBlocked')}
         </p>
       </div>
@@ -328,20 +308,38 @@ export function PublishPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <SectionCard id="publish-status-title" title={t('statusTitle')}>
+    <div className="flex flex-col gap-9">
+      <section
+        aria-label={t('statusTitle')}
+        className="overflow-hidden rounded-card border border-border bg-surface"
+      >
         <StatusSteps status={status} />
-        <div className="flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-start sm:justify-between">
-          <p className="max-w-xl">{t(`statusText.${status}`)}</p>
+        <div
+          className={cn(
+            'flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-6',
+            canSubmit && ready ? 'bg-highlight' : 'border-t border-border',
+          )}
+        >
+          <p className="max-w-xl text-ui">{t(`statusText.${status}`)}</p>
           {actions}
         </div>
-      </SectionCard>
+      </section>
 
       {canSubmit || status === 'SUBMITTED' ? (
-        <SectionCard
+        <Section
           id="publish-checklist-title"
           title={t('checklist.title')}
           description={t('checklist.hint')}
+          actions={
+            readiness.data ? (
+              <span className="text-sm text-text-muted">
+                {t('checklist.progress', {
+                  done: readiness.data.items.filter((item) => item.passed).length,
+                  total: readiness.data.items.length,
+                })}
+              </span>
+            ) : undefined
+          }
         >
           {readiness.isPending ? (
             <div role="status" aria-label={tc('loading')} className="flex flex-col gap-2">
@@ -355,30 +353,12 @@ export function PublishPage() {
               action={<Button onClick={() => void readiness.refetch()}>{tc('retry')}</Button>}
             />
           ) : (
-            <>
-              <p
-                className={cn(
-                  'flex items-center gap-2 font-medium',
-                  readiness.data.ready ? 'text-success' : 'text-text-muted',
-                )}
-              >
-                {readiness.data.ready ? (
-                  <CheckCircle2 aria-hidden="true" className="size-5" />
-                ) : (
-                  <CircleDashed aria-hidden="true" className="size-5" />
-                )}
-                {t('checklist.progress', {
-                  done: readiness.data.items.filter((item) => item.passed).length,
-                  total: readiness.data.items.length,
-                })}
-              </p>
-              <Checklist course={course} items={readiness.data.items} />
-            </>
+            <Checklist course={course} items={readiness.data.items} />
           )}
-        </SectionCard>
+        </Section>
       ) : null}
 
-      <SectionCard id="publish-history-title" title={t('history.title')}>
+      <Section id="publish-history-title" title={t('history.title')}>
         {submissions.isPending ? (
           <Skeleton className="h-16" />
         ) : submissions.isError ? (
@@ -389,7 +369,7 @@ export function PublishPage() {
         ) : (
           <History submissions={submissions.data} />
         )}
-      </SectionCard>
+      </Section>
 
       <ConfirmDialog
         open={confirmOpen}

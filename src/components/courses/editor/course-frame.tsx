@@ -7,7 +7,7 @@ import { Button } from '@/ui/components/button';
 import { Skeleton } from '@/ui/components/skeleton';
 import { ErrorState } from '@/ui/components/states';
 import { cn } from '@/ui/lib/utils';
-import { Lock, RefreshCcw, Send, Users } from 'lucide-react';
+import { CircleAlert, Lock, RefreshCcw, Send, Users } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { createContext, Fragment, use, type ReactNode } from 'react';
 import { subjectName } from '@/shared/lib/format';
@@ -133,7 +133,14 @@ function Notice({
 }
 
 /** Status notes at the top of every course page (T-PUB-02, 03, 05). */
-export function StatusNotice({ course }: { course: TutorCourseDto }) {
+export function StatusNotice({
+  course,
+  prominent = false,
+}: {
+  course: TutorCourseDto;
+  /** The details page: what our team asked for, in full and on yellow. */
+  prominent?: boolean;
+}) {
   const t = useTranslations('courseEditor.status');
   const format = useFormatter();
   const iconClass = 'mt-0.5 size-5 shrink-0';
@@ -147,6 +154,22 @@ export function StatusNotice({ course }: { course: TutorCourseDto }) {
   if (course.status === 'CHANGES_REQUESTED') {
     const submission = course.latestSubmission;
     const comment = submission?.reviewerComment;
+    if (!prominent) {
+      return (
+        <Notice
+          icon={<CircleAlert aria-hidden="true" className={cn(iconClass, 'text-warning')} />}
+          title={t('changesRequested')}
+        >
+          {comment ? <p className="line-clamp-2 whitespace-pre-line">{comment}</p> : null}
+          <Link
+            href={routes.course(course.id)}
+            className="self-start underline underline-offset-4 hover:no-underline"
+          >
+            {t('seeChanges')}
+          </Link>
+        </Notice>
+      );
+    }
     return (
       <div role="status" className="overflow-hidden rounded-card border border-border bg-surface">
         <div className="flex flex-col gap-0.5 bg-highlight px-5 py-4 md:px-6">
@@ -281,9 +304,14 @@ export function CourseFrame({ courseId, children }: { courseId: string; children
     <CourseContext value={course.data}>
       <PageContainer className="gap-5">
         <CourseHeader course={course.data} />
-        <StatusNotice course={course.data} />
         <CourseNav course={course.data} />
-        {children}
+        <div className="flex flex-col gap-7 pt-2">
+          <StatusNotice
+            course={course.data}
+            prominent={pathname === routes.course(course.data.id)}
+          />
+          {children}
+        </div>
       </PageContainer>
     </CourseContext>
   );

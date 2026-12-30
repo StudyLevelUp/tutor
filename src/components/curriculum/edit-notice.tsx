@@ -16,7 +16,7 @@ export function EditNotice() {
     return (
       <div
         role="note"
-        className="flex gap-3 rounded-card bg-primary-soft px-4 py-3 text-primary-hover"
+        className="flex gap-3 rounded-card border border-border bg-surface px-4 py-3.5 text-ui md:px-5"
       >
         <Lock aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         <p>{t('published')}</p>
@@ -27,7 +27,7 @@ export function EditNotice() {
     return (
       <div
         role="note"
-        className="flex gap-3 rounded-card bg-accent-soft px-4 py-3 text-accent-dark"
+        className="flex gap-3 rounded-card border border-border bg-surface px-4 py-3.5 text-ui md:px-5"
       >
         <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         <p>{t('needsReview')}</p>
