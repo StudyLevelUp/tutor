@@ -34,7 +34,7 @@ export function CourseThumbnail({
           className="object-cover"
         />
       ) : (
-        <SubjectThumbnail subject={subject} />
+        <SubjectThumbnail subject={subject} className="absolute inset-0" />
       )}
     </div>
   );

@@ -20,13 +20,23 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/ui/components/dropdown-menu';
-import { RatingStars } from '@/ui/components/rating';
+import { Input } from '@/ui/components/form-controls';
 import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { Copy, EyeOff, MoreVertical, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import {
+  Copy,
+  EyeOff,
+  MoreVertical,
+  Pencil,
+  Plus,
+  RefreshCcw,
+  Search,
+  Star,
+  Trash2,
+} from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
@@ -62,7 +72,7 @@ function RowMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('actions', { title: course.title })}
-        className="inline-flex size-11 shrink-0 items-center justify-center rounded-control text-text-muted hover:bg-surface-muted"
+        className="inline-flex size-10 shrink-0 items-center justify-center rounded-control text-text-muted hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted"
       >
         <MoreVertical aria-hidden="true" className="size-5" />
       </DropdownMenuTrigger>
@@ -113,17 +123,36 @@ function RowMenu({
 function Rating({ course }: { course: TutorCourseSummaryDto }) {
   const t = useTranslations('courses.list');
   const format = useFormatter();
-  if (course.ratingCount === 0) return <span className="text-text-muted">{t('noRatings')}</span>;
+  if (course.ratingCount === 0) {
+    return (
+      <span className="text-text-muted">
+        <span aria-hidden="true">—</span>
+        <span className="sr-only">{t('noRatings')}</span>
+      </span>
+    );
+  }
+  const rating = format.number(course.averageRating, { maximumFractionDigits: 1 });
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <RatingStars
-        value={course.averageRating}
-        size="sm"
-        label={t('ratingLabel', {
-          rating: format.number(course.averageRating, { maximumFractionDigits: 1 }),
-        })}
-      />
-      <span className="text-sm text-text-muted">({format.number(course.ratingCount)})</span>
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+      <Star aria-hidden="true" className="size-3.5 fill-accent text-accent" />
+      <span className="sr-only">{t('ratingLabel', { rating })}</span>
+      <span aria-hidden="true" className="font-semibold tabular-nums">
+        {rating}
+      </span>
+      <span className="text-text-muted tabular-nums">({format.number(course.ratingCount)})</span>
+    </span>
+  );
+}
+
+/** A published course with edits the team has not reviewed yet. */
+function PendingReview({ course }: { course: TutorCourseSummaryDto }) {
+  const t = useTranslations('courses.list');
+  if (!course.requiresReview || (course.status !== 'PUBLISHED' && course.status !== 'UNPUBLISHED'))
+    return null;
+  return (
+    <span className="mt-1.5 flex items-center gap-1.5 text-xs text-warning">
+      <RefreshCcw aria-hidden="true" className="size-3.5 shrink-0" />
+      {t('pendingReview')}
     </span>
   );
 }
@@ -139,7 +168,7 @@ function CoursePrice({ price }: { price: number }) {
   );
 }
 
-/** My courses (T-CRS-06, 07): table on desktop, cards on phones. */
+/** My courses (T-CRS-06, 07): table on desktop, a compact list on phones. */
 export function CourseList() {
   const t = useTranslations('courses.list');
   const tc = useTranslations('common');
@@ -153,6 +182,7 @@ export function CourseList() {
   const errorMessage = useErrorMessage();
   const courses = useTutorCourses();
   const [filter, setFilter] = useState<CourseStatus | 'ALL'>('ALL');
+  const [query, setQuery] = useState('');
   const [action, setAction] = useState<Action | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -208,7 +238,12 @@ export function CourseList() {
   const all = courses.data ?? [];
   const counts = new Map<CourseStatus, number>();
   for (const course of all) counts.set(course.status, (counts.get(course.status) ?? 0) + 1);
-  const shown = filter === 'ALL' ? all : all.filter((course) => course.status === filter);
+  const needle = query.trim().toLocaleLowerCase(locale);
+  const shown = all.filter(
+    (course) =>
+      (filter === 'ALL' || course.status === filter) &&
+      (needle === '' || course.title.toLocaleLowerCase(locale).includes(needle)),
+  );
 
   return (
     <PageContainer>
@@ -229,35 +264,62 @@ export function CourseList() {
         <EmptyState title={t('emptyTitle')} description={t('emptyText')} action={newButton} />
       ) : (
         <>
-          <div role="group" aria-label={t('filterLabel')} className="flex flex-wrap gap-2">
-            {(['ALL', ...COURSE_STATUSES] as const).map((status) => {
-              const count = status === 'ALL' ? all.length : (counts.get(status) ?? 0);
-              if (status !== 'ALL' && count === 0) return null;
-              return (
-                <button
-                  key={status}
-                  type="button"
-                  aria-pressed={filter === status}
-                  onClick={() => {
-                    setFilter(status);
-                  }}
-                  className={cn(
-                    'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-medium transition-colors',
-                    filter === status
-                      ? 'border-primary bg-primary-soft text-primary-hover'
-                      : 'border-border bg-surface hover:bg-surface-muted',
-                  )}
-                >
-                  {status === 'ALL' ? t('all') : tStatus(status)}
-                  <span className="text-sm text-text-muted">{count}</span>
-                </button>
-              );
-            })}
+          <div className="flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
+              <div
+                role="group"
+                aria-label={t('filterLabel')}
+                className="flex w-max gap-0.5 rounded-control bg-surface-muted p-[3px]"
+              >
+                {(['ALL', ...COURSE_STATUSES] as const).map((status) => {
+                  const count = status === 'ALL' ? all.length : (counts.get(status) ?? 0);
+                  if (status !== 'ALL' && count === 0) return null;
+                  const on = filter === status;
+                  return (
+                    <button
+                      key={status}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        setFilter(status);
+                      }}
+                      className={cn(
+                        'inline-flex min-h-9 items-center gap-1.5 rounded-[0.5rem] px-3 text-sm whitespace-nowrap transition-colors',
+                        on
+                          ? 'bg-surface font-semibold text-text shadow-soft'
+                          : 'font-medium text-text-muted hover:text-text',
+                      )}
+                    >
+                      {status === 'ALL' ? t('all') : tStatus(status)}
+                      <span className="text-xs font-medium text-text-muted tabular-nums">
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="relative md:w-64">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-muted"
+              />
+              <Input
+                type="search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                }}
+                placeholder={t('search')}
+                aria-label={t('searchLabel')}
+                className="pl-9"
+              />
+            </div>
           </div>
 
           {shown.length === 0 ? (
             <p className="rounded-card bg-surface-muted px-4 py-3 text-text-muted">
-              {t('noneWithStatus')}
+              {needle === '' ? t('noneWithStatus') : t('noMatch', { query: query.trim() })}
             </p>
           ) : (
             <>
@@ -265,7 +327,7 @@ export function CourseList() {
               <div className="hidden overflow-x-auto rounded-card border border-border bg-surface md:block">
                 <table className="w-full text-left">
                   <caption className="sr-only">{t('title')}</caption>
-                  <thead className="border-b border-border bg-surface-muted/60 text-sm text-text-muted">
+                  <thead className="border-b border-border bg-surface-muted/50 text-xs text-text-muted">
                     <tr>
                       <th scope="col" className="px-4 py-3 font-medium">
                         {t('colCourse')}
@@ -282,7 +344,7 @@ export function CourseList() {
                       <th scope="col" className="px-4 py-3 font-medium">
                         {t('colUpdated')}
                       </th>
-                      <th scope="col" className="px-4 py-3">
+                      <th scope="col" className="w-14 px-2 py-3">
                         <span className="sr-only">{t('colActions')}</span>
                       </th>
                     </tr>
@@ -291,17 +353,17 @@ export function CourseList() {
                     {shown.map((course) => (
                       <tr key={course.id} className="border-b border-border last:border-0">
                         <td className="px-4 py-3">
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-3.5">
                             <CourseThumbnail
                               url={course.thumbnailUrl}
                               subject={course.subject}
-                              sizes="112px"
-                              className="w-28 shrink-0 rounded-control"
+                              sizes="80px"
+                              className="w-20 shrink-0 rounded-control"
                             />
-                            <div className="flex min-w-0 flex-col">
+                            <div className="flex min-w-0 flex-col gap-0.5">
                               <Link
                                 href={routes.course(course.id)}
-                                className="font-semibold underline-offset-4 hover:underline"
+                                className="line-clamp-2 font-semibold underline-offset-4 hover:underline"
                               >
                                 {course.title}
                               </Link>
@@ -315,14 +377,15 @@ export function CourseList() {
                         </td>
                         <td className="px-4 py-3">
                           <CourseStatusBadge status={course.status} />
+                          <PendingReview course={course} />
                         </td>
                         <td className="px-4 py-3 text-right tabular-nums">
                           {format.number(course.enrolmentCount)}
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3 text-sm">
                           <Rating course={course} />
                         </td>
-                        <td className="px-4 py-3 text-sm text-text-muted">
+                        <td className="px-4 py-3 text-sm whitespace-nowrap text-text-muted">
                           {format.dateTime(new Date(course.updatedAt), { dateStyle: 'medium' })}
                         </td>
                         <td className="px-2 py-3 text-right">
@@ -338,52 +401,46 @@ export function CourseList() {
                 </table>
               </div>
 
-              {/* Phones: cards */}
-              <ul className="flex flex-col gap-3 md:hidden">
+              {/* Phones: a compact list */}
+              <ul className="divide-y divide-border rounded-card border border-border bg-surface md:hidden">
                 {shown.map((course) => (
-                  <li
-                    key={course.id}
-                    className="overflow-hidden rounded-card border border-border bg-surface shadow-soft"
-                  >
-                    <Link href={routes.course(course.id)} className="block">
+                  <li key={course.id} className="flex items-start gap-3 py-3.5 pr-1 pl-3.5">
+                    <Link href={routes.course(course.id)} tabIndex={-1} aria-hidden="true">
                       <CourseThumbnail
                         url={course.thumbnailUrl}
                         subject={course.subject}
-                        sizes="100vw"
+                        sizes="64px"
+                        className="w-16 shrink-0 rounded-[0.5rem]"
                       />
                     </Link>
-                    <div className="flex items-start gap-2 p-4">
-                      <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <CourseStatusBadge status={course.status} className="self-start" />
-                        <Link href={routes.course(course.id)} className="font-semibold">
-                          {course.title}
-                        </Link>
-                        <p className="text-sm text-text-muted">
-                          {subjectName(course.subject, locale)} ·{' '}
-                          {t('lessons', { count: course.lessonCount })} ·{' '}
-                          <CoursePrice price={course.price} />
-                        </p>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                          <span className="inline-flex items-center gap-1">
-                            <Users aria-hidden="true" className="size-4 text-text-muted" />
-                            {t('enrolled', { count: course.enrolmentCount })}
-                          </span>
-                          <Rating course={course} />
-                        </div>
-                        <p className="text-sm text-text-muted">
-                          {t('updated', {
-                            date: format.dateTime(new Date(course.updatedAt), {
-                              dateStyle: 'medium',
-                            }),
-                          })}
-                        </p>
-                      </div>
-                      <RowMenu
-                        course={course}
-                        onAction={setAction}
-                        onDuplicate={(item) => void duplicate(item)}
-                      />
+                    <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                      <Link
+                        href={routes.course(course.id)}
+                        className="line-clamp-2 leading-snug font-semibold"
+                      >
+                        {course.title}
+                      </Link>
+                      <p className="text-sm text-text-muted">
+                        {course.ratingCount > 0 ? (
+                          <>
+                            {t('enrolled', { count: course.enrolmentCount })} ·{' '}
+                            <Rating course={course} />
+                          </>
+                        ) : (
+                          <>
+                            {t('lessons', { count: course.lessonCount })} ·{' '}
+                            <CoursePrice price={course.price} />
+                          </>
+                        )}
+                      </p>
+                      <CourseStatusBadge status={course.status} />
+                      <PendingReview course={course} />
                     </div>
+                    <RowMenu
+                      course={course}
+                      onAction={setAction}
+                      onDuplicate={(item) => void duplicate(item)}
+                    />
                   </li>
                 ))}
               </ul>

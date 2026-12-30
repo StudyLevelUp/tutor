@@ -1101,7 +1101,7 @@
       "noneWithStatus": "No courses with this status.",
       "colCourse": "Course",
       "colStatus": "Status",
-      "colEnrolments": "Enrolments",
+      "colEnrolments": "Students",
       "colRating": "Rating",
       "colUpdated": "Last updated",
       "colActions": "Actions",
@@ -1124,7 +1124,11 @@
       "deleteTitle": "Delete \"{title}\"?",
       "deleteText": "The course and everything in it are deleted. This can't be undone.",
       "deleted": "Course deleted.",
-      "free": "Free"
+      "free": "Free",
+      "search": "Search your courses",
+      "searchLabel": "Search courses by title",
+      "noMatch": "No courses match “{query}”.",
+      "pendingReview": "Changes waiting for review"
     }
   },
   "courseEditor": {
@@ -1139,13 +1143,20 @@
       "publish": "Publish",
       "insights": "Insights",
       "reviews": "Reviews",
-      "reports": "Reports"
+      "reports": "Reports",
+      "build": "Build the course",
+      "results": "Results"
     },
     "status": {
       "submitted": "This course is with our team for review, so editing is paused. You'll see the result here and on your dashboard.",
       "changesRequested": "Our team asked for changes",
       "needsReReview": "You changed this published course. Students see the published version until our team reviews the changes.",
-      "unpublishedNeedsReview": "You changed the structure of this course. Our team will review it again before it goes back online."
+      "unpublishedNeedsReview": "You changed the structure of this course. Our team will review it again before it goes back online.",
+      "submittedTitle": "With our team for review",
+      "changesRequestedText": "Fix the points below, then submit the course again.",
+      "reviewer": "Reviewer · {date}",
+      "needsReReviewTitle": "Your changes are waiting for review",
+      "unpublishedNeedsReviewTitle": "Our team will review it again"
     },
     "sections": {
       "basics": "Basics",
@@ -1192,7 +1203,13 @@
     "save": "Save changes",
     "saved": "Course saved.",
     "unsaved": "You have unsaved changes.",
-    "allSaved": "All changes saved."
+    "allSaved": "All changes saved.",
+    "header": {
+      "backToCourses": "Courses",
+      "submit": "Submit for review",
+      "submitAgain": "Submit again",
+      "students": "Students"
+    }
   },
   "settings": {
     "title": "Settings",
