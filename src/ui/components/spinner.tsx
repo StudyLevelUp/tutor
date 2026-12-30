@@ -1,11 +1,48 @@
-import { LoaderCircle } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cn } from '../lib/utils';
 
-/** Decorative loading indicator; pair it with visible or screen-reader text. */
+/** The outer squares of a 3 by 3 grid, in the order the light travels. */
+const PATH = [
+  [0, 0],
+  [6, 0],
+  [12, 0],
+  [12, 6],
+  [12, 12],
+  [6, 12],
+  [0, 12],
+  [0, 6],
+] as const;
+
+/**
+ * Loading indicator: a small grid of squares with a light running round it.
+ * Takes the text colour. Decorative; pair it with visible or screen-reader text.
+ */
 export function Spinner({ className, ...props }: ComponentProps<'svg'>) {
   return (
-    <LoaderCircle aria-hidden="true" className={cn('size-5 animate-spin', className)} {...props} />
+    <svg
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+      className={cn('size-5', className)}
+      {...props}
+    >
+      <rect x={6} y={6} width={4} height={4} rx={1} fillOpacity={0.15} />
+      {PATH.map(([x, y], index) => (
+        <rect
+          key={`${x}-${y}`}
+          x={x}
+          y={y}
+          width={4}
+          height={4}
+          rx={1}
+          // Seen only when the visitor asks for less motion: a still, fading trail.
+          fillOpacity={(index + 1) / PATH.length}
+          className="animate-dot-trail"
+          // Negative, so every square starts mid-cycle instead of waiting.
+          style={{ animationDelay: `${(index - PATH.length) * 125}ms` }}
+        />
+      ))}
+    </svg>
   );
 }
 

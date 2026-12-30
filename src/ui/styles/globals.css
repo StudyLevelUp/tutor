@@ -105,6 +105,18 @@
   /* ---- Motion: subtle, 150-200 ms ----------------------------------------- */
   --ease-calm: cubic-bezier(0.2, 0, 0, 1);
   --animate-check-pop: check-pop 200ms var(--ease-calm) both;
+  /* Loading squares: each lights up, then fades until its next turn. */
+  --animate-dot-trail: dot-trail 1s linear infinite;
+
+  @keyframes dot-trail {
+    from {
+      fill-opacity: 1;
+    }
+    75%,
+    to {
+      fill-opacity: 0.15;
+    }
+  }
 
   @keyframes check-pop {
     from {
