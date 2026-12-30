@@ -53,11 +53,11 @@ export function ScoreChart({
         {passMark !== null ? (
           <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-chart" />
+              <span aria-hidden="true" className="size-2.5 rounded-inner bg-chart" />
               {t('passed')}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-chart-muted" />
+              <span aria-hidden="true" className="size-2.5 rounded-inner bg-chart-muted" />
               {t('notPassed')}
             </span>
           </span>
@@ -105,7 +105,7 @@ export function ScoreChart({
                 >
                   <span
                     className={cn(
-                      'block w-full rounded-t-[4px] transition-opacity',
+                      'block w-full rounded-t-inner transition-opacity',
                       active !== null && active !== index && 'opacity-50',
                     )}
                     style={{
@@ -128,7 +128,7 @@ export function ScoreChart({
               >
                 <span
                   className={cn(
-                    'absolute -top-1 rounded bg-surface px-1 text-xs font-semibold whitespace-nowrap',
+                    'absolute -top-1 rounded-inner bg-surface px-1 text-xs font-semibold whitespace-nowrap',
                     // On the side with more room.
                     passMark >= 50 ? 'right-1' : 'left-1',
                   )}

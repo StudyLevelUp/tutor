@@ -160,7 +160,7 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
                 >
                   <span
                     className={cn(
-                      'mx-auto block w-3/5 max-w-7 rounded-t-[4px] transition-opacity',
+                      'mx-auto block w-3/5 max-w-7 rounded-t-inner transition-opacity',
                       month.month === latest
                         ? 'border border-b-0 border-text bg-highlight'
                         : 'bg-chart',
@@ -390,7 +390,7 @@ export function IncomeByCourseCard({ data }: { data: TutorEarningsDto }) {
                 url={course.thumbnailUrl}
                 subject={course.subject}
                 sizes="64px"
-                className="w-14 shrink-0 rounded-md"
+                className="w-14 shrink-0 rounded-chip"
               />
               <span className="line-clamp-2">{course.title}</span>
             </Link>

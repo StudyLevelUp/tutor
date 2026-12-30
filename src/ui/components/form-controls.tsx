@@ -53,13 +53,7 @@ export function Select({ className, ...props }: ComponentProps<'select'>) {
 
 /** Native checkbox, 20px, in the brand colour. Wrap it with its label text. */
 export function Checkbox({ className, ...props }: Omit<ComponentProps<'input'>, 'type'>) {
-  return (
-    <input
-      type="checkbox"
-      className={cn('size-5 shrink-0 cursor-pointer rounded accent-primary', className)}
-      {...props}
-    />
-  );
+  return <input type="checkbox" className={cn('ui-checkbox', className)} {...props} />;
 }
 
 /** One choice of a radio group: a black dot, the label and a short hint. */

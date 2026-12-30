@@ -33,9 +33,9 @@ export function Toaster({ closeLabel, ...props }: ToasterProps & { closeLabel: s
           description: 'text-surface/75!',
           icon: 'm-0! size-5!',
           actionButton:
-            'h-8! rounded-chip! bg-transparent! px-2! text-sm! font-semibold! text-highlight! underline underline-offset-4',
+            'h-8! rounded-inner! bg-transparent! px-2! text-sm! font-semibold! text-highlight! underline underline-offset-4',
           closeButton:
-            'top-1/2! right-1.5! left-auto! size-8! -translate-y-1/2! transform-none! rounded-chip! border-0! bg-transparent! text-surface/70! hover:bg-surface/15! hover:text-surface!',
+            'top-1/2! right-1.5! left-auto! size-8! -translate-y-1/2! transform-none! rounded-inner! border-0! bg-transparent! text-surface/70! hover:bg-surface/15! hover:text-surface!',
         },
       }}
       {...props}

@@ -425,7 +425,7 @@ export function CourseList() {
                         url={course.thumbnailUrl}
                         subject={course.subject}
                         sizes="64px"
-                        className="w-16 shrink-0 rounded-[0.5rem]"
+                        className="w-16 shrink-0 rounded-chip"
                       />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">

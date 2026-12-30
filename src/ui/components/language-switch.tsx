@@ -52,7 +52,7 @@ export function LanguageSwitch({
               if (!active) onChange(option.value);
             }}
             className={cn(
-              'min-h-9 rounded-[6px] px-2.5 text-sm font-medium transition-colors duration-150',
+              'min-h-9 rounded-inner px-2.5 text-sm font-medium transition-colors duration-150',
               active ? 'bg-surface-muted text-text' : 'text-text-muted hover:text-text',
             )}
           >
