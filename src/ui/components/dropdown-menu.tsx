@@ -19,7 +19,7 @@ export function DropdownMenuContent({
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          'z-50 min-w-48 rounded-card border border-border-strong bg-surface p-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+          'z-50 min-w-48 rounded-[6px] border border-border-strong bg-surface p-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
           className,
         )}
         {...props}
@@ -35,7 +35,7 @@ export function DropdownMenuItem({
   return (
     <MenuPrimitive.Item
       className={cn(
-        'flex min-h-11 cursor-pointer items-center gap-2 rounded-control px-3 text-base text-text outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-surface-muted md:min-h-9 md:text-ui [&_svg]:size-4 [&_svg]:text-text-muted',
+        'flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] px-3 text-base text-text outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-surface-muted md:min-h-9 md:text-ui [&_svg]:size-4 [&_svg]:text-text-muted',
         className,
       )}
       {...props}

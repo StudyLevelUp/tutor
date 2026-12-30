@@ -79,7 +79,7 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
 
 /** Rows of the account menu: the same text, icons and height as the side menu. */
 const MENU_ROW =
-  'min-h-11 gap-3 rounded-control px-2.5 text-base text-text-muted focus:bg-surface-muted focus:text-text md:min-h-11 md:text-sm [&_svg]:size-[1.125rem] [&_svg]:shrink-0 [&_svg]:text-current';
+  'min-h-11 gap-3 px-2.5 text-base text-text-muted focus:bg-surface-muted focus:text-text md:min-h-11 md:text-sm [&_svg]:size-[1.125rem] [&_svg]:shrink-0 [&_svg]:text-current';
 
 /** Sidebar content, shared by the desktop column and the phone drawer. */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -190,7 +190,7 @@ function AccountMenu({
               openFeedback();
             }}
             className={cn(
-              'p-1.5',
+              'p-1',
               // As wide as the row it opens from, so it reads as part of the side menu.
               variant === 'sidebar' ? 'w-(--radix-dropdown-menu-trigger-width)' : 'w-64',
             )}
