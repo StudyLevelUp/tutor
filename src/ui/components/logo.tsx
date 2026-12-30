@@ -1,12 +1,20 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../lib/utils';
 
+/** The lowercase "e": the bar, then the bowl, open at the lower right. */
+export const LETTER_E = 'M13.5 25H35a11 11 0 1 0-2.6 7.1';
+
 /**
- * PLACEHOLDER logo (an open book under a rising sun). Replace the SVG paths
- * here and in each app's `src/app/icon.svg` when the final logo is ready; the
- * product name comes from @/config/brand.
+ * The eLearner mark: a lowercase e on a sapphire tile, with a gold spark.
+ * Keep it in step with `src/app/icon.svg`; the product name comes from @/config/brand.
  */
-export function LogoMark({ className, ...props }: ComponentProps<'svg'>) {
+export function LogoMark({
+  className,
+  tone = 'default',
+  ...props
+}: ComponentProps<'svg'> & { tone?: 'default' | 'inverted' }) {
+  const tile = tone === 'inverted' ? '#FFFFFF' : '#1C3AA9';
+  const ink = tone === 'inverted' ? '#1C3AA9' : '#FFFFFF';
   return (
     <svg
       viewBox="0 0 48 48"
@@ -14,37 +22,54 @@ export function LogoMark({ className, ...props }: ComponentProps<'svg'>) {
       className={cn('size-9 shrink-0', className)}
       {...props}
     >
-      <rect width="48" height="48" rx="12" fill="#2F45C5" />
-      <circle cx="24" cy="21" r="7" fill="#F0A20F" />
+      <rect width="48" height="48" rx="12" fill={tile} />
       <path
-        d="M10 30c5-2.2 9.7-2 14 1 4.3-3 9-3.2 14-1v8c-5-2.2-9.7-2-14 1-4.3-3-9-3.2-14-1z"
-        fill="#FFFFFF"
+        d={LETTER_E}
+        stroke={ink}
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
       />
-      <path d="M24 31v8" stroke="#2F45C5" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="38" cy="10.5" r="3.2" fill="#E2B649" />
     </svg>
   );
 }
 
-/** Mark plus product name, for headers and footers. */
+/** Mark plus product name (with the .lk of the web address), for headers and footers. */
 export function Logo({
   name,
+  domainSuffix = '.lk',
   className,
   tone = 'default',
 }: {
   name: string;
+  domainSuffix?: string;
   className?: string;
   tone?: 'default' | 'inverted';
 }) {
   return (
     <span className={cn('inline-flex items-center gap-2', className)}>
-      <LogoMark />
+      <LogoMark tone={tone} />
       <span
         className={cn(
-          'text-xl font-bold tracking-tight',
+          // Very small phones show the mark alone; the link keeps the name.
+          'text-xl font-bold tracking-[-0.02em] max-[379px]:sr-only',
           tone === 'inverted' ? 'text-on-primary' : 'text-text',
         )}
       >
         {name}
+        {domainSuffix ? (
+          <span
+            className={cn(
+              // Phones keep the header row for its buttons: name alone there.
+              'font-semibold max-sm:hidden',
+              tone === 'inverted' ? 'text-on-primary/70' : 'text-text-muted',
+            )}
+          >
+            {domainSuffix}
+          </span>
+        ) : null}
       </span>
     </span>
   );

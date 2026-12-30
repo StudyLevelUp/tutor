@@ -1,6 +1,6 @@
 'use client';
 
-import { type CourseEarningsDto, type TutorEarningsDto, useEarnings } from '@/api/pricing';
+import { type CourseEarningsDto, type TutorEarningsDto, type useEarnings } from '@/api/pricing';
 import { Link } from '@/i18n/navigation';
 import { CourseThumbnail } from '@/shared/components/course-thumbnail';
 import { Button } from '@/ui/components/button';
@@ -23,28 +23,28 @@ function Trend({ current, previous, label }: { current: number; previous: number
   const t = useTranslations('dashboard.earnings');
   const change = percentChange(current, previous);
   if (change === null) {
-    return <span className="text-sm text-text-muted">{t('noComparison', { period: label })}</span>;
+    return <span className="text-xs text-text-muted">{t('noComparison', { period: label })}</span>;
   }
   const Icon = change > 0 ? TrendingUp : change < 0 ? TrendingDown : Minus;
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 text-sm font-medium',
+        'inline-flex items-center gap-1 text-xs font-medium',
         change > 0 ? 'text-success' : change < 0 ? 'text-danger' : 'text-text-muted',
       )}
     >
-      <Icon aria-hidden="true" className="size-4" />
+      <Icon aria-hidden="true" className="size-3.5" />
       {t('change', { change: `${change > 0 ? '+' : ''}${String(change)}`, period: label })}
     </span>
   );
 }
 
-function Tile({ label, value, footer }: { label: string; value: ReactNode; footer?: ReactNode }) {
+function Figure({ label, value, footer }: { label: string; value: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 px-5 py-4">
-      <dt className="text-sm text-text-muted">{label}</dt>
-      <dd className="flex min-w-0 flex-col gap-1">
-        <span className="truncate text-2xl font-semibold tracking-tight" data-numeric>
+    <div className="flex min-w-0 flex-col gap-0.5">
+      <dt className="text-[0.8125rem] text-text-muted">{label}</dt>
+      <dd className="flex min-w-0 flex-col gap-0.5">
+        <span className="truncate text-xl font-semibold tracking-tight" data-numeric>
           {value}
         </span>
         {footer}
@@ -53,13 +53,14 @@ function Tile({ label, value, footer }: { label: string; value: ReactNode; foote
   );
 }
 
-function Tiles({ data }: { data: TutorEarningsDto }) {
+/** The four income figures in one row (two by two on phones). */
+function Figures({ data }: { data: TutorEarningsDto }) {
   const t = useTranslations('dashboard.earnings');
   const money = useMoney();
   const format = useFormatter();
   return (
-    <dl className="grid grid-cols-1 overflow-hidden rounded-card border border-border bg-surface sm:grid-cols-2 xl:grid-cols-4 [&>*]:border-border max-sm:[&>*:not(:last-child)]:border-b xl:[&>*:not(:last-child)]:border-r sm:max-xl:[&>*:nth-child(-n+2)]:border-b sm:max-xl:[&>*:nth-child(odd)]:border-r">
-      <Tile
+    <dl className="grid grid-cols-2 gap-x-4 gap-y-4 xl:grid-cols-4 xl:gap-0 xl:[&>*:not(:first-child)]:border-l xl:[&>*:not(:first-child)]:border-border xl:[&>*:not(:first-child)]:pl-5 xl:[&>*:not(:last-child)]:pr-4">
+      <Figure
         label={t('thisMonth')}
         value={money(data.thisMonth.income)}
         footer={
@@ -70,7 +71,7 @@ function Tiles({ data }: { data: TutorEarningsDto }) {
           />
         }
       />
-      <Tile
+      <Figure
         label={t('thisYear')}
         value={money(data.thisYear.income)}
         footer={
@@ -81,20 +82,20 @@ function Tiles({ data }: { data: TutorEarningsDto }) {
           />
         }
       />
-      <Tile
+      <Figure
         label={t('allTime')}
         value={money(data.allTime.income)}
         footer={
-          <span className="text-sm text-text-muted">
+          <span className="text-xs text-text-muted">
             {t('soldCount', { count: data.allTime.sales })}
           </span>
         }
       />
-      <Tile
+      <Figure
         label={t('salesThisMonth')}
         value={format.number(data.thisMonth.sales)}
         footer={
-          <span className="text-sm text-text-muted">
+          <span className="text-xs text-text-muted">
             {t('salesThisYear', { count: data.thisYear.sales })}
           </span>
         }
@@ -114,6 +115,8 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
   const money = useMoney();
   const [active, setActive] = useState<number | null>(null);
   const values = data.monthly.map((month) => month.income);
+  // The newest month with income is drawn in full blue, the rest lighter.
+  const latest = [...data.monthly].reverse().find((month) => month.income > 0)?.month ?? null;
   const { top, step } = niceAxis(Math.max(...values, 0));
   const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, index) => index * step);
   const monthName = (month: number, style: 'short' | 'long') =>
@@ -124,16 +127,14 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
 
   return (
     <figure className="flex flex-col gap-3">
-      <figcaption className="flex flex-col">
-        <span className="font-semibold">{t('title', { year: data.year })}</span>
-        <span className="text-sm text-text-muted">
-          {t('subtitle', { total: money(data.selectedYear.income) })}
-        </span>
+      <figcaption className="sr-only">
+        {t('title', { year: data.year })}.{' '}
+        {t('subtitle', { total: money(data.selectedYear.income) })}
       </figcaption>
 
       <div aria-hidden="true" className="flex gap-2">
         {/* y axis (amounts in LKR) */}
-        <div className="relative h-56 w-10 shrink-0 text-right text-xs text-text-muted tabular-nums">
+        <div className="relative h-44 w-10 shrink-0 text-right text-xs text-text-muted tabular-nums">
           {ticks.map((tick) => (
             <span
               key={tick}
@@ -145,7 +146,7 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
           ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <div className="relative h-56">
+          <div className="relative h-44">
             {ticks.map((tick) => (
               <span
                 key={tick}
@@ -170,7 +171,8 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
                 >
                   <span
                     className={cn(
-                      'mx-auto block w-full max-w-10 rounded-t-[4px] bg-chart transition-opacity',
+                      'mx-auto block w-3/5 max-w-7 rounded-t-[4px] transition-opacity',
+                      month.month === latest ? 'bg-primary' : 'bg-primary/35',
                       active !== null && active !== index && 'opacity-50',
                     )}
                     style={{
@@ -210,8 +212,8 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
         </div>
       </div>
 
-      <details className="text-sm">
-        <summary className="cursor-pointer text-primary underline-offset-4 hover:underline">
+      <details className="border-t border-border pt-3 text-sm">
+        <summary className="cursor-pointer font-medium text-primary underline-offset-4 hover:underline">
           {t('showTable')}
         </summary>
         <div className="overflow-x-auto">
@@ -250,47 +252,39 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
   );
 }
 
-/** The courses sold most often in the selected year, as a ranked bar list. */
-function TopCourses({ data }: { data: TutorEarningsDto }) {
+/** The courses sold most often in the selected year, as a ranked list. */
+export function TopCoursesCard({ data }: { data: TutorEarningsDto }) {
   const t = useTranslations('dashboard.earnings.top');
   const money = useMoney();
   const top = [...data.courses]
     .filter((course) => course.yearSales > 0)
     .sort((a, b) => b.yearSales - a.yearSales || b.yearIncome - a.yearIncome)
     .slice(0, TOP_COURSES);
-  const max = Math.max(...top.map((course) => course.yearSales), 1);
 
   return (
-    <section aria-labelledby="top-courses-title" className="flex flex-col gap-3">
-      <h3 id="top-courses-title" className="font-semibold">
+    <section
+      aria-labelledby="top-courses-title"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+    >
+      <h2 id="top-courses-title" className="font-semibold">
         {t('title', { year: data.year })}
-      </h3>
+      </h2>
       {top.length === 0 ? (
-        <p className="rounded-control bg-surface-muted px-4 py-3 text-text-muted">{t('empty')}</p>
+        <p className="text-sm text-text-muted">{t('empty')}</p>
       ) : (
-        <ol className="flex flex-col gap-3">
+        <ol className="flex flex-col divide-y divide-border">
           {top.map((course, index) => (
-            <li key={course.courseId} className="flex flex-col gap-1">
-              <div className="flex items-baseline justify-between gap-3">
-                <Link
-                  href={routes.pricing(course.courseId)}
-                  className="min-w-0 truncate font-medium underline-offset-4 hover:underline"
-                >
-                  <span className="text-text-muted tabular-nums">{index + 1}. </span>
-                  {course.title}
-                </Link>
-                <span className="shrink-0 text-sm tabular-nums">
-                  {t('sold', { count: course.yearSales })}
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-surface-muted" aria-hidden="true">
-                <div
-                  className="h-full rounded-full bg-chart"
-                  style={{ width: `${String((course.yearSales / max) * 100)}%` }}
-                />
-              </div>
-              <span className="text-sm text-text-muted tabular-nums">
-                {money(course.yearIncome)}
+            <li key={course.courseId} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
+              <span className="w-4 shrink-0 text-sm text-text-muted tabular-nums">{index + 1}</span>
+              <Link
+                href={routes.pricing(course.courseId)}
+                title={money(course.yearIncome)}
+                className="min-w-0 flex-1 truncate text-sm font-medium underline-offset-4 hover:underline"
+              >
+                {course.title}
+              </Link>
+              <span className="shrink-0 text-xs text-text-muted tabular-nums">
+                {t('sold', { count: course.yearSales })}
               </span>
             </li>
           ))}
@@ -319,30 +313,30 @@ function Share({ value, total }: { value: number; total: number }) {
 }
 
 /** Income and sales of every course: a table on wider screens, cards on phones. */
-function IncomeByCourse({ data }: { data: TutorEarningsDto }) {
+export function IncomeByCourseCard({ data }: { data: TutorEarningsDto }) {
   const t = useTranslations('dashboard.earnings.byCourse');
+  const td = useTranslations('dashboard');
   const money = useMoney();
   const format = useFormatter();
   const total = data.selectedYear.income;
   const price = (course: CourseEarningsDto) =>
     course.currentPrice > 0 ? money(course.currentPrice) : t('free');
 
-  if (data.courses.length === 0) {
-    return (
-      <p className="rounded-control bg-surface-muted px-4 py-3 text-text-muted">{t('empty')}</p>
-    );
-  }
+  if (data.courses.length === 0) return null;
 
   return (
-    <section aria-labelledby="by-course-title" className="flex flex-col gap-3">
-      <h3 id="by-course-title" className="font-semibold">
+    <section
+      aria-labelledby="by-course-title"
+      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
+    >
+      <h2 id="by-course-title" className="font-semibold">
         {t('title', { year: data.year })}
-      </h3>
+      </h2>
 
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-border text-sm text-text-muted">
+            <tr className="border-b border-border text-[0.8125rem] text-text-muted">
               <th scope="col" className="py-2 pr-4 font-medium">
                 {t('course')}
               </th>
@@ -375,9 +369,9 @@ function IncomeByCourse({ data }: { data: TutorEarningsDto }) {
                       url={course.thumbnailUrl}
                       subject={course.subject}
                       sizes="64px"
-                      className="w-16 shrink-0 rounded-control"
+                      className="w-14 shrink-0 rounded-md"
                     />
-                    <span className="line-clamp-2 font-medium">{course.title}</span>
+                    <span className="line-clamp-1 text-sm font-medium">{course.title}</span>
                   </Link>
                 </th>
                 <td className="py-2 pr-4 text-right whitespace-nowrap tabular-nums">
@@ -412,7 +406,7 @@ function IncomeByCourse({ data }: { data: TutorEarningsDto }) {
                 url={course.thumbnailUrl}
                 subject={course.subject}
                 sizes="64px"
-                className="w-16 shrink-0 rounded-control"
+                className="w-14 shrink-0 rounded-md"
               />
               <span className="line-clamp-2">{course.title}</span>
             </Link>
@@ -437,37 +431,53 @@ function IncomeByCourse({ data }: { data: TutorEarningsDto }) {
           </li>
         ))}
       </ul>
+      <Link
+        href={routes.courses}
+        className="self-start text-sm font-medium text-primary underline-offset-4 hover:underline"
+      >
+        {td('allCourses')}
+      </Link>
     </section>
   );
 }
 
-/** Dashboard income: tiles, the monthly chart, best sellers and income per course. */
-export function EarningsOverview() {
+/**
+ * The income card: title, year picker, the four figures, the monthly chart and
+ * its table. The dashboard owns the year so the other income cards follow it.
+ */
+export function IncomeCard({
+  earnings,
+  onYearChange,
+}: {
+  earnings: ReturnType<typeof useEarnings>;
+  onYearChange: (year: number) => void;
+}) {
   const t = useTranslations('dashboard.earnings');
   const tc = useTranslations('common');
-  const [year, setYear] = useState<number | null>(null);
-  const earnings = useEarnings(year);
 
   return (
-    <section aria-labelledby="earnings-title" className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <h2 id="earnings-title" className="text-xl font-semibold">
+    <section
+      aria-labelledby="earnings-title"
+      className="flex min-w-0 flex-col gap-5 rounded-card border border-border bg-surface p-5"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <h2 id="earnings-title" className="font-semibold">
             {t('title')}
           </h2>
           <p className="text-sm text-text-muted">{t('subtitle')}</p>
         </div>
         {earnings.data ? (
-          <div className="flex items-center gap-2">
-            <Label htmlFor="earnings-year" className="shrink-0">
+          <div className="shrink-0">
+            <Label htmlFor="earnings-year" className="sr-only">
               {t('year')}
             </Label>
             <Select
               id="earnings-year"
-              className="w-28"
+              className="h-9 w-24"
               value={String(earnings.data.year)}
               onChange={(event) => {
-                setYear(Number(event.target.value));
+                onYearChange(Number(event.target.value));
               }}
             >
               {earnings.data.availableYears.map((option) => (
@@ -482,8 +492,8 @@ export function EarningsOverview() {
 
       {earnings.isPending ? (
         <div role="status" aria-label={tc('loading')} className="flex flex-col gap-4">
-          <Skeleton className="h-28 rounded-card" />
-          <Skeleton className="h-80 rounded-card" />
+          <Skeleton className="h-16 rounded-control" />
+          <Skeleton className="h-52 rounded-control" />
         </div>
       ) : earnings.isError ? (
         <ErrorState
@@ -493,24 +503,14 @@ export function EarningsOverview() {
       ) : (
         <div
           className={cn(
-            'flex flex-col gap-4 transition-opacity',
+            'flex flex-col gap-5 transition-opacity',
             earnings.isPlaceholderData && 'opacity-60',
           )}
           aria-busy={earnings.isPlaceholderData}
         >
-          <Tiles data={earnings.data} />
-          <div className="grid gap-4 lg:grid-cols-3">
-            <div className="min-w-0 rounded-card border border-border bg-surface p-5 lg:col-span-2">
-              <IncomeChart data={earnings.data} />
-            </div>
-            <div className="min-w-0 rounded-card border border-border bg-surface p-5">
-              <TopCourses data={earnings.data} />
-            </div>
-          </div>
-          <div className="min-w-0 rounded-card border border-border bg-surface p-5">
-            <IncomeByCourse data={earnings.data} />
-          </div>
-          <p className="text-sm text-text-muted">{t('footnote')}</p>
+          <Figures data={earnings.data} />
+          <IncomeChart data={earnings.data} />
+          <p className="-mt-2 text-xs text-text-muted">{t('footnote')}</p>
         </div>
       )}
     </section>

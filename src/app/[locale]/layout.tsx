@@ -2,7 +2,7 @@ import { brand } from '@/config/brand';
 import { routing } from '@/i18n/routing';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { Noto_Sans, Noto_Sans_Sinhala } from 'next/font/google';
+import { Geist, Noto_Sans_Sinhala } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
 import type { ReactNode } from 'react';
@@ -11,9 +11,9 @@ import { env } from '@/env';
 import '../globals.css';
 
 // Latin and Sinhala faces; globals.css puts both in the font stack.
-const notoSans = Noto_Sans({
+const geist = Geist({
   subsets: ['latin'],
-  variable: '--font-noto-sans',
+  variable: '--font-geist',
   display: 'swap',
 });
 const notoSansSinhala = Noto_Sans_Sinhala({
@@ -48,7 +48,7 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} className={`${notoSans.variable} ${notoSansSinhala.variable}`}>
+    <html lang={locale} className={`${geist.variable} ${notoSansSinhala.variable}`}>
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

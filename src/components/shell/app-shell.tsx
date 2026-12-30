@@ -19,13 +19,16 @@ import {
 import { Logo } from '@/ui/components/logo';
 import { Sheet, SheetContent, SheetTitle } from '@/ui/components/sheet';
 import { cn } from '@/ui/lib/utils';
+import { useTutorCourses } from '@/api/courses';
 import {
   BookOpen,
+  ChevronsUpDown,
+  ExternalLink,
   GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
-  MessageSquareHeart,
+  MessageSquare,
   Settings,
   TriangleAlert,
   UserRound,
@@ -34,7 +37,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { useSignOut } from '@/components/auth/use-sign-out';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { LanguageRow } from '@/components/language-switcher';
 import { routes } from '@/lib/routes';
 import { Breadcrumbs } from './breadcrumbs';
 
@@ -56,24 +59,37 @@ function isActive(pathname: string, href: string): boolean {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Logo with the small "Tutor" tag, linking to the dashboard. */
+function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useTranslations('shell');
+  return (
+    <Link
+      href={routes.dashboard}
+      onClick={onNavigate}
+      aria-label={brand.apps.tutor}
+      className="flex min-h-11 items-center gap-2 rounded-control"
+    >
+      <Logo name={brand.name} className="[&>span]:text-lg [&>svg]:size-8" />
+      <span className="rounded-md bg-primary-soft px-1.5 py-px text-xs font-semibold text-primary">
+        {t('tutorBadge')}
+      </span>
+    </Link>
+  );
+}
+
 /** Sidebar content, shared by the desktop column and the phone drawer. */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('shell');
   const pathname = usePathname();
+  const courses = useTutorCourses();
+  const courseCount = courses.data?.length;
   return (
-    <div className="flex h-full flex-col gap-6 p-4">
-      <Link
-        href={routes.dashboard}
-        onClick={onNavigate}
-        className="flex min-h-11 items-center gap-2 rounded-control px-2"
-      >
-        <Logo name={brand.name} />
-        <span className="rounded-chip border border-border px-1.5 py-px text-xs font-medium text-text-muted">
-          {t('tutorBadge')}
-        </span>
-      </Link>
+    <div className="flex h-full flex-col px-3.5 pt-5 pb-4">
+      <div className="px-1.5 pb-5">
+        <BrandLink onNavigate={onNavigate} />
+      </div>
       <nav aria-label={t('mainNav')} className="flex-1">
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-0.5">
           {NAV.map((item) => {
             const active = isActive(pathname, item.href);
             const Icon = item.icon;
@@ -84,36 +100,60 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center gap-3 rounded-control px-3 font-medium transition-colors md:min-h-10 md:text-ui',
+                    'flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors md:min-h-10 md:text-ui',
                     active
-                      ? 'bg-primary-soft text-primary-hover'
-                      : 'text-text-muted hover:bg-surface-muted hover:text-text',
+                      ? 'bg-primary-soft font-semibold text-primary'
+                      : 'font-medium text-text hover:bg-surface-muted',
                   )}
                 >
-                  <Icon aria-hidden="true" className="size-5" />
-                  {t(`nav.${item.label}`)}
+                  <Icon
+                    aria-hidden="true"
+                    className={cn('size-[1.125rem]', active ? 'text-primary' : 'text-text-muted')}
+                  />
+                  <span className="flex-1">{t(`nav.${item.label}`)}</span>
+                  {item.label === 'courses' && courseCount ? (
+                    <span className="text-xs font-medium text-text-muted tabular-nums">
+                      {courseCount}
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             );
           })}
         </ul>
       </nav>
-      <div className="flex flex-col gap-3 border-t border-border pt-4">
+      <div className="flex flex-col gap-0.5">
         <FeedbackDialog
           trigger={(open) => (
-            <Button variant="ghost" className="justify-start text-text-muted" onClick={open}>
-              <MessageSquareHeart aria-hidden="true" className="size-5" />
+            <button
+              type="button"
+              onClick={open}
+              className="flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-ui text-text transition-colors hover:bg-surface-muted"
+            >
+              <MessageSquare aria-hidden="true" className="size-[1.125rem] text-text-muted" />
               {t('feedback')}
-            </Button>
+            </button>
           )}
         />
-        <LanguageSwitcher className="self-start" />
+        <LanguageRow />
+        <div className="mx-1 my-2.5 h-px bg-border" />
+        <AccountMenu variant="sidebar" onNavigate={onNavigate} />
       </div>
     </div>
   );
 }
 
-function AccountMenu() {
+/**
+ * The account menu: Profile, public profile, Settings, Log out. In the side
+ * menu it opens from the name card; on phones from the avatar in the top bar.
+ */
+function AccountMenu({
+  variant,
+  onNavigate,
+}: {
+  variant: 'sidebar' | 'avatar';
+  onNavigate?: () => void;
+}) {
   const t = useTranslations('shell');
   const tn = useTranslations('nav');
   const { user } = useAuth();
@@ -121,24 +161,58 @@ function AccountMenu() {
   // The profile query is the one the photo upload updates, so a new photo shows here at once.
   const profile = useTutorProfile();
   const name = displayName(user);
+  const contact = user?.email ?? user?.phone ?? null;
+  const photo = profile.data?.photoUrl ?? null;
+  const go = () => onNavigate?.();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label={tn('account')}
-        className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-primary-soft"
+      {variant === 'sidebar' ? (
+        <DropdownMenuTrigger
+          aria-label={tn('account')}
+          className="flex w-full items-center gap-2.5 rounded-control p-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+        >
+          <TutorAvatar name={name} photoUrl={photo} size="xs" />
+          <span className="flex min-w-0 flex-1 flex-col leading-tight">
+            <span className="truncate text-sm font-semibold">{name}</span>
+            {contact ? <span className="truncate text-xs text-text-muted">{contact}</span> : null}
+          </span>
+          <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-text-muted" />
+        </DropdownMenuTrigger>
+      ) : (
+        <DropdownMenuTrigger
+          aria-label={tn('account')}
+          className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-primary-soft"
+        >
+          <TutorAvatar name={name} photoUrl={photo} size="xs" />
+        </DropdownMenuTrigger>
+      )}
+      <DropdownMenuContent
+        side={variant === 'sidebar' ? 'top' : 'bottom'}
+        align={variant === 'sidebar' ? 'start' : 'end'}
+        className="w-60 p-1.5"
       >
-        <TutorAvatar name={name} photoUrl={profile.data?.photoUrl ?? null} size="sm" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {name ? <DropdownMenuLabel>{tn('signedInAs', { name })}</DropdownMenuLabel> : null}
+        <DropdownMenuLabel className="flex items-center gap-2.5 px-2 py-2 font-normal">
+          <TutorAvatar name={name} photoUrl={photo} size="xs" />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate text-sm font-semibold text-text">{name}</span>
+            {contact ? <span className="truncate text-xs text-text-muted">{contact}</span> : null}
+          </span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href={routes.profile}>
+          <Link href={routes.profile} onClick={go}>
             <UserRound aria-hidden="true" />
             {t('nav.profile')}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href={routes.settings}>
+          <Link href={routes.profilePreview} onClick={go}>
+            <ExternalLink aria-hidden="true" />
+            {t('publicProfile')}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href={routes.settings} onClick={go}>
             <Settings aria-hidden="true" />
             {t('nav.settings')}
           </Link>
@@ -170,12 +244,14 @@ function PendingApprovalBanner() {
 }
 
 /**
- * Tutor App layout (§7.3): a left sidebar on desktop, a top bar with the
- * breadcrumb and avatar menu, and a drawer behind a menu button on phones.
+ * Tutor App layout (§7.3): a left side menu on desktop (with the account card
+ * at its foot), a slim top bar with the breadcrumb, and on phones a top bar
+ * with the menu button, logo and account avatar, the side menu in a drawer.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const t = useTranslations('shell');
   const tc = useTranslations('common');
+  const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
@@ -186,7 +262,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {tc('skipToContent')}
       </a>
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-border bg-surface lg:block">
+      <aside className="sticky top-0 hidden h-dvh w-62 shrink-0 border-r border-border bg-surface lg:block">
         <SidebarNav />
       </aside>
       <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -201,7 +277,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-16 items-center gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur md:px-8">
+        {/* Phones: menu, logo, account. Desktop: the breadcrumb, except on the dashboard. */}
+        <header
+          className={cn(
+            'sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b border-border bg-surface/95 px-2 backdrop-blur md:px-8 lg:min-h-14',
+            pathname === routes.dashboard && 'lg:hidden',
+          )}
+        >
           <Button
             variant="ghost"
             size="icon"
@@ -214,8 +296,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <Menu aria-hidden="true" className="size-6" />
           </Button>
-          <Breadcrumbs className="min-w-0 flex-1" />
-          <AccountMenu />
+          <div className="lg:hidden">
+            <BrandLink />
+          </div>
+          <Breadcrumbs className="hidden min-w-0 flex-1 lg:block" />
+          <div className="ml-auto pr-2 lg:hidden">
+            <AccountMenu variant="avatar" />
+          </div>
         </header>
         <PendingApprovalBanner />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">

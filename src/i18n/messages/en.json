@@ -357,6 +357,13 @@
       "length": "8+ characters",
       "letter": "A letter",
       "number": "A number"
+    },
+    "tutorPanel": {
+      "label": "What eLearner Tutor gives you",
+      "title": "Teach A/L students across Sri Lanka.",
+      "point1": "Video lessons with past-paper questions, in one place",
+      "point2": "Enrolments, income and reviews at a glance",
+      "point3": "Every course is checked by our team before it goes live"
     }
   },
   "account": {
@@ -694,6 +701,7 @@
   },
   "shell": {
     "tutorBadge": "Tutor",
+    "publicProfile": "View my public profile",
     "mainNav": "Main menu",
     "nav": {
       "dashboard": "Dashboard",
@@ -736,7 +744,11 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "greeting": "Hello, {name}",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
     "subtitle": "Here's how your courses are doing.",
     "newCourse": "New course",
     "loadError": "We couldn't load your courses.",
@@ -750,6 +762,18 @@
         "profile": "Complete your profile: photo, bio and subjects",
         "qualification": "Add a qualification",
         "course": "Create your first course"
+      },
+      "firstCourseTitle": "Create your first course",
+      "firstCourseText": "Your numbers, income and reviews show here once students join.",
+      "stepTitles": {
+        "profile": "Complete your profile",
+        "qualification": "Add a qualification",
+        "course": "Create your first course"
+      },
+      "stepTexts": {
+        "profile": "Photo, bio and subjects",
+        "qualification": "Checked by the team",
+        "course": "Units, lessons and videos"
       }
     },
     "stats": {
@@ -757,7 +781,11 @@
       "enrolments": "Total enrolments",
       "completions": "Completions",
       "rating": "Average rating",
-      "noRatings": "No ratings yet"
+      "noRatings": "No ratings yet",
+      "coursesTotal": "{count, plural, one {# course in total} other {# courses in total}}",
+      "enrolmentsNote": "All courses, all time",
+      "completionsNote": "{share} of enrolments",
+      "ratingNote": "{count, plural, one {From # review} other {From # reviews}}"
     },
     "attention": {
       "title": "Needs your attention",
@@ -765,7 +793,10 @@
       "changesRequested": "Changes requested: {title}",
       "fix": "Make changes",
       "published": "Published: {title}",
-      "open": "Open"
+      "open": "Open",
+      "allClear": "All clear",
+      "changesRequestedShort": "Changes requested",
+      "publishedShort": "Published"
     },
     "reviews": {
       "title": "Recent reviews",
@@ -1897,7 +1928,7 @@
     "lead": "Video courses for the A/L, from verified Sri Lankan teachers."
   },
   "landing": {
-    "metaTitle": "Sisu: A/L video lessons and past-paper practice",
+    "metaTitle": "eLearner: A/L video lessons and past-paper practice",
     "metaDescription": "Learn A/L from verified Sri Lankan teachers through clear video lessons. Practise with past-paper questions after every lesson and track your progress through the syllabus.",
     "hero": {
       "title": "Master A/L, one lesson at a time.",
@@ -1910,14 +1941,14 @@
       "or": "or"
     },
     "stats": {
-      "label": "Sisu in numbers",
+      "label": "eLearner in numbers",
       "students": "students learning",
       "lessons": "video lessons",
       "questions": "past-paper questions",
       "teachers": "verified teachers"
     },
     "how": {
-      "title": "How Sisu works",
+      "title": "How eLearner works",
       "lead": "Three steps for every lesson: the same rhythm a good teacher follows in class.",
       "sample": "Sample",
       "stepsLabel": "Steps",
@@ -1971,7 +2002,7 @@
     "trust": {
       "title": "Made for the Sri Lankan A/L",
       "verifiedTitle": "Verified teachers",
-      "verifiedText": "Every teacher's degrees and teaching experience are checked by the Sisu team before their course goes live.",
+      "verifiedText": "Every teacher's degrees and teaching experience are checked by the eLearner team before their course goes live.",
       "syllabusTitle": "Follows the syllabus",
       "syllabusText": "Units and topics are mapped to the A/L syllabus, so you always know where a lesson fits.",
       "languageTitle": "Sinhala first",
@@ -1981,7 +2012,7 @@
     },
     "faq": {
       "title": "Questions students ask",
-      "freeQ": "Is Sisu free?",
+      "freeQ": "Is eLearner free?",
       "freeA": "Yes. Every course is free during the pilot. No card or payment details are needed.",
       "accountQ": "Do I need an account?",
       "accountA": "You can browse courses and watch free preview lessons without one. Create a free account to enrol, track your progress and take quizzes.",
@@ -1990,7 +2021,7 @@
       "teachersQ": "Who are the teachers?",
       "teachersA": "Experienced Sri Lankan A/L teachers. You can read each teacher's profile and checked qualifications before you enrol.",
       "deviceQ": "Can I study on my phone?",
-      "deviceA": "Yes. Sisu works in the browser on phones, tablets and computers. There is nothing to install."
+      "deviceA": "Yes. eLearner works in the browser on phones, tablets and computers. There is nothing to install."
     },
     "cta": {
       "title": "Your next lesson is free.",
@@ -2018,7 +2049,7 @@
     "login": {
       "metaTitle": "Sign in",
       "title": "Sign in to {app}",
-      "subtitle": "For the Sisu team only.",
+      "subtitle": "For the eLearner team only.",
       "footer": "Admin accounts are created by the team. Ask a team member if you need access.",
       "rememberMe": "Stay signed in on this device"
     },
