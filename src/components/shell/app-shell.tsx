@@ -81,6 +81,10 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
 const FOOT_ROW =
   'flex min-h-11 w-full items-center gap-3 rounded-control px-3 text-left text-base text-text-muted transition-colors hover:bg-surface-muted hover:text-text md:text-sm';
 
+/** Rows of the account menu: the same text, icons and height as the side menu. */
+const MENU_ROW =
+  'min-h-11 gap-3 rounded-control px-2.5 text-base text-text-muted focus:bg-surface-muted focus:text-text md:min-h-11 md:text-sm [&_svg]:size-[1.125rem] [&_svg]:shrink-0 [&_svg]:text-current';
+
 /** Sidebar content, shared by the desktop column and the phone drawer. */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('shell');
@@ -195,36 +199,37 @@ function AccountMenu({
       <DropdownMenuContent
         side={variant === 'sidebar' ? 'top' : 'bottom'}
         align={variant === 'sidebar' ? 'start' : 'end'}
-        className="w-64 p-1.5"
+        className={cn(
+          'p-1.5 shadow-none',
+          // As wide as the row it opens from, so it reads as part of the side menu.
+          variant === 'sidebar' ? 'w-(--radix-dropdown-menu-trigger-width)' : 'w-64',
+        )}
       >
-        <DropdownMenuLabel className="flex items-center gap-2.5 px-2 py-2 font-normal">
-          <TutorAvatar name={name} photoUrl={photo} size="xs" />
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="text-sm font-semibold break-words text-text">{name}</span>
-            {contact ? <span className="text-xs break-all text-text-muted">{contact}</span> : null}
-          </span>
+        <DropdownMenuLabel className="flex flex-col gap-0.5 px-2.5 py-2 font-normal">
+          <span className="text-sm font-semibold break-words text-text">{name}</span>
+          {contact ? <span className="text-xs break-all text-text-muted">{contact}</span> : null}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem asChild className={MENU_ROW}>
           <Link href={routes.profile} onClick={go}>
             <UserRound aria-hidden="true" />
             {t('nav.profile')}
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem asChild className={MENU_ROW}>
           <Link href={routes.profilePreview} onClick={go}>
             <ExternalLink aria-hidden="true" />
             {t('publicProfile')}
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem asChild className={MENU_ROW}>
           <Link href={routes.settings} onClick={go}>
             <Settings aria-hidden="true" />
             {t('nav.settings')}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => void signOut()}>
+        <DropdownMenuItem className={MENU_ROW} onSelect={() => void signOut()}>
           <LogOut aria-hidden="true" />
           {tn('logOut')}
         </DropdownMenuItem>
