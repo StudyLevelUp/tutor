@@ -38,15 +38,14 @@ export function FieldMessage({
   );
 }
 
-/** Native select: the phone's own picker is the easiest to use on mobile. */
+/**
+ * Native select. On computers its list has the app's own look (`.ui-select` in
+ * globals.css); phones keep their own picker, the easiest to use there.
+ */
 export function Select({ className, ...props }: ComponentProps<'select'>) {
   return (
     <select
-      className={cn(
-        controlBase,
-        'min-h-11 appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23151513%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat py-2 pr-10',
-        className,
-      )}
+      className={cn(controlBase, 'ui-select min-h-11 truncate py-2 pr-10', className)}
       {...props}
     />
   );
