@@ -13,10 +13,9 @@ import { FormAlert, FormField } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Button } from '@/ui/components/button';
 import { FieldMessage, Input, Select, Textarea } from '@/ui/components/form-controls';
-import { Sheet, SheetContent, SheetTitle } from '@/ui/components/sheet';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
-import { ImagePlus, Lock, Plus, Trash2 } from 'lucide-react';
+import { ImagePlus, Lock, Plus, Trash2, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { FILE_RULES } from '@/lib/files';
@@ -281,7 +280,7 @@ function QuestionForm({
         void submit();
       }}
     >
-      <div className="flex flex-1 flex-col gap-5 p-5 pt-0">
+      <div className="flex flex-1 flex-col gap-5 p-5 md:p-6">
         <FormAlert message={errors.form ?? null} />
         {answered ? (
           <p className="flex gap-2 rounded-control bg-surface-muted px-4 py-3 text-sm">
@@ -391,13 +390,8 @@ function QuestionForm({
             const inputId = `option-${option.key}`;
             return (
               <div key={option.key} className="flex flex-col gap-1">
-                <div
-                  className={cn(
-                    'flex items-center gap-2 rounded-control border-2 p-2 pl-3',
-                    correct ? 'border-success bg-success-soft/50' : 'border-border',
-                  )}
-                >
-                  <label className="flex shrink-0 cursor-pointer items-center gap-2">
+                <div className="flex items-center gap-2">
+                  <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 pr-1">
                     <input
                       type="radio"
                       name="correct-option"
@@ -407,10 +401,10 @@ function QuestionForm({
                         setValues((current) => ({ ...current, correctKey: option.key }));
                         setErrors((current) => ({ ...current, options: undefined }));
                       }}
-                      className="size-5 accent-success"
+                      className="ui-radio"
                       aria-label={t('markCorrect', { letter })}
                     />
-                    <span aria-hidden="true" className="w-4 font-semibold">
+                    <span aria-hidden="true" className="w-4 font-mono text-sm">
                       {letter}
                     </span>
                   </label>
@@ -436,12 +430,12 @@ function QuestionForm({
                         removeOption(option.key);
                       }}
                     >
-                      <Trash2 aria-hidden="true" className="size-4" />
+                      <X aria-hidden="true" className="size-4" />
                     </Button>
                   ) : null}
                 </div>
                 {correct ? (
-                  <p className="pl-3 text-sm font-medium text-success">{t('correctAnswer')}</p>
+                  <p className="pl-14 text-sm font-medium text-success">{t('correctAnswer')}</p>
                 ) : null}
                 {error ? (
                   <FieldMessage id={`${inputId}-error`} tone="error">
@@ -522,7 +516,7 @@ function QuestionForm({
         </FormField>
       </div>
 
-      <div className="sticky bottom-0 flex justify-end gap-2 border-t border-border bg-surface px-5 py-3">
+      <div className="flex justify-end gap-2 border-t border-border px-5 py-4 md:px-6">
         <Button type="button" variant="outline" onClick={onDone}>
           {tc('cancel')}
         </Button>
@@ -535,55 +529,62 @@ function QuestionForm({
 }
 
 /**
- * Add or edit one question (T-QZ-03, T-QZ-04, T-QZ-08): a side panel on
- * desktop, full screen on phones.
+ * Add or edit one question in its place in the list (T-QZ-03, T-QZ-04,
+ * T-QZ-08). Problems that block publishing are named on the yellow head.
  */
 export function QuestionEditor({
   courseId,
-  open,
-  onOpenChange,
   quiz,
   question,
   curriculum,
   canRestructure,
+  problems,
+  onDone,
 }: {
   courseId: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
   quiz: TutorQuizDto;
+  /** null for a new question. */
   question: TutorQuizQuestionDto | null;
   curriculum: CurriculumDto | undefined;
   canRestructure: boolean;
+  problems: string[];
+  onDone: () => void;
 }) {
   const t = useTranslations('quizBuilder.editor');
-  const tc = useTranslations('common');
   const number = question
     ? quiz.questions.findIndex((item) => item.id === question.id) + 1
     : quiz.questions.length + 1;
+  const titleId = `question-editor-${question?.id ?? 'new'}`;
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" closeLabel={tc('close')}>
-        <div className="flex flex-col gap-1 p-5 pr-16">
-          <SheetTitle className="text-xl font-semibold">
-            {question ? t('editTitle', { number }) : t('addTitle')}
-          </SheetTitle>
-          <p className="text-sm text-text-muted">{quiz.title}</p>
-        </div>
-        {open ? (
-          <QuestionForm
-            key={question?.id ?? 'new'}
-            courseId={courseId}
-            quiz={quiz}
-            question={question}
-            number={number}
-            curriculum={curriculum}
-            canRestructure={canRestructure}
-            onDone={() => {
-              onOpenChange(false);
-            }}
-          />
-        ) : null}
-      </SheetContent>
-    </Sheet>
+    <section
+      id={question ? `question-${question.id}` : undefined}
+      aria-labelledby={titleId}
+      className="scroll-mt-20 overflow-hidden rounded-card border-2 border-text bg-surface"
+    >
+      <div
+        className={cn(
+          'flex flex-col gap-0.5 px-5 py-3 md:px-6',
+          problems.length ? 'bg-highlight' : 'border-b border-border',
+        )}
+      >
+        <h3 id={titleId} className="text-ui font-semibold">
+          {question ? t('editTitle', { number }) : t('addTitle')}
+        </h3>
+        {problems.map((problem) => (
+          <p key={problem} className="text-sm">
+            {problem}
+          </p>
+        ))}
+      </div>
+      <QuestionForm
+        courseId={courseId}
+        quiz={quiz}
+        question={question}
+        number={number}
+        curriculum={curriculum}
+        canRestructure={canRestructure}
+        onDone={onDone}
+      />
+    </section>
   );
 }

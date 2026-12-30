@@ -6,7 +6,6 @@ import { type TutorQuizSummaryDto, useQuizzes, useQuizzesApi } from '@/api/quizz
 import { FormAlert, FormField } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Link, useRouter } from '@/i18n/navigation';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import {
   Dialog,
@@ -15,15 +14,16 @@ import {
   DialogFooter,
   DialogTitle,
 } from '@/ui/components/dialog';
-import { Checkbox, Input, Label, Select } from '@/ui/components/form-controls';
+import { Checkbox, Input, Label, RadioOption, Select } from '@/ui/components/form-controls';
 import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, ChevronRight, ListChecks, Plus } from 'lucide-react';
+import { AlertTriangle, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Section, StatusDot } from '@/components/common/section';
 import { useEditedCourse, useEditRules } from '@/components/courses/editor/course-frame';
 import { EditNotice } from '@/components/curriculum/edit-notice';
 import { QUIZ_LIMITS } from '@/lib/quiz-rules';
@@ -39,9 +39,9 @@ export function QuizStatusBadge({
 }) {
   const t = useTranslations('quizzes.status');
   return (
-    <Badge tone={status === 'PUBLISHED' ? 'success' : 'neutral'} className={className}>
+    <StatusDot tone={status === 'PUBLISHED' ? 'success' : 'ink'} className={className}>
       {t(status)}
-    </Badge>
+    </StatusDot>
   );
 }
 
@@ -60,39 +60,50 @@ function QuizRow({
   courseId,
   quiz,
   lessonTitle,
+  isNext,
 }: {
   courseId: string;
   quiz: TutorQuizSummaryDto;
   lessonTitle: string | null;
+  /** The quiz to finish next: marked in yellow. */
+  isNext: boolean;
 }) {
   const t = useTranslations('quizzes');
+  const href = routes.quiz(courseId, quiz.id);
   return (
-    <li>
-      <Link
-        href={routes.quiz(courseId, quiz.id)}
-        className="group flex items-center gap-3 rounded-card border border-border bg-surface p-4 shadow-soft transition-colors hover:border-primary/60"
-      >
-        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="flex flex-wrap items-center gap-2">
-            <QuizStatusBadge status={quiz.status} />
-            {quiz.isRequired ? <Badge tone="primary">{t('required')}</Badge> : null}
-          </span>
-          <span className="font-semibold break-words group-hover:text-primary-hover">
-            {quiz.title}
-          </span>
-          {lessonTitle ? (
-            <span className="text-sm text-text-muted">{t('onLesson', { title: lessonTitle })}</span>
-          ) : null}
-          <span className="text-sm text-text-muted">
-            {t('summary', {
+    <li
+      className={cn(
+        'flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4',
+        isNext && 'bg-highlight',
+      )}
+    >
+      <div className="flex min-w-0 flex-1 basis-60 flex-col gap-0.5">
+        <Link
+          href={href}
+          className="text-ui font-semibold break-words underline-offset-4 hover:underline"
+        >
+          {quiz.title}
+        </Link>
+        <span className={cn('text-sm', !isNext && 'text-text-muted')}>
+          {[
+            quiz.isRequired ? t('required') : null,
+            lessonTitle ? t('onLesson', { title: lessonTitle }) : null,
+            t('summary', {
               questions: quiz.questionCount,
               passMark: quiz.passMarkPercent,
               attempts: quiz.attemptCount,
-            })}
-          </span>
+            }),
+          ]
+            .filter(Boolean)
+            .join('. ')}
         </span>
-        <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-text-muted" />
-      </Link>
+      </div>
+      <QuizStatusBadge status={quiz.status} className="w-24" />
+      <Button asChild variant={isNext ? 'primary' : 'outline'} className="min-w-24">
+        <Link href={href} aria-label={`${t(isNext ? 'finish' : 'edit')}: ${quiz.title}`}>
+          {t(isNext ? 'finish' : 'edit')}
+        </Link>
+      </Button>
     </li>
   );
 }
@@ -166,34 +177,24 @@ function CreateQuizForm({
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 font-medium">{t('kind')}</legend>
         {(['course', 'practice'] as const).map((value) => (
-          <label
+          <RadioOption
             key={value}
+            name="quiz-kind"
+            value={value}
+            label={t(`kinds.${value}`)}
+            hint={
+              value === 'practice' && lessonCount === 0 ? t('noLessons') : t(`kindHints.${value}`)
+            }
+            checked={kind === value}
+            disabled={value === 'practice' && lessonCount === 0}
+            onChange={() => {
+              setKind(value);
+            }}
             className={cn(
-              'flex cursor-pointer gap-3 rounded-control border-2 p-3 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
-              kind === value ? 'border-primary bg-primary-soft' : 'border-border',
-              value === 'practice' && lessonCount === 0 && 'cursor-not-allowed opacity-60',
+              'rounded-control border p-4 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+              kind === value ? 'border-text ring-1 ring-text' : 'border-border-strong',
             )}
-          >
-            <input
-              type="radio"
-              name="quiz-kind"
-              value={value}
-              checked={kind === value}
-              disabled={value === 'practice' && lessonCount === 0}
-              onChange={() => {
-                setKind(value);
-              }}
-              className="mt-1 size-4 accent-primary"
-            />
-            <span className="flex flex-col">
-              <span className="font-medium">{t(`kinds.${value}`)}</span>
-              <span className="text-sm text-text-muted">
-                {value === 'practice' && lessonCount === 0
-                  ? t('noLessons')
-                  : t(`kindHints.${value}`)}
-              </span>
-            </span>
-          </label>
+          />
         ))}
       </fieldset>
       {kind === 'practice' ? (
@@ -298,26 +299,34 @@ export function QuizList() {
   const titles = lessonTitles(curriculum.data);
   const courseQuizzes = quizzes.data.filter((quiz) => !quiz.lessonId);
   const practice = quizzes.data.filter((quiz) => quiz.lessonId);
+  // The required quiz first: the course can't be submitted without it.
+  const drafts = rules.canEdit ? quizzes.data.filter((quiz) => quiz.status === 'DRAFT') : [];
+  const nextId = (
+    drafts.find((quiz) => quiz.isRequired) ??
+    drafts.find((quiz) => !quiz.lessonId) ??
+    drafts[0]
+  )?.id;
   const hasRequired = courseQuizzes.some((quiz) => quiz.isRequired);
   const requiredPublished = courseQuizzes.some(
     (quiz) => quiz.isRequired && quiz.status === 'PUBLISHED',
   );
   const addButton = rules.canRestructure ? (
     <Button
+      variant={quizzes.data.length ? 'outline' : 'primary'}
       onClick={() => {
         setCreating(true);
       }}
     >
-      <Plus aria-hidden="true" className="size-5" />
+      <Plus aria-hidden="true" className="size-4" />
       {t('add')}
     </Button>
   ) : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-7">
       <EditNotice />
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="max-w-2xl text-text-muted">{t('intro')}</p>
+        <p className="max-w-xl text-ui text-text-muted">{t('intro')}</p>
         {quizzes.data.length > 0 ? addButton : null}
       </div>
 
@@ -328,47 +337,50 @@ export function QuizList() {
           {!requiredPublished ? (
             <p
               role="status"
-              className="flex gap-2 rounded-card border border-warning/40 bg-warning-soft/60 px-4 py-3"
+              className="flex gap-3 rounded-card border border-border bg-surface px-5 py-3.5 text-ui"
             >
               <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
               <span>{hasRequired ? t('requiredNotPublished') : t('noRequired')}</span>
             </p>
           ) : null}
-          <section aria-labelledby="course-quizzes" className="flex flex-col gap-3">
-            <h2 id="course-quizzes" className="flex items-center gap-2 text-lg font-semibold">
-              <ListChecks aria-hidden="true" className="size-5 text-primary" />
-              {t('courseQuizzes')}
-            </h2>
+          <Section id="course-quizzes" title={t('courseQuizzes')}>
             {courseQuizzes.length === 0 ? (
-              <p className="text-text-muted">{t('noCourseQuizzes')}</p>
+              <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+                {t('noCourseQuizzes')}
+              </p>
             ) : (
-              <ul className="flex flex-col gap-3">
+              <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
                 {courseQuizzes.map((quiz) => (
-                  <QuizRow key={quiz.id} courseId={course.id} quiz={quiz} lessonTitle={null} />
+                  <QuizRow
+                    key={quiz.id}
+                    courseId={course.id}
+                    quiz={quiz}
+                    lessonTitle={null}
+                    isNext={quiz.id === nextId}
+                  />
                 ))}
               </ul>
             )}
-          </section>
-          <section aria-labelledby="practice-quizzes" className="flex flex-col gap-3">
-            <h2 id="practice-quizzes" className="text-lg font-semibold">
-              {t('practiceQuizzes')}
-            </h2>
-            <p className="text-sm text-text-muted">{t('practiceHint')}</p>
+          </Section>
+          <Section id="practice-quizzes" title={t('practiceQuizzes')}>
             {practice.length === 0 ? (
-              <p className="text-text-muted">{t('noPractice')}</p>
+              <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+                {t('noPractice')} {t('practiceHint')}
+              </p>
             ) : (
-              <ul className="flex flex-col gap-3">
+              <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
                 {practice.map((quiz) => (
                   <QuizRow
                     key={quiz.id}
                     courseId={course.id}
                     quiz={quiz}
                     lessonTitle={titles.get(quiz.lessonId ?? '') ?? null}
+                    isNext={quiz.id === nextId}
                   />
                 ))}
               </ul>
             )}
-          </section>
+          </Section>
         </>
       )}
 

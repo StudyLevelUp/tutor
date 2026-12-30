@@ -8,8 +8,8 @@ import { Button } from '@/ui/components/button';
 import { Checkbox, Input, Label, Textarea } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
 import { useTranslations } from 'next-intl';
-import { useState, type ReactNode } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { useEffect, useState, type ReactNode } from 'react';
+import { AsideGroup } from '@/components/common/focus-frame';
 import type { EditRules } from '@/lib/edit-rules';
 import { QUIZ_LIMITS, minutesOf } from '@/lib/quiz-rules';
 import { useLeaveWarning } from '@/lib/use-leave-warning';
@@ -66,7 +66,9 @@ function Toggle({
         }}
       />
       <div className="flex flex-col gap-0.5">
-        <Label htmlFor={id}>{label}</Label>
+        <Label htmlFor={id} className="text-sm">
+          {label}
+        </Label>
         <p id={`${id}-hint`} className="text-sm text-text-muted">
           {hint}
         </p>
@@ -84,10 +86,13 @@ export function QuizSettings({
   courseId,
   quiz,
   rules,
+  onDirtyChange,
 }: {
   courseId: string;
   quiz: TutorQuizDto;
   rules: EditRules;
+  /** Tells the page about unsaved settings. */
+  onDirtyChange: (dirty: boolean) => void;
 }) {
   const t = useTranslations('quizBuilder.settings');
   const tc = useTranslations('common');
@@ -158,6 +163,9 @@ export function QuizSettings({
 
   const dirty = Object.keys(changes()).length > 0;
   useLeaveWarning(dirty);
+  useEffect(() => {
+    onDirtyChange(dirty);
+  }, [dirty, onDirtyChange]);
 
   const submit = async () => {
     const problems = validate();
@@ -187,15 +195,14 @@ export function QuizSettings({
   };
 
   return (
-    <SectionCard id="quiz-settings-title" title={t('title')}>
-      <form
-        noValidate
-        className="flex flex-col gap-4"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void submit();
-        }}
-      >
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        void submit();
+      }}
+    >
+      <AsideGroup title={t('title')}>
         <FormAlert message={errors.form ?? null} />
         <FormField id="quiz-title-input" label={t('quizTitle')} error={errors.title}>
           {(field) => (
@@ -229,116 +236,117 @@ export function QuizSettings({
             />
           )}
         </FormField>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField
-            id="quiz-pass-mark"
-            label={t('passMark')}
-            hint={t('passMarkHint', { default: QUIZ_LIMITS.passMarkDefault })}
-            error={errors.passMark}
-          >
-            {(field) => (
-              <div className="flex items-center gap-2">
+      </AsideGroup>
+      <AsideGroup title={t('scoring')}>
+        <FormField
+          id="quiz-pass-mark"
+          label={t('passMark')}
+          hint={t('passMarkHint', { default: QUIZ_LIMITS.passMarkDefault })}
+          error={errors.passMark}
+        >
+          {(field) => (
+            <div className="flex items-center gap-2">
+              <Input
+                {...field}
+                value={values.passMark}
+                disabled={lockStructure}
+                inputMode="numeric"
+                maxLength={3}
+                className="w-24"
+                onChange={(event) => {
+                  set('passMark', event.target.value);
+                }}
+              />
+              <span aria-hidden="true">%</span>
+            </div>
+          )}
+        </FormField>
+        <div className="flex flex-col gap-2">
+          <Toggle
+            id="quiz-timed"
+            label={t('timeLimit')}
+            hint={t('timeLimitHint')}
+            checked={values.timed}
+            disabled={lockStructure}
+            onChange={(checked) => {
+              set('timed', checked);
+            }}
+          />
+          {values.timed ? (
+            <FormField id="quiz-minutes" label={t('minutes')} error={errors.minutes}>
+              {(field) => (
                 <Input
                   {...field}
-                  value={values.passMark}
+                  value={values.minutes}
                   disabled={lockStructure}
                   inputMode="numeric"
                   maxLength={3}
                   className="w-24"
                   onChange={(event) => {
-                    set('passMark', event.target.value);
+                    set('minutes', event.target.value);
                   }}
                 />
-                <span aria-hidden="true">%</span>
-              </div>
-            )}
-          </FormField>
-          <div className="flex flex-col gap-2">
-            <Toggle
-              id="quiz-timed"
-              label={t('timeLimit')}
-              hint={t('timeLimitHint')}
-              checked={values.timed}
-              disabled={lockStructure}
-              onChange={(checked) => {
-                set('timed', checked);
-              }}
-            />
-            {values.timed ? (
-              <FormField id="quiz-minutes" label={t('minutes')} error={errors.minutes}>
-                {(field) => (
-                  <Input
-                    {...field}
-                    value={values.minutes}
-                    disabled={lockStructure}
-                    inputMode="numeric"
-                    maxLength={3}
-                    className="w-24"
-                    onChange={(event) => {
-                      set('minutes', event.target.value);
-                    }}
-                  />
-                )}
-              </FormField>
-            ) : null}
-          </div>
+              )}
+            </FormField>
+          ) : null}
         </div>
-        <div className="flex flex-col gap-3">
-          {isPractice ? (
-            <p className="text-sm text-text-muted">{t('practiceNotRequired')}</p>
-          ) : (
-            <Toggle
-              id="quiz-required-toggle"
-              label={t('required')}
-              hint={t('requiredHint')}
-              checked={values.isRequired}
-              disabled={lockStructure}
-              onChange={(checked) => {
-                set('isRequired', checked);
-              }}
-            />
-          )}
+      </AsideGroup>
+      <AsideGroup title={t('order')}>
+        <Toggle
+          id="quiz-shuffle-questions"
+          label={t('shuffleQuestions')}
+          hint={t('shuffleQuestionsHint')}
+          checked={values.shuffleQuestions}
+          disabled={lockStructure}
+          onChange={(checked) => {
+            set('shuffleQuestions', checked);
+          }}
+        />
+        <Toggle
+          id="quiz-shuffle-options"
+          label={t('shuffleOptions')}
+          hint={t('shuffleOptionsHint')}
+          checked={values.shuffleOptions}
+          disabled={lockStructure}
+          onChange={(checked) => {
+            set('shuffleOptions', checked);
+          }}
+        />
+      </AsideGroup>
+      <AsideGroup title={t('completion')}>
+        {isPractice ? (
+          <p className="text-sm text-text-muted">{t('practiceNotRequired')}</p>
+        ) : (
           <Toggle
-            id="quiz-shuffle-questions"
-            label={t('shuffleQuestions')}
-            hint={t('shuffleQuestionsHint')}
-            checked={values.shuffleQuestions}
+            id="quiz-required-toggle"
+            label={t('required')}
+            hint={t('requiredHint')}
+            checked={values.isRequired}
             disabled={lockStructure}
             onChange={(checked) => {
-              set('shuffleQuestions', checked);
+              set('isRequired', checked);
             }}
           />
-          <Toggle
-            id="quiz-shuffle-options"
-            label={t('shuffleOptions')}
-            hint={t('shuffleOptionsHint')}
-            checked={values.shuffleOptions}
-            disabled={lockStructure}
-            onChange={(checked) => {
-              set('shuffleOptions', checked);
+        )}
+      </AsideGroup>
+      {rules.canEdit && dirty ? (
+        <div className="sticky bottom-0 flex justify-end gap-2 border-t border-border bg-surface px-4 py-3 md:px-5">
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setValues(saved);
+              setErrors({});
             }}
-          />
+          >
+            {t('discard')}
+          </Button>
+
+          <Button type="submit" loading={saving}>
+            {tc('save')}
+          </Button>
         </div>
-        {rules.canEdit ? (
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {dirty ? (
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => {
-                  setValues(saved);
-                  setErrors({});
-                }}
-              >
-                {t('discard')}
-              </Button>
-            ) : null}
-            <Button type="submit" loading={saving} disabled={!dirty}>
-              {tc('save')}
-            </Button>
-          </div>
-        ) : null}
-      </form>
-    </SectionCard>
+      ) : null}
+    </form>
   );
 }

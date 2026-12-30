@@ -30,28 +30,29 @@ import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   AlertCircle,
-  ArrowLeft,
   BookOpen,
   Check,
-  CheckCircle2,
   Eye,
-  EyeOff,
   FileUp,
   Lock,
   MessageSquareText,
   MoreVertical,
   Pencil,
   Plus,
-  Send,
   Trash2,
 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { NotFoundContent } from '@/components/common/not-found-content';
-import { SectionCard } from '@/components/common/section-card';
+import { FocusFrame } from '@/components/common/focus-frame';
+import { EditorSection } from '@/components/common/section';
 import { SortableList } from '@/components/common/sortable-list';
-import { useEditedCourse, useEditRules } from '@/components/courses/editor/course-frame';
+import {
+  StatusNotice,
+  useEditedCourse,
+  useEditRules,
+} from '@/components/courses/editor/course-frame';
 import { EditNotice } from '@/components/curriculum/edit-notice';
 import { quizProblems, type QuizProblem } from '@/lib/quiz-rules';
 import { routes } from '@/lib/routes';
@@ -76,6 +77,7 @@ function QuestionCard({
   question,
   number,
   problems,
+  handle,
   canEdit,
   canDelete,
   onEdit,
@@ -84,6 +86,7 @@ function QuestionCard({
   question: TutorQuizQuestionDto;
   number: number;
   problems: QuizProblem[];
+  handle: ReactNode;
   canEdit: boolean;
   canDelete: boolean;
   onEdit: () => void;
@@ -97,17 +100,15 @@ function QuestionCard({
     <article
       id={`question-${question.id}`}
       className={cn(
-        // Rows inside the questions card, not cards of their own.
-        'flex scroll-mt-24 gap-3 rounded-control px-3 py-4',
-        problems.length
-          ? 'bg-danger-soft/60 ring-1 ring-danger/40'
-          : 'shadow-[0_1px_0_var(--color-border)]',
+        'flex scroll-mt-20 items-start gap-2 rounded-card border bg-surface py-4 pr-2 pl-2 md:pl-3',
+        problems.length ? 'border-warning' : 'border-border',
       )}
     >
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <h3 className="text-sm font-semibold text-text-muted">{name}</h3>
+      {handle}
+      <div className="flex min-w-0 flex-1 flex-col gap-2 py-1 pl-1">
+        <h3 className="text-sm font-normal text-text-muted">{name}</h3>
         {question.questionText ? (
-          <p className="line-clamp-4 font-medium break-words whitespace-pre-line">
+          <p className="line-clamp-4 text-ui font-semibold break-words whitespace-pre-line">
             {question.questionText}
           </p>
         ) : null}
@@ -124,26 +125,34 @@ function QuestionCard({
             <li
               key={option.id}
               className={cn(
-                'flex items-start gap-2 rounded-control px-2 py-1 text-sm',
-                option.isCorrect && 'bg-success-soft/60',
+                'flex items-start gap-3 py-1 text-sm',
+                option.isCorrect && 'font-semibold',
               )}
             >
-              <span aria-hidden="true" className="w-4 shrink-0 font-semibold">
+              <span
+                aria-hidden="true"
+                className="w-4 shrink-0 font-mono text-[0.8125rem] leading-5 font-normal"
+              >
                 {OPTION_LETTERS[index] ?? index + 1}
               </span>
               <span className="min-w-0 flex-1 break-words">
                 {option.optionText ?? <span className="text-text-muted">{t('emptyOption')}</span>}
               </span>
               {option.isCorrect ? (
-                <span className="inline-flex shrink-0 items-center gap-1 font-medium text-success">
-                  <Check aria-hidden="true" className="size-4" />
+                <span className="inline-flex shrink-0 items-center gap-2 font-normal">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-[1.125rem] items-center justify-center rounded-full bg-text text-surface"
+                  >
+                    <Check className="size-3" strokeWidth={3} />
+                  </span>
                   {t('correct')}
                 </span>
               ) : null}
             </li>
           ))}
         </ol>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
           {question.explanation ? (
             <Badge tone="neutral">
               <MessageSquareText aria-hidden="true" className="size-3.5" />
@@ -166,7 +175,7 @@ function QuestionCard({
           ) : null}
         </div>
         {problems.length ? (
-          <ul className="flex flex-col gap-1 text-sm text-danger">
+          <ul className="flex flex-col gap-1 text-sm text-warning">
             {problems.map((problem) => (
               <li key={problem.code} className="flex gap-1.5">
                 <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
@@ -204,79 +213,39 @@ function QuestionCard({
   );
 }
 
-/** Publish state and what blocks publishing (T-QZ-07). */
-function PublishPanel({
-  quiz,
-  problems,
-  canRestructure,
-  busy,
-  onPublish,
-  onUnpublish,
-}: {
-  quiz: TutorQuizDto;
-  problems: QuizProblem[];
-  canRestructure: boolean;
-  busy: boolean;
-  onPublish: () => void;
-  onUnpublish: () => void;
-}) {
+/** Publish state and what blocks publishing (T-QZ-07). The button is in the top bar. */
+function PublishNote({ quiz, problems }: { quiz: TutorQuizDto; problems: QuizProblem[] }) {
   const t = useTranslations('quizBuilder.publish');
   const problemText = useProblemText();
-  if (quiz.status === 'PUBLISHED') {
-    return (
-      <div
-        role="status"
-        className="flex flex-col gap-3 rounded-card border border-success/40 bg-success-soft/50 p-4 sm:flex-row sm:items-center"
-      >
-        <CheckCircle2 aria-hidden="true" className="size-6 shrink-0 text-success" />
-        <p className="flex-1">{t('publishedNote')}</p>
-        {canRestructure ? (
-          <Button variant="outline" loading={busy} onClick={onUnpublish}>
-            <EyeOff aria-hidden="true" className="size-4" />
-            {t('unpublish')}
-          </Button>
-        ) : null}
-      </div>
-    );
-  }
   const general = problems.filter((problem) => !problem.questionNumber);
   const perQuestion = problems.length - general.length;
+  const published = quiz.status === 'PUBLISHED';
   return (
     <div
       role="status"
-      className={cn(
-        'flex flex-col gap-3 rounded-card border p-4',
-        problems.length ? 'border-warning/40 bg-warning-soft/50' : 'border-border bg-surface',
-      )}
+      className="flex flex-col gap-1 rounded-card border border-border bg-surface px-5 py-3.5 text-ui"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex flex-1 flex-col gap-1">
+      {published ? (
+        <p>{t('publishedNote')}</p>
+      ) : (
+        <>
           <p className="font-semibold">{t('draftTitle')}</p>
           <p className="text-text-muted">{problems.length ? t('notReady') : t('ready')}</p>
-        </div>
-        {canRestructure ? (
-          <Button loading={busy} disabled={problems.length > 0} onClick={onPublish}>
-            <Send aria-hidden="true" className="size-4" />
-            {t('publish')}
-          </Button>
-        ) : null}
-      </div>
-      {problems.length ? (
-        <ul className="flex flex-col gap-1 text-sm">
-          {general.map((problem) => (
-            <li key={problem.code} className="flex gap-1.5">
-              <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
-              {problemText(problem)}
-            </li>
-          ))}
-          {perQuestion ? (
-            <li className="flex gap-1.5">
-              <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
-              {t('questionProblems', { count: perQuestion })}
-            </li>
+          {problems.length ? (
+            <ul className="flex flex-col gap-1 pt-1 text-sm">
+              {[
+                ...general.map(problemText),
+                ...(perQuestion ? [t('questionProblems', { count: perQuestion })] : []),
+              ].map((text) => (
+                <li key={text} className="flex gap-2">
+                  <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
+                  {text}
+                </li>
+              ))}
+            </ul>
           ) : null}
-        </ul>
-      ) : null}
+        </>
+      )}
     </div>
   );
 }
@@ -305,6 +274,8 @@ function BuilderLoaded({
     const question = wanted ? quiz.questions.find((item) => item.id === wanted) : undefined;
     return question && rules.canEdit ? { question } : null;
   });
+  const [settingsDirty, setSettingsDirty] = useState(false);
+  const problemText = useProblemText();
   const [previewOpen, setPreviewOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const {
@@ -345,6 +316,10 @@ function BuilderLoaded({
       if (next) store(next);
       else if (previous) queryClient.setQueryData(key, previous);
     });
+  };
+
+  const closeEditor = () => {
+    setEditor(null);
   };
 
   const publish = async () => {
@@ -400,86 +375,99 @@ function BuilderLoaded({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <Link
-          href={routes.quizzes(course.id)}
-          className="inline-flex items-center gap-1 self-start text-text-muted underline-offset-4 hover:text-text hover:underline"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          {t('back')}
-        </Link>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <QuizStatusBadge status={quiz.status} />
-              {quiz.isRequired ? <Badge tone="primary">{t('required')}</Badge> : null}
-              {quiz.lessonId ? <Badge tone="neutral">{t('practice')}</Badge> : null}
-            </div>
-            <h2 className="text-xl font-semibold break-words">{quiz.title}</h2>
-            {lesson ? (
-              <p className="text-sm text-text-muted">
-                {t('onLesson')}{' '}
-                <Link
-                  href={routes.lesson(course.id, lesson.lesson.id)}
-                  className="text-text underline underline-offset-4 hover:no-underline"
+    <FocusFrame
+      back={{ href: routes.quizzes(course.id), label: t('back') }}
+      eyebrow={course.title}
+      title={quiz.title}
+      unsaved={settingsDirty || editor !== null}
+      status={<QuizStatusBadge status={quiz.status} className="text-text" />}
+      actions={
+        <>
+          {rules.canRestructure ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                aria-label={t('moreActions')}
+                className="inline-flex size-11 items-center justify-center rounded-control border border-border-strong bg-surface text-text-muted hover:bg-surface-muted"
+              >
+                <MoreVertical aria-hidden="true" className="size-5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem
+                  className="text-danger"
+                  onSelect={() => {
+                    setConfirm('delete');
+                  }}
                 >
-                  {lesson.lesson.title}
-                </Link>
-              </p>
-            ) : null}
-          </div>
-          <div className="flex flex-wrap gap-2">
+                  <Trash2 aria-hidden="true" />
+                  {t('delete')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
+          <Button
+            variant="outline"
+            disabled={quiz.questions.length === 0}
+            onClick={() => {
+              setPreviewOpen(true);
+            }}
+          >
+            <Eye aria-hidden="true" className="size-4" />
+            <span className="max-md:sr-only">{t('previewButton')}</span>
+          </Button>
+          {!rules.canRestructure ? null : quiz.status === 'PUBLISHED' ? (
             <Button
               variant="outline"
-              disabled={quiz.questions.length === 0}
+              loading={busy && !confirmOpen}
               onClick={() => {
-                setPreviewOpen(true);
+                setConfirm('unpublish');
               }}
             >
-              <Eye aria-hidden="true" className="size-4" />
-              {t('previewButton')}
+              {t('publish.unpublish')}
             </Button>
-            {rules.canRestructure ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  aria-label={t('moreActions')}
-                  className="inline-flex size-11 items-center justify-center rounded-control border border-border bg-surface text-text-muted hover:bg-surface-muted"
-                >
-                  <MoreVertical aria-hidden="true" className="size-5" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem
-                    className="text-danger"
-                    onSelect={() => {
-                      setConfirm('delete');
-                    }}
-                  >
-                    <Trash2 aria-hidden="true" />
-                    {t('delete')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : null}
-          </div>
-        </div>
+          ) : (
+            <Button
+              loading={busy && !confirmOpen}
+              disabled={problems.length > 0}
+              onClick={() => void publish()}
+            >
+              {t('publish.publish')}
+            </Button>
+          )}
+        </>
+      }
+      asideLabel={t('settingsLabel')}
+      aside={
+        <QuizSettings
+          key={quiz.id}
+          courseId={course.id}
+          quiz={quiz}
+          rules={rules}
+          onDirtyChange={setSettingsDirty}
+        />
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <StatusNotice course={course} />
+        <EditNotice />
+        <PublishNote quiz={quiz} problems={problems} />
+        <p className="text-sm text-text-muted">
+          {quiz.isRequired ? `${t('required')}. ` : ''}
+          {quiz.lessonId ? `${t('practice')}. ` : ''}
+          {lesson ? (
+            <>
+              {t('onLesson')}{' '}
+              <Link
+                href={routes.lesson(course.id, lesson.lesson.id)}
+                className="text-text underline underline-offset-4 hover:no-underline"
+              >
+                {lesson.lesson.title}
+              </Link>
+            </>
+          ) : null}
+        </p>
       </div>
 
-      <EditNotice />
-      <PublishPanel
-        quiz={quiz}
-        problems={problems}
-        canRestructure={rules.canRestructure}
-        busy={busy && !confirmOpen}
-        onPublish={() => void publish()}
-        onUnpublish={() => {
-          setConfirm('unpublish');
-        }}
-      />
-
-      <QuizSettings key={quiz.id} courseId={course.id} quiz={quiz} rules={rules} />
-
-      <SectionCard
+      <EditorSection
         id="quiz-questions-title"
         title={t('questions.title', { count: quiz.questions.length })}
         description={
@@ -498,6 +486,7 @@ function BuilderLoaded({
                 {t('questions.import')}
               </Button>
               <Button
+                variant={quiz.questions.length ? 'outline' : 'primary'}
                 onClick={() => {
                   setEditor({ question: null });
                 }}
@@ -510,7 +499,11 @@ function BuilderLoaded({
         }
       >
         {quiz.questions.length === 0 ? (
-          <p className="text-text-muted">{t('questions.empty')}</p>
+          editor ? null : (
+            <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+              {t('questions.empty')}
+            </p>
+          )
         ) : (
           <SortableList
             items={quiz.questions}
@@ -521,12 +514,26 @@ function BuilderLoaded({
               })
             }
             disabled={!rules.canRestructure}
-            className="gap-2"
+            handleInside
             onReorder={reorder}
-            renderItem={(question) => {
+            renderItem={(question, _index, handle) => {
               const number = quiz.questions.findIndex((item) => item.id === question.id) + 1;
+              if (editor?.question?.id === question.id) {
+                return (
+                  <QuestionEditor
+                    courseId={course.id}
+                    quiz={quiz}
+                    question={editor.question}
+                    curriculum={curriculum}
+                    canRestructure={rules.canRestructure}
+                    problems={problemsOf(number).map(problemText)}
+                    onDone={closeEditor}
+                  />
+                );
+              }
               return (
                 <QuestionCard
+                  handle={handle}
                   question={question}
                   number={number}
                   problems={problemsOf(number)}
@@ -543,22 +550,23 @@ function BuilderLoaded({
             }}
           />
         )}
+        {editor?.question === null ? (
+          <QuestionEditor
+            key={`new-${String(quiz.questions.length)}`}
+            courseId={course.id}
+            quiz={quiz}
+            question={null}
+            curriculum={curriculum}
+            canRestructure={rules.canRestructure}
+            problems={[]}
+            onDone={closeEditor}
+          />
+        ) : null}
         {quiz.questions.length >= MAX_QUESTIONS ? (
           <p className="text-sm text-text-muted">{t('questions.full', { max: MAX_QUESTIONS })}</p>
         ) : null}
-      </SectionCard>
+      </EditorSection>
 
-      <QuestionEditor
-        courseId={course.id}
-        open={editor !== null}
-        onOpenChange={(open) => {
-          if (!open) setEditor(null);
-        }}
-        quiz={quiz}
-        question={editor?.question ?? null}
-        curriculum={curriculum}
-        canRestructure={rules.canRestructure}
-      />
       <QuizImportDialog
         open={importOpen}
         onOpenChange={setImportOpen}
@@ -608,7 +616,7 @@ function BuilderLoaded({
         loading={busy}
         onConfirm={() => void (confirm === 'unpublish' ? unpublish() : removeQuiz())}
       />
-    </div>
+    </FocusFrame>
   );
 }
 
@@ -620,22 +628,31 @@ export function QuizBuilder({ quizId }: { quizId: string }) {
   const quiz = useQuiz(quizId);
   const curriculum = useCurriculum(course.id);
 
+  const bar = {
+    back: { href: routes.quizzes(course.id), label: t('back') },
+    eyebrow: course.title,
+    title: t('metaTitle'),
+  };
   if (!/^\d+$/.test(quizId)) return <NotFoundContent />;
   if (quiz.isPending) {
     return (
-      <div role="status" aria-label={tc('loading')} className="flex flex-col gap-4">
-        <Skeleton className="h-24 rounded-card" />
-        <Skeleton className="h-64 rounded-card" />
-      </div>
+      <FocusFrame {...bar}>
+        <div role="status" aria-label={tc('loading')} className="flex flex-col gap-4">
+          <Skeleton className="h-24 rounded-card" />
+          <Skeleton className="h-64 rounded-card" />
+        </div>
+      </FocusFrame>
     );
   }
   if (quiz.isError) {
     if (quiz.error instanceof ApiError && quiz.error.status === 404) return <NotFoundContent />;
     return (
-      <ErrorState
-        title={t('loadError')}
-        action={<Button onClick={() => void quiz.refetch()}>{tc('retry')}</Button>}
-      />
+      <FocusFrame {...bar}>
+        <ErrorState
+          title={t('loadError')}
+          action={<Button onClick={() => void quiz.refetch()}>{tc('retry')}</Button>}
+        />
+      </FocusFrame>
     );
   }
   // Another course of mine: this URL does not belong here.

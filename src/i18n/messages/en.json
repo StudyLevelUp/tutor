@@ -1514,7 +1514,7 @@
     "noPractice": "No practice quizzes yet.",
     "required": "Required",
     "onLesson": "On the lesson: {title}",
-    "summary": "{questions, plural, one {# question} other {# questions}} · pass mark {passMark}% · {attempts, plural, =0 {no attempts yet} one {# attempt} other {# attempts}}",
+    "summary": "{questions, plural, one {# question} other {# questions}}, pass mark {passMark}%, {attempts, plural, =0 {no attempts yet} one {# attempt} other {# attempts}}",
     "status": {
       "DRAFT": "Draft",
       "PUBLISHED": "Published"
@@ -1544,7 +1544,9 @@
       "requiredHint": "Students must pass this quiz to complete the course.",
       "submit": "Create quiz",
       "created": "Quiz created. Now add the questions."
-    }
+    },
+    "edit": "Edit",
+    "finish": "Finish quiz"
   },
   "quizBuilder": {
     "metaTitle": "Quiz builder",
@@ -1608,7 +1610,7 @@
       "deleted": "Question deleted."
     },
     "settings": {
-      "title": "Settings",
+      "title": "Quiz",
       "quizTitle": "Title",
       "titleRequired": "Give the quiz a title.",
       "tooLong": "Keep this under {max} characters.",
@@ -1629,7 +1631,10 @@
       "shuffleOptions": "Shuffle answers",
       "shuffleOptionsHint": "Each attempt shows the answers of a question in a different order.",
       "discard": "Discard changes",
-      "saved": "Quiz settings saved."
+      "saved": "Quiz settings saved.",
+      "scoring": "Scoring",
+      "order": "Order",
+      "completion": "Completion"
     },
     "editor": {
       "addTitle": "New question",
@@ -1706,7 +1711,8 @@
       "empty": "Add a question to preview the quiz.",
       "meta": "Pass mark {passMark}% · {questions, plural, one {# question} other {# questions}}",
       "timeLimit": "{minutes} min"
-    }
+    },
+    "settingsLabel": "Quiz settings"
   },
   "publishing": {
     "metaTitle": "Publish",
