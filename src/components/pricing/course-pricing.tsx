@@ -281,7 +281,7 @@ function History({ pricing }: { pricing: CoursePricingDto }) {
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
   return (
     <Section id="history-title" title={t('title')}>
-      <div className="overflow-x-auto rounded-card border border-border bg-surface">
+      <div className="relative overflow-x-auto rounded-card border border-border bg-surface">
         <table className="w-full min-w-[22rem] text-left text-sm">
           <thead className={TABLE_HEAD}>
             <tr>

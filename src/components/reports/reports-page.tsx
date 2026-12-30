@@ -3,22 +3,16 @@
 import { type CourseReportDto, type ReportTargetDto, useReportsApi } from '@/api/reports';
 import { queryKeys } from '@/api/query-keys';
 import { Link } from '@/i18n/navigation';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { Label, Select } from '@/ui/components/form-controls';
 import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  FileQuestion,
-  ListChecks,
-  PlayCircle,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { useCourseInsights } from '@/api/insights';
+import { ActionBanner, StatusDot, TABLE_HEAD } from '@/components/common/section';
 import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { routes } from '@/lib/routes';
 
@@ -28,15 +22,9 @@ type Status = (typeof STATUSES)[number];
 
 const STATUS_TONE = {
   OPEN: 'warning',
-  IN_REVIEW: 'primary',
+  IN_REVIEW: 'ink',
   RESOLVED: 'success',
   DISMISSED: 'neutral',
-} as const;
-
-const TARGET_ICON = {
-  LESSON: PlayCircle,
-  QUIZ_QUESTION: ListChecks,
-  PAST_PAPER_QUESTION: FileQuestion,
 } as const;
 
 /** Where the tutor fixes what was reported. */
@@ -53,22 +41,27 @@ function targetHref(courseId: string, target: ReportTargetDto): string | null {
   }
 }
 
-interface Group {
-  key: string;
-  target: ReportTargetDto;
-  reports: CourseReportDto[];
-}
-
-/** Reports grouped by what they are about, in order of each group's newest report. */
-function groupReports(reports: CourseReportDto[]): Group[] {
-  const groups = new Map<string, Group>();
+/** Reports about the same thing next to each other, in order of each one's newest report. */
+function groupReports(reports: CourseReportDto[]): CourseReportDto[] {
+  const groups = new Map<string, CourseReportDto[]>();
   for (const report of reports) {
     const key = `${report.target.type}:${report.target.id}`;
-    const group = groups.get(key) ?? { key, target: report.target, reports: [] };
-    group.reports.push(report);
-    groups.set(key, group);
+    groups.set(key, [...(groups.get(key) ?? []), report]);
   }
-  return [...groups.values()];
+  return [...groups.values()].flat();
+}
+
+function TargetLink({ courseId, target }: { courseId: string; target: ReportTargetDto }) {
+  const href = targetHref(courseId, target);
+  if (!href) return <span className="font-semibold break-words">{target.label}</span>;
+  return (
+    <Link
+      href={href}
+      className="font-semibold break-words underline underline-offset-4 hover:no-underline"
+    >
+      {target.label}
+    </Link>
+  );
 }
 
 /** Problems students reported in a course, grouped by lesson or question (T-INS-06). */
@@ -88,12 +81,35 @@ export function ReportsPage() {
     staleTime: 0,
   });
 
+  const insights = useCourseInsights(course.id);
+  const openCount = insights.data?.openReportCount ?? 0;
+  const firstOpen = reports.data?.items.find((report) => report.status === 'OPEN')?.target;
+  const firstHref = firstOpen ? targetHref(course.id, firstOpen) : null;
+  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="max-w-2xl text-text-muted">{t('intro')}</p>
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="reports-status">{t('filter')}</Label>
+    <div className="flex flex-col gap-5">
+      {openCount > 0 ? (
+        <ActionBanner
+          title={t('openTitle', { count: openCount })}
+          text={t('openText')}
+          action={
+            firstOpen && firstHref ? (
+              <Button asChild fullWidth="mobile">
+                <Link href={firstHref} className="max-w-full">
+                  <span className="truncate">{t('check', { name: firstOpen.label })}</span>
+                </Link>
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-xl text-ui text-text-muted">{t('intro')}</p>
+        <div>
+          <Label htmlFor="reports-status" className="sr-only">
+            {t('filter')}
+          </Label>
           <Select
             id="reports-status"
             value={status}
@@ -125,67 +141,78 @@ export function ReportsPage() {
         />
       ) : reports.data.items.length === 0 ? (
         status ? (
-          <p className="text-text-muted">{t('noMatches')}</p>
+          <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+            {t('noMatches')}
+          </p>
         ) : (
           <EmptyState title={t('emptyTitle')} description={t('emptyText')} />
         )
       ) : (
         <>
-          <ul aria-busy={reports.isFetching} className="flex flex-col gap-4">
-            {groupReports(reports.data.items).map((group) => {
-              const Icon = TARGET_ICON[group.target.type];
-              const href = targetHref(course.id, group.target);
-              const headingId = `report-group-${group.key.replace(':', '-')}`;
-              return (
-                <li key={group.key}>
-                  <section
-                    aria-labelledby={headingId}
-                    className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-soft"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex min-w-0 gap-3">
-                        <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-                        <div className="flex min-w-0 flex-col">
-                          <span className="text-sm text-text-muted">
-                            {t(`target.${group.target.type}`)}
-                          </span>
-                          <h2 id={headingId} className="font-semibold break-words">
-                            {group.target.label}
-                          </h2>
-                        </div>
-                      </div>
-                      {href ? (
-                        <Button asChild variant="outline" size="sm">
-                          <Link href={href} aria-label={`${t('open')}: ${group.target.label}`}>
-                            {t('open')}
-                            <ArrowRight aria-hidden="true" className="size-4" />
-                          </Link>
-                        </Button>
-                      ) : null}
-                    </div>
-                    <ul className="flex flex-col divide-y divide-border">
-                      {group.reports.map((report) => (
-                        <li
-                          key={report.id}
-                          className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0"
-                        >
-                          <div className="flex flex-wrap items-center gap-2">
-                            <Badge tone="neutral">{t(`category.${report.category}`)}</Badge>
-                            <Badge tone={STATUS_TONE[report.status]}>
-                              {t(`status.${report.status}`)}
-                            </Badge>
-                            <span className="text-sm text-text-muted">
-                              {format.dateTime(new Date(report.createdAt), { dateStyle: 'medium' })}
-                            </span>
-                          </div>
-                          <p className="break-words whitespace-pre-line">{report.description}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </li>
-              );
-            })}
+          <div
+            aria-busy={reports.isFetching}
+            className="relative hidden overflow-x-auto rounded-card border border-border bg-surface md:block"
+          >
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">{t('metaTitle')}</caption>
+              <thead className={TABLE_HEAD}>
+                <tr>
+                  {(['where', 'wrote', 'problem', 'reported', 'filter'] as const).map((column) => (
+                    <th key={column} scope="col" className="px-5 py-3">
+                      {t(column)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {groupReports(reports.data.items).map((report) => (
+                  <tr key={report.id} className="border-b border-border align-top last:border-0">
+                    <th scope="row" className="w-1/4 px-5 py-3.5 font-normal">
+                      <TargetLink courseId={course.id} target={report.target} />
+                      <span className="block text-[0.8125rem] text-text-muted">
+                        {t(`target.${report.target.type}`)}
+                      </span>
+                    </th>
+                    <td className="px-5 py-3.5 break-words whitespace-pre-line">
+                      {report.description}
+                    </td>
+                    <td className="px-5 py-3.5 text-text-muted">
+                      {t(`category.${report.category}`)}
+                    </td>
+                    <td className="px-5 py-3.5 whitespace-nowrap text-text-muted">
+                      {date(report.createdAt)}
+                    </td>
+                    <td className="px-5 py-3.5 whitespace-nowrap">
+                      <StatusDot tone={STATUS_TONE[report.status]}>
+                        {t(`status.${report.status}`)}
+                      </StatusDot>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {/* Phones: the same reports as a list. */}
+          <ul
+            aria-busy={reports.isFetching}
+            className="divide-y divide-border rounded-card border border-border bg-surface md:hidden"
+          >
+            {groupReports(reports.data.items).map((report) => (
+              <li key={report.id} className="flex flex-col gap-1.5 px-4 py-4 text-ui">
+                <TargetLink courseId={course.id} target={report.target} />
+                <span className="text-sm text-text-muted">
+                  {[
+                    t(`target.${report.target.type}`),
+                    t(`category.${report.category}`),
+                    date(report.createdAt),
+                  ].join(', ')}
+                </span>
+                <p className="break-words whitespace-pre-line">{report.description}</p>
+                <StatusDot tone={STATUS_TONE[report.status]}>
+                  {t(`status.${report.status}`)}
+                </StatusDot>
+              </li>
+            ))}
           </ul>
           {reports.data.meta.totalPages > 1 ? (
             <nav aria-label={t('pages')} className="flex items-center justify-between gap-2">

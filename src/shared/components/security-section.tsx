@@ -20,6 +20,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
+import { FormSection } from '@/components/common/section';
 import { PasswordChecklist } from './password-checklist';
 import { markSignedOutOnPurpose } from '../lib/signed-out-on-purpose';
 import { FormAlert, FormField } from './form-field';
@@ -316,23 +317,20 @@ export function SecuritySection({
 
   return (
     <>
-      <section
-        aria-labelledby="security-title"
-        className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-soft"
-      >
-        <h2 id="security-title" className="text-lg font-semibold">
-          {t('securityTitle')}
-        </h2>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button
-            variant="outline"
-            onClick={() => {
-              setPasswordOpen(true);
-            }}
-          >
-            <KeyRound aria-hidden="true" className="size-5" />
-            {t('changePassword')}
-          </Button>
+      <FormSection id="password-title" title={t('passwordTitle')} description={t('passwordHint')}>
+        <Button
+          variant="outline"
+          className="self-start"
+          onClick={() => {
+            setPasswordOpen(true);
+          }}
+        >
+          <KeyRound aria-hidden="true" className="size-4" />
+          {t('changePassword')}
+        </Button>
+      </FormSection>
+      <FormSection id="logout-title" title={t('logOut')} description={t('logOutAllHint')}>
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
             loading={leaving === 'this'}
@@ -342,44 +340,33 @@ export function SecuritySection({
               void signOut();
             }}
           >
-            <LogOut aria-hidden="true" className="size-5" />
+            <LogOut aria-hidden="true" className="size-4" />
             {t('logOut')}
           </Button>
-        </div>
-        <div className="flex flex-col gap-1 border-t border-border pt-4">
           <Button
             variant="outline"
-            className="self-start"
             loading={leaving === 'all'}
             disabled={leaving !== null}
             onClick={() => void logOutAll()}
           >
             {t('logOutAll')}
           </Button>
-          <p className="text-sm text-text-muted">{t('logOutAllHint')}</p>
         </div>
-      </section>
+      </FormSection>
 
       {canDeleteAccount ? (
-        <section
-          aria-labelledby="danger-title"
-          className="flex flex-col gap-3 rounded-card border border-danger/30 bg-surface p-5"
-        >
-          <h2 id="danger-title" className="text-lg font-semibold">
-            {t('dangerTitle')}
-          </h2>
-          <p className="text-text-muted">{t('dangerText')}</p>
+        <FormSection id="danger-title" title={t('dangerTitle')} description={t('dangerText')}>
           <Button
             variant="outline"
-            className="self-start border-danger/40 text-danger"
+            className="self-start text-danger"
             onClick={() => {
               setDeleteOpen(true);
             }}
           >
-            <Trash2 aria-hidden="true" className="size-5" />
+            <Trash2 aria-hidden="true" className="size-4" />
             {t('deleteAccount')}
           </Button>
-        </section>
+        </FormSection>
       ) : null}
 
       <ChangePasswordDialog open={passwordOpen} onOpenChange={setPasswordOpen} />

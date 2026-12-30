@@ -43,7 +43,9 @@ export function QuizOptions({
             key={option.id}
             className={cn(
               'flex min-h-14 cursor-pointer items-center gap-4 rounded-card border-2 bg-surface p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2',
-              selected ? 'border-primary bg-primary-soft' : 'border-border hover:border-primary/60',
+              selected
+                ? 'border-primary bg-primary-soft'
+                : 'border-border hover:border-border-strong',
             )}
           >
             <input

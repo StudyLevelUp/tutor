@@ -58,7 +58,7 @@ export function LanguageRow({ className }: { className?: string }) {
         });
       }}
       className={cn(
-        'flex min-h-11 w-full items-center gap-3 rounded-control px-3 text-left text-base text-text-muted transition-colors hover:bg-surface-muted hover:text-text md:text-sm disabled:opacity-60',
+        'flex min-h-11 w-full items-center gap-3 rounded-control px-3 text-left text-base text-text-muted transition-colors hover:bg-surface-muted hover:text-text disabled:opacity-60 md:text-sm',
         className,
       )}
     >

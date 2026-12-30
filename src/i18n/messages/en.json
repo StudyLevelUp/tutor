@@ -423,7 +423,9 @@
     "loadError": "We couldn't load your profile.",
     "feedbackTitle": "Help us improve",
     "feedbackText": "Something confusing, missing or great? Tell us.",
-    "feedbackButton": "Send feedback"
+    "feedbackButton": "Send feedback",
+    "passwordTitle": "Password",
+    "passwordHint": "Use at least 8 characters, with a letter and a number."
   },
   "myCourses": {
     "metaTitle": "My Courses",
@@ -906,7 +908,9 @@
     },
     "save": "Save changes",
     "saved": "Your profile is saved.",
-    "unsaved": "You have unsaved changes."
+    "unsaved": "You have unsaved changes.",
+    "detailsHint": "Students read this before they choose a course.",
+    "allSaved": "All changes saved."
   },
   "upload": {
     "empty": "This file is empty.",
@@ -1042,12 +1046,15 @@
     "status": {
       "VERIFIED": "Verified",
       "PENDING": "Being checked",
-      "REJECTED": "Not verified"
+      "REJECTED": "Not verified",
+      "UNVERIFIED": "Not verified"
     },
     "achievementTitle": "Achievement",
     "achievementTitleHint": "For example \"Best Physics teacher award, Kandy district\".",
     "achievedYear": "Year",
-    "editAchievement": "Edit achievement"
+    "editAchievement": "Edit achievement",
+    "years": "{start} to {end}",
+    "yearsNow": "{start} to now"
   },
   "courses": {
     "form": {
@@ -1221,7 +1228,8 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
-    "languageHint": "Saved on this device."
+    "languageHint": "Saved on this device.",
+    "subtitle": "Language and access for this account."
   },
   "feedback": {
     "title": "Send feedback",
@@ -1719,7 +1727,7 @@
     "statusTitle": "Status",
     "statusText": {
       "DRAFT": "Your course is a draft: only you can see it. When the checklist below is complete, submit it to our team for review.",
-      "CHANGES_REQUESTED": "Our team asked for some changes (see the comment below). Make them, then submit the course again.",
+      "CHANGES_REQUESTED": "Our team asked for some changes (see the comment above). Make them, then submit the course again.",
       "SUBMITTED": "Our team is reviewing your course. You can't edit it until they decide; this usually takes a few working days.",
       "PUBLISHED": "Your course is live: students can find it and enrol.",
       "UNPUBLISHED": "Your course is hidden from the catalogue. Students who enrolled keep their access."
@@ -1866,7 +1874,9 @@
       "showTable": "Show as a table",
       "band": "Score",
       "attempts": "Attempts",
-      "share": "Share"
+      "share": "Share",
+      "passed": "Passed",
+      "notPassed": "Not passed"
     },
     "hardest": {
       "title": "Hardest questions",
@@ -1891,7 +1901,10 @@
       "lesson": "Lesson",
       "views": "Views",
       "completions": "Completions",
-      "rate": "Completion"
+      "rate": "Completion",
+      "stopHere": "Many students stop here",
+      "showAll": "Show all {count} lessons",
+      "showLess": "Show fewer"
     }
   },
   "reviews": {
@@ -1934,7 +1947,8 @@
       "deleted": "Reply deleted.",
       "deleteTitle": "Delete your reply?",
       "deleteText": "Your reply to {name} is removed. The review stays."
-    }
+    },
+    "unrepliedTitle": "{count, plural, one {# review has no reply yet} other {# reviews have no reply yet}}"
   },
   "reports": {
     "metaTitle": "Reports",
@@ -1967,7 +1981,14 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {total}",
-    "privacy": "Reports don't show which student sent them."
+    "privacy": "Reports don't show which student sent them.",
+    "openTitle": "{count, plural, one {# problem is open} other {# problems are open}}",
+    "openText": "Check the lesson or question. Our team follows each one up.",
+    "check": "Check {name}",
+    "where": "Where",
+    "wrote": "What the student wrote",
+    "problem": "Problem",
+    "reported": "Reported"
   },
   "allCourses": {
     "metaTitle": "All courses",

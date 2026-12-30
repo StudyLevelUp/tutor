@@ -5,9 +5,20 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { bandLabel, niceAxis } from '@/lib/chart-axis';
 
+/** Black from the pass mark up, grey below it; a band the mark falls inside is split there. */
+function barFill(index: number, passMark: number | null): string {
+  const passed = 'var(--color-chart)';
+  const below = 'var(--color-chart-muted)';
+  if (passMark === null || index * 10 >= passMark) return passed;
+  // The last band also holds 100%.
+  if (passMark >= (index + 1) * 10) return below;
+  const split = `${String((passMark - index * 10) * 10)}%`;
+  return `linear-gradient(to right, ${below} ${split}, ${passed} ${split})`;
+}
+
 /**
  * Quiz score distribution (T-INS-03): submitted attempts per 10-point band,
- * one hue, with the pass mark as a reference line. Hover or focus a bar for
+ * black from the pass mark up and grey below it, with the mark as a dashed line. Hover or focus a bar for
  * its value; the same numbers are in a table for screen readers and print.
  */
 export function ScoreChart({
@@ -33,10 +44,24 @@ export function ScoreChart({
     });
 
   return (
-    <figure className="flex flex-col gap-3">
-      <figcaption className="flex flex-col">
-        <span className="font-semibold">{t('title', { quiz: quizTitle })}</span>
-        <span className="text-sm text-text-muted">{t('subtitle', { count: total })}</span>
+    <figure className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 md:p-6">
+      <figcaption className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+        <span className="flex flex-col">
+          <span className="text-ui font-semibold">{t('title', { quiz: quizTitle })}</span>
+          <span className="text-sm text-text-muted">{t('subtitle', { count: total })}</span>
+        </span>
+        {passMark !== null ? (
+          <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-chart" />
+              {t('passed')}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-chart-muted" />
+              {t('notPassed')}
+            </span>
+          </span>
+        ) : null}
       </figcaption>
 
       <div aria-hidden="true" className="flex gap-2">
@@ -80,10 +105,13 @@ export function ScoreChart({
                 >
                   <span
                     className={cn(
-                      'block w-full rounded-t-[4px] bg-chart transition-opacity',
+                      'block w-full rounded-t-[4px] transition-opacity',
                       active !== null && active !== index && 'opacity-50',
                     )}
-                    style={{ height: count ? `${String((count / top) * 100)}%` : '0' }}
+                    style={{
+                      height: count ? `${String((count / top) * 100)}%` : '0',
+                      background: barFill(index, passMark),
+                    }}
                   />
                   {active === index ? (
                     <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface shadow-raised">
@@ -95,20 +123,28 @@ export function ScoreChart({
             </div>
             {passMark !== null ? (
               <div
-                className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed border-text"
+                className="pointer-events-none absolute inset-y-0 border-l border-dashed border-text"
                 style={{ left: `${String(passMark)}%` }}
               >
-                <span className="absolute -top-1 left-1 rounded bg-surface/90 px-1 text-xs font-medium whitespace-nowrap">
+                <span
+                  className={cn(
+                    'absolute -top-1 rounded bg-surface px-1 text-xs font-semibold whitespace-nowrap',
+                    // On the side with more room.
+                    passMark >= 50 ? 'right-1' : 'left-1',
+                  )}
+                >
                   {t('passMark', { value: passMark })}
                 </span>
               </div>
             ) : null}
           </div>
           {/* x axis */}
-          <div className="flex gap-[2px] text-center text-[0.7rem] text-text-muted tabular-nums">
+          <div className="flex gap-[2px] text-center text-xs text-text-muted tabular-nums">
             {buckets.map((_, index) => (
-              <span key={index} className="min-w-0 flex-1 truncate">
-                {bandLabel(index)}
+              <span key={index} className="min-w-0 flex-1 whitespace-nowrap">
+                {/* Phones have room for the lower edge only. */}
+                <span className="sm:hidden">{index * 10}</span>
+                <span className="hidden sm:inline">{bandLabel(index)}</span>
               </span>
             ))}
           </div>

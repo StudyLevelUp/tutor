@@ -334,7 +334,7 @@ export function CourseList() {
           ) : (
             <>
               {/* Desktop: table */}
-              <div className="hidden overflow-x-auto rounded-card border border-border bg-surface md:block">
+              <div className="relative hidden overflow-x-auto rounded-card border border-border bg-surface md:block">
                 <table className="w-full text-left">
                   <caption className="sr-only">{t('title')}</caption>
                   <thead className={TABLE_HEAD}>

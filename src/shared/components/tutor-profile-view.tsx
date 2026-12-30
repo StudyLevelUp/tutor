@@ -24,10 +24,10 @@ export function TutorProfileView({
 
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-6 md:py-8">
-      <header className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-soft sm:flex-row sm:items-center md:p-6">
+      <header className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 sm:flex-row sm:items-center md:p-6">
         <TutorAvatar name={tutor.displayName} photoUrl={tutor.photoUrl} size="lg" priority />
         <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-bold md:text-3xl">{tutor.displayName}</h1>
+          <h1 className="text-2xl font-semibold md:text-3xl">{tutor.displayName}</h1>
           <div className="flex flex-wrap gap-2">
             {tutor.isVerified ? (
               <Badge tone="success">
@@ -36,7 +36,7 @@ export function TutorProfileView({
               </Badge>
             ) : null}
             {tutor.subjects.map((subject) => (
-              <Badge key={subject.id} tone="primary">
+              <Badge key={subject.id} tone="neutral">
                 {subjectName(subject, locale)}
               </Badge>
             ))}
@@ -51,7 +51,7 @@ export function TutorProfileView({
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-8">
-          {tutor.bio ? <p className="text-lg whitespace-pre-line">{tutor.bio}</p> : null}
+          {tutor.bio ? <p className="whitespace-pre-line">{tutor.bio}</p> : null}
           {tutor.teachingExperience ? (
             <section aria-labelledby="tutor-experience" className="flex flex-col gap-2">
               <h2 id="tutor-experience" className="text-xl font-semibold">

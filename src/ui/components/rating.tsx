@@ -24,7 +24,10 @@ export function RatingStars({
         const fill = Math.min(1, Math.max(0, Math.round((value - position + 1) * 2) / 2));
         return (
           <span key={position} className={cn('relative', iconSize)} aria-hidden="true">
-            <Star className={cn('absolute inset-0 text-border-strong', iconSize)} fill="currentColor" />
+            <Star
+              className={cn('absolute inset-0 text-border-strong', iconSize)}
+              fill="currentColor"
+            />
             {fill > 0 ? (
               <span
                 className="absolute inset-0 overflow-hidden"
@@ -54,7 +57,7 @@ export function RatingBreakdown({
   className?: string;
 }) {
   return (
-    <ul className={cn('flex flex-col gap-1.5', className)}>
+    <ul className={cn('flex flex-col gap-2', className)}>
       {distribution.map(({ stars, count }) => {
         const percent = total > 0 ? Math.round((count / total) * 100) : 0;
         return (
@@ -67,10 +70,7 @@ export function RatingBreakdown({
               {stars}
               <Star className="size-3.5 text-accent" fill="currentColor" />
             </span>
-            <span
-              aria-hidden="true"
-              className="h-2 flex-1 overflow-hidden rounded-full bg-track"
-            >
+            <span aria-hidden="true" className="h-1.5 flex-1 overflow-hidden rounded-full bg-track">
               <span
                 className="block h-full rounded-full bg-accent"
                 style={{ width: `${percent}%` }}

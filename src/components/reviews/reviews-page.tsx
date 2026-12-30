@@ -11,10 +11,10 @@ import { RatingBreakdown, RatingStars } from '@/ui/components/rating';
 import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft, ChevronRight, CornerDownRight, Pencil, Reply, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pencil, Reply, Trash2 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { EditorSection } from '@/components/common/section';
 import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { useDialogTarget } from '@/lib/use-dialog-target';
 
@@ -88,10 +88,10 @@ function ReplyForm({
         {t('hint', { count: body.trim().length, max: REPLY_MAX })}
       </FieldMessage>
       <div className="flex flex-wrap justify-end gap-2">
-        <Button type="button" variant="ghost" onClick={onCancel}>
+        <Button type="button" variant="outline" onClick={onCancel}>
           {tc('cancel')}
         </Button>
-        <Button type="submit" loading={saving}>
+        <Button type="submit" variant="highlight" loading={saving}>
           {review.reply ? tc('save') : t('post')}
         </Button>
       </div>
@@ -114,26 +114,26 @@ function ReviewItem({
   const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
   const edited = review.updatedAt !== review.createdAt;
   return (
-    <li className="flex flex-col gap-3 border-b border-border py-4 last:border-b-0">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <li className="flex flex-col items-start gap-2.5 px-5 py-5 md:px-6">
+      <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-ui font-semibold">{review.reviewerName}</span>
         <RatingStars
           value={review.rating}
           size="sm"
           label={t('ratingLabel', { rating: review.rating })}
         />
-        <span className="font-semibold">{review.reviewerName}</span>
-        <span className="text-sm text-text-muted">
+        <span className="text-sm text-text-muted sm:ml-auto">
           {date(review.createdAt)}
-          {edited ? ` · ${t('edited')}` : ''}
+          {edited ? `, ${t('edited')}` : ''}
         </span>
       </div>
       {review.comment ? (
-        <p className="break-words whitespace-pre-line">{review.comment}</p>
+        <p className="max-w-3xl text-ui break-words whitespace-pre-line">{review.comment}</p>
       ) : (
-        <p className="text-text-muted italic">{t('noComment')}</p>
+        <p className="text-ui text-text-muted">{t('noComment')}</p>
       )}
       {editing ? (
-        <div className="ml-4 border-l-2 border-primary/40 pl-4">
+        <div className="w-full rounded-control bg-surface-muted p-4">
           <ReplyForm
             review={review}
             onCancel={() => {
@@ -146,14 +146,13 @@ function ReviewItem({
           />
         </div>
       ) : review.reply ? (
-        <div className="ml-4 flex flex-col gap-2 rounded-control border-l-2 border-primary/40 bg-surface-muted px-4 py-3">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-primary-hover">
-            <CornerDownRight aria-hidden="true" className="size-4" />
-            {t('yourReply')}
-            <span className="font-normal text-text-muted">· {date(review.reply.updatedAt)}</span>
+        <div className="flex w-full flex-col gap-1.5 rounded-control bg-surface-muted px-4 py-3">
+          <p className="text-sm font-semibold">
+            {t('yourReply')}{' '}
+            <span className="font-normal text-text-muted">{date(review.reply.updatedAt)}</span>
           </p>
-          <p className="break-words whitespace-pre-line">{review.reply.body}</p>
-          <div className="flex flex-wrap gap-2">
+          <p className="text-ui break-words whitespace-pre-line">{review.reply.body}</p>
+          <div className="-ml-3 flex flex-wrap gap-1">
             <Button
               variant="ghost"
               size="sm"
@@ -173,8 +172,6 @@ function ReviewItem({
       ) : (
         <Button
           variant="outline"
-          size="sm"
-          className="self-start"
           aria-label={`${t('replyButton')}${t('replyTo', { name: review.reviewerName })}`}
           onClick={() => {
             setEditing(true);
@@ -251,8 +248,11 @@ export function ReviewsPage() {
   const filtered = rating !== '' || replied !== 'all';
 
   return (
-    <div className="flex flex-col gap-6">
-      <SectionCard id="reviews-summary-title" title={t('summaryTitle')}>
+    <div className="flex flex-col gap-8">
+      <section
+        aria-label={t('summaryTitle')}
+        className="rounded-card border border-border bg-surface p-5 md:p-6"
+      >
         {summary.isPending ? (
           <Skeleton className="h-28" />
         ) : summary.isError ? (
@@ -262,8 +262,8 @@ export function ReviewsPage() {
           />
         ) : (
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex flex-col items-start gap-1 sm:w-40 sm:items-center">
-              <p className="text-4xl font-bold tabular-nums">
+            <div className="flex flex-col items-start gap-1 sm:w-52">
+              <p className="text-[2.75rem] leading-none font-semibold tracking-[-0.03em] tabular-nums">
                 {ratingCount ? summary.data.rating.average.toFixed(1) : '–'}
               </p>
               <RatingStars
@@ -282,47 +282,59 @@ export function ReviewsPage() {
             />
           </div>
         )}
-      </SectionCard>
+      </section>
 
-      <SectionCard id="reviews-list-title" title={t('listTitle')}>
-        <div className="flex flex-wrap gap-3">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="reviews-rating">{t('filterRating')}</Label>
-            <Select
-              id="reviews-rating"
-              value={rating}
-              className="w-44"
-              onChange={(event) => {
-                setRating(event.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="">{t('allRatings')}</option>
-              {[5, 4, 3, 2, 1].map((value) => (
-                <option key={value} value={value}>
-                  {t('starsOption', { stars: value })}
-                </option>
-              ))}
-            </Select>
+      <EditorSection
+        id="reviews-list-title"
+        title={
+          summary.data && summary.data.unrepliedReviewCount > 0
+            ? t('unrepliedTitle', { count: summary.data.unrepliedReviewCount })
+            : t('listTitle')
+        }
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <div>
+              <Label htmlFor="reviews-rating" className="sr-only">
+                {t('filterRating')}
+              </Label>
+              <Select
+                id="reviews-rating"
+                value={rating}
+                className="w-40"
+                onChange={(event) => {
+                  setRating(event.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="">{t('allRatings')}</option>
+                {[5, 4, 3, 2, 1].map((value) => (
+                  <option key={value} value={value}>
+                    {t('starsOption', { stars: value })}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="reviews-replied" className="sr-only">
+                {t('filterReplied')}
+              </Label>
+              <Select
+                id="reviews-replied"
+                value={replied}
+                className="w-40"
+                onChange={(event) => {
+                  setReplied(event.target.value as Replied);
+                  setPage(1);
+                }}
+              >
+                <option value="all">{t('repliedAll')}</option>
+                <option value="unreplied">{t('repliedNo')}</option>
+                <option value="replied">{t('repliedYes')}</option>
+              </Select>
+            </div>
           </div>
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="reviews-replied">{t('filterReplied')}</Label>
-            <Select
-              id="reviews-replied"
-              value={replied}
-              className="w-44"
-              onChange={(event) => {
-                setReplied(event.target.value as Replied);
-                setPage(1);
-              }}
-            >
-              <option value="all">{t('repliedAll')}</option>
-              <option value="unreplied">{t('repliedNo')}</option>
-              <option value="replied">{t('repliedYes')}</option>
-            </Select>
-          </div>
-        </div>
-
+        }
+      >
         {reviews.isPending ? (
           <div role="status" aria-label={tc('loading')} className="flex flex-col gap-3">
             <Skeleton className="h-24" />
@@ -335,13 +347,18 @@ export function ReviewsPage() {
           />
         ) : reviews.data.items.length === 0 ? (
           filtered ? (
-            <p className="text-text-muted">{t('noMatches')}</p>
+            <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+              {t('noMatches')}
+            </p>
           ) : (
             <EmptyState title={t('emptyTitle')} description={t('emptyText')} />
           )
         ) : (
           <>
-            <ul aria-busy={reviews.isFetching} className="flex flex-col">
+            <ul
+              aria-busy={reviews.isFetching}
+              className="divide-y divide-border rounded-card border border-border bg-surface"
+            >
               {reviews.data.items.map((review) => (
                 <ReviewItem
                   key={review.id}
@@ -354,10 +371,7 @@ export function ReviewsPage() {
               ))}
             </ul>
             {reviews.data.meta.totalPages > 1 ? (
-              <nav
-                aria-label={t('pages')}
-                className="flex items-center justify-between gap-2 border-t border-border pt-3"
-              >
+              <nav aria-label={t('pages')} className="flex items-center justify-between gap-2">
                 <Button
                   variant="outline"
                   disabled={page <= 1}
@@ -385,7 +399,7 @@ export function ReviewsPage() {
             ) : null}
           </>
         )}
-      </SectionCard>
+      </EditorSection>
 
       <ConfirmDialog
         open={deleteOpen}

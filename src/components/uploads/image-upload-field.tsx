@@ -23,6 +23,7 @@ export function ImageUploadField({
   round = false,
   disabled = false,
   labels,
+  heading,
   onUpload,
   onRemove,
 }: {
@@ -33,6 +34,8 @@ export function ImageUploadField({
   round?: boolean;
   disabled?: boolean;
   labels: { add: string; change: string; remove: string; removeConfirm: string; hint: string };
+  /** Text beside the picture; the buttons then move to the right end. */
+  heading?: ReactNode;
   onUpload: (file: File) => Promise<void>;
   onRemove: () => Promise<boolean>;
 }) {
@@ -57,12 +60,17 @@ export function ImageUploadField({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       {preview}
+      {heading ? (
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {heading}
+          <p className="text-sm text-text-muted">{labels.hint}</p>
+        </div>
+      ) : null}
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant={heading && !hasImage ? 'highlight' : 'outline'}
             loading={busy === 'upload'}
             disabled={disabled || busy !== null}
             onClick={() => input.current?.click()}
@@ -74,7 +82,6 @@ export function ImageUploadField({
             <Button
               type="button"
               variant="ghost"
-              size="sm"
               disabled={disabled || busy !== null}
               onClick={() => {
                 setConfirmRemove(true);
@@ -85,7 +92,7 @@ export function ImageUploadField({
             </Button>
           ) : null}
         </div>
-        <p className="text-sm text-text-muted">{labels.hint}</p>
+        {heading ? null : <p className="text-sm text-text-muted">{labels.hint}</p>}
         <input
           ref={input}
           type="file"

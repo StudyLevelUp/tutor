@@ -317,7 +317,7 @@ export function IncomeByCourseCard({ data }: { data: TutorEarningsDto }) {
 
   return (
     <Section id="by-course-title" title={t('title', { year: data.year })}>
-      <div className="hidden overflow-x-auto rounded-card border border-border bg-surface md:block">
+      <div className="relative hidden overflow-x-auto rounded-card border border-border bg-surface md:block">
         <table className="w-full text-left">
           <thead className={TABLE_HEAD}>
             <tr>

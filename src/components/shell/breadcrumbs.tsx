@@ -96,10 +96,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
                 {crumb.label}
               </Link>
             ) : (
-              <span
-                aria-current={index === last ? 'page' : undefined}
-                className="truncate"
-              >
+              <span aria-current={index === last ? 'page' : undefined} className="truncate">
                 {crumb.label}
               </span>
             )}

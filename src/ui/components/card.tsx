@@ -3,10 +3,7 @@ import { cn } from '../lib/utils';
 
 export function Card({ className, ...props }: ComponentProps<'div'>) {
   return (
-    <div
-      className={cn('rounded-card border border-border bg-surface', className)}
-      {...props}
-    />
+    <div className={cn('rounded-card border border-border bg-surface', className)} {...props} />
   );
 }
 

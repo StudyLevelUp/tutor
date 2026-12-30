@@ -53,7 +53,10 @@ export function ForgotPasswordForm() {
   });
 
   const backToLogin = (
-    <Link href="/login" className="font-medium text-text underline underline-offset-4 hover:no-underline">
+    <Link
+      href="/login"
+      className="font-medium text-text underline underline-offset-4 hover:no-underline"
+    >
       {t('forgot.backToLogin')}
     </Link>
   );

@@ -8,7 +8,6 @@ import {
 } from '@/api/qualifications';
 import { queryKeys } from '@/api/query-keys';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import {
@@ -21,20 +20,12 @@ import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/components/tabs';
 import { toast } from '@/ui/components/toaster';
+import { cn } from '@/ui/lib/utils';
 import { useQueryClient, type UseQueryResult } from '@tanstack/react-query';
-import {
-  Award,
-  BadgeCheck,
-  Clock,
-  FileCheck,
-  GraduationCap,
-  MoreVertical,
-  Pencil,
-  Plus,
-  Trash2,
-} from 'lucide-react';
+import { FileCheck, MoreVertical, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
+import { StatusDot } from '@/components/common/section';
 import { SortableList } from '@/components/common/sortable-list';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { AchievementDialog } from './achievement-dialog';
@@ -74,50 +65,81 @@ function RowMenu({
   );
 }
 
-function QualificationCard({
+const STATUS_TONE = {
+  VERIFIED: 'success',
+  PENDING: 'ink',
+  REJECTED: 'warning',
+  UNVERIFIED: 'neutral',
+} as const;
+
+/** Our team can't confirm it yet: refused, or no document to check. */
+function needsWork(item: QualificationDto): boolean {
+  return (
+    item.verificationStatus === 'REJECTED' ||
+    (item.verificationStatus === 'UNVERIFIED' && item.documents.length === 0)
+  );
+}
+
+function QualificationRow({
   qualification,
+  isNext,
+  handle,
   onEdit,
   onDelete,
 }: {
   qualification: QualificationDto;
+  /** The next one to complete: marked in yellow. */
+  isNext: boolean;
+  handle: ReactNode;
   onEdit: () => void;
   onDelete: () => void;
 }) {
   const t = useTranslations('qualifications');
-  const years = `${String(qualification.startYear)} – ${
-    qualification.isCurrentlyStudying ? t('present') : String(qualification.endYear ?? '')
-  }`;
+  const years = qualification.isCurrentlyStudying
+    ? t('yearsNow', { start: String(qualification.startYear) })
+    : qualification.endYear && qualification.endYear !== qualification.startYear
+      ? t('years', { start: String(qualification.startYear), end: String(qualification.endYear) })
+      : String(qualification.startYear);
+  const status = qualification.verificationStatus;
+  const hasDocument = qualification.documents.length > 0;
   return (
-    <article className="flex gap-3 rounded-card border border-border bg-surface p-4 shadow-soft">
-      <GraduationCap aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h3 className="font-semibold">{qualification.title}</h3>
-        <p className="text-text-muted">
-          {[qualification.institution, qualification.fieldOfStudy].filter(Boolean).join(' · ')}
-        </p>
-        <p className="text-sm text-text-muted">
-          {t(`types.${qualification.qualificationType}`)} · {years}
-        </p>
-        <div className="mt-1 flex flex-wrap gap-2">
-          {qualification.verificationStatus === 'VERIFIED' ? (
-            <Badge tone="success">
-              <BadgeCheck aria-hidden="true" className="size-4" />
-              {t('status.VERIFIED')}
-            </Badge>
-          ) : qualification.verificationStatus === 'PENDING' ? (
-            <Badge tone="primary">
-              <Clock aria-hidden="true" className="size-4" />
-              {t('status.PENDING')}
-            </Badge>
-          ) : qualification.verificationStatus === 'REJECTED' ? (
-            <Badge tone="warning">{t('status.REJECTED')}</Badge>
-          ) : null}
-          {qualification.documents.length > 0 ? (
-            <Badge>
-              <FileCheck aria-hidden="true" className="size-4" />
-              {t('documentUploaded')}
-            </Badge>
-          ) : null}
+    <article
+      className={cn(
+        'flex items-center gap-2 border-b border-border py-3.5 pr-2 pl-2 md:pl-3',
+        isNext && 'bg-highlight',
+      )}
+    >
+      {handle}
+      <div className="flex min-w-0 flex-1 flex-col gap-2 pl-1 lg:flex-row lg:items-center lg:gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <h3 className="text-ui font-semibold break-words">{qualification.title}</h3>
+          <p className={cn('text-sm', !isNext && 'text-text-muted')}>
+            {[
+              t(`types.${qualification.qualificationType}`),
+              qualification.institution,
+              qualification.fieldOfStudy,
+            ]
+              .filter(Boolean)
+              .join(', ')}
+          </p>
+        </div>
+        <span className="text-sm tabular-nums lg:w-32">{years}</span>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <StatusDot tone={STATUS_TONE[status]} className="lg:w-28">
+            {t(`status.${status}`)}
+          </StatusDot>
+          <div className="lg:w-44">
+            {isNext ? (
+              <Button className="w-full" onClick={onEdit}>
+                {hasDocument ? t('edit') : t('documentAdd')}
+              </Button>
+            ) : hasDocument ? (
+              <span className="inline-flex items-center gap-2 text-sm">
+                <FileCheck aria-hidden="true" className="size-4" />
+                {t('documentUploaded')}
+              </span>
+            ) : null}
+          </div>
         </div>
       </div>
       <RowMenu label={qualification.title} onEdit={onEdit} onDelete={onDelete} />
@@ -125,33 +147,39 @@ function QualificationCard({
   );
 }
 
-function AchievementCard({
+function AchievementRow({
   achievement,
+  handle,
   onEdit,
   onDelete,
 }: {
   achievement: TutorAchievementDto;
+  handle: ReactNode;
   onEdit: () => void;
   onDelete: () => void;
 }) {
   return (
-    <article className="flex gap-3 rounded-card border border-border bg-surface p-4 shadow-soft">
-      <Award aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-accent" />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h3 className="font-semibold">
+    <article className="flex items-center gap-2 border-b border-border py-3.5 pr-2 pl-2 md:pl-3">
+      {handle}
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 pl-1">
+        <h3 className="text-ui font-semibold break-words">
           {achievement.title}
           {achievement.achievedYear ? (
             <span className="font-normal text-text-muted"> ({achievement.achievedYear})</span>
           ) : null}
         </h3>
         {achievement.description ? (
-          <p className="whitespace-pre-line text-text-muted">{achievement.description}</p>
+          <p className="text-sm whitespace-pre-line text-text-muted">{achievement.description}</p>
         ) : null}
       </div>
       <RowMenu label={achievement.title} onEdit={onEdit} onDelete={onDelete} />
     </article>
   );
 }
+
+/** Rows joined in one card; the card draws the last line itself. */
+const LIST =
+  'gap-0 overflow-hidden rounded-card border border-border bg-surface [&>li:last-child>article]:border-0';
 
 /** Skeleton, error or the list itself. */
 function ListState<T>({
@@ -261,14 +289,24 @@ export function QualificationsPage() {
     );
 
   return (
-    <PageContainer size="narrow">
+    <PageContainer>
       <PageHeader title={t('title')} description={t('subtitle')} actions={addButton} />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
-          <TabsTrigger value="qualifications">{t('tabQualifications')}</TabsTrigger>
-          <TabsTrigger value="achievements">{t('tabAchievements')}</TabsTrigger>
+          <TabsTrigger value="qualifications">
+            {t('tabQualifications')}
+            {qualifications.data?.length ? (
+              <span className="ml-1.5 text-text-muted">{qualifications.data.length}</span>
+            ) : null}
+          </TabsTrigger>
+          <TabsTrigger value="achievements">
+            {t('tabAchievements')}
+            {achievements.data?.length ? (
+              <span className="ml-1.5 text-text-muted">{achievements.data.length}</span>
+            ) : null}
+          </TabsTrigger>
         </TabsList>
-        <TabsContent value="qualifications" className="mt-4">
+        <TabsContent value="qualifications" className="mt-6">
           <ListState query={qualifications}>
             {(items) =>
               items.length === 0 ? (
@@ -286,9 +324,13 @@ export function QualificationsPage() {
                     onReorder={(ids) => {
                       reorderQualifications.mutate(ids);
                     }}
-                    renderItem={(item) => (
-                      <QualificationCard
+                    handleInside
+                    className={LIST}
+                    renderItem={(item, _index, handle) => (
+                      <QualificationRow
                         qualification={item}
+                        isNext={item.id === items.find(needsWork)?.id}
+                        handle={handle}
                         onEdit={() => {
                           setEditingQualification({ item });
                         }}
@@ -298,12 +340,13 @@ export function QualificationsPage() {
                       />
                     )}
                   />
+                  <p className="mt-3 text-sm text-text-muted">{t('documentsPrivate')}</p>
                 </>
               )
             }
           </ListState>
         </TabsContent>
-        <TabsContent value="achievements" className="mt-4">
+        <TabsContent value="achievements" className="mt-6">
           <ListState query={achievements}>
             {(items) =>
               items.length === 0 ? (
@@ -319,9 +362,12 @@ export function QualificationsPage() {
                   onReorder={(ids) => {
                     reorderAchievements.mutate(ids);
                   }}
-                  renderItem={(item) => (
-                    <AchievementCard
+                  handleInside
+                  className={LIST}
+                  renderItem={(item, _index, handle) => (
+                    <AchievementRow
                       achievement={item}
+                      handle={handle}
                       onEdit={() => {
                         setEditingAchievement({ item });
                       }}

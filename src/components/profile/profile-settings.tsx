@@ -11,20 +11,20 @@ import { isEmail } from '@/shared/lib/contact';
 import { subjectName } from '@/shared/lib/format';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Link } from '@/i18n/navigation';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
-import { Input, Label, Select, Textarea } from '@/ui/components/form-controls';
+import { Checkbox, Input, Label, Select, Textarea } from '@/ui/components/form-controls';
 import { Skeleton } from '@/ui/components/skeleton';
 import { ErrorState } from '@/ui/components/states';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { BadgeCheck, Eye, Plus, Trash2 } from 'lucide-react';
+import { BadgeCheck, Eye, Plus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { OnboardingChecklist } from '@/components/dashboard/onboarding-checklist';
+import { FormSection, SaveBar } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { ImageUploadField } from '@/components/uploads/image-upload-field';
 import { routes } from '@/lib/routes';
@@ -34,9 +34,6 @@ const MAX_BIO = 1500;
 const MAX_EXPERIENCE = 3000;
 const MAX_LINKS = 5;
 const PLATFORMS = ['WEBSITE', 'FACEBOOK', 'YOUTUBE', 'LINKEDIN', 'OTHER'] as const;
-
-const cardClass =
-  'flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-soft';
 
 function Counter({ length, max }: { length: number; max: number }) {
   const t = useTranslations('tutorProfile');
@@ -59,13 +56,24 @@ function PhotoCard({ profile }: { profile: TutorProfileDto }) {
   };
 
   return (
-    <section aria-labelledby="photo-title" className={cardClass}>
-      <h2 id="photo-title" className="text-lg font-semibold">
-        {t('photoTitle')}
-      </h2>
+    <section
+      aria-label={t('photoTitle')}
+      className="rounded-card border border-border bg-surface p-5 md:p-6"
+    >
       <ImageUploadField
         hasImage={profile.photoUrl !== null}
         preview={<TutorAvatar name={profile.displayName} photoUrl={profile.photoUrl} size="lg" />}
+        heading={
+          <>
+            <p className="text-xl font-semibold tracking-[-0.02em]">{profile.displayName}</p>
+            {profile.approvalStatus === 'APPROVED' ? (
+              <p className="flex items-center gap-2 text-sm font-medium">
+                <BadgeCheck aria-hidden="true" className="size-4 text-success" />
+                {t('approved')}
+              </p>
+            ) : null}
+          </>
+        }
         aspect={1}
         outputWidth={600}
         round
@@ -190,13 +198,10 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
     <form
       noValidate
       onSubmit={(event) => void onSubmit(event)}
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-7"
       aria-labelledby="details-title"
     >
-      <section className={cardClass}>
-        <h2 id="details-title" className="text-lg font-semibold">
-          {t('detailsTitle')}
-        </h2>
+      <FormSection id="details-title" title={t('detailsTitle')} description={t('detailsHint')}>
         <FormAlert message={formError} />
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
@@ -225,7 +230,7 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
           )}
         </FormField>
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-medium">{t('subjects')}</legend>
+          <legend className="mb-2 text-sm font-medium">{t('subjects')}</legend>
           {subjects.isPending ? (
             <Skeleton className="h-11 w-full" />
           ) : (
@@ -236,15 +241,13 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
                   <label
                     key={subject.id}
                     className={cn(
-                      'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
+                      'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-control border bg-surface px-3 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
                       checked
-                        ? 'border-primary bg-primary-soft text-primary-hover'
-                        : 'border-border bg-surface hover:bg-surface-muted',
+                        ? 'border-text font-medium'
+                        : 'border-border-strong hover:bg-surface-muted',
                     )}
                   >
-                    <input
-                      type="checkbox"
-                      className="sr-only"
+                    <Checkbox
                       checked={checked}
                       onChange={() => {
                         form.setValue(
@@ -263,12 +266,13 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
             </div>
           )}
         </fieldset>
-      </section>
+      </FormSection>
 
-      <section aria-labelledby="experience-title" className={cardClass}>
-        <h2 id="experience-title" className="text-lg font-semibold">
-          {t('experienceTitle')}
-        </h2>
+      <FormSection
+        id="experience-title"
+        title={t('experienceTitle')}
+        description={t('experienceHint')}
+      >
         <FormField
           id="teachingExperienceYears"
           label={t('years')}
@@ -287,7 +291,6 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
         <FormField
           id="teachingExperience"
           label={t('experience')}
-          hint={t('experienceHint')}
           error={errors.teachingExperience?.message}
         >
           {(field) => (
@@ -297,18 +300,10 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
             </div>
           )}
         </FormField>
-      </section>
+      </FormSection>
 
-      <section aria-labelledby="contact-title" className={cardClass}>
-        <h2 id="contact-title" className="text-lg font-semibold">
-          {t('contactTitle')}
-        </h2>
-        <FormField
-          id="contactEmail"
-          label={t('contactEmail')}
-          hint={t('contactEmailHint')}
-          error={errors.contactEmail?.message}
-        >
+      <FormSection id="contact-title" title={t('contactTitle')} description={t('contactEmailHint')}>
+        <FormField id="contactEmail" label={t('contactEmail')} error={errors.contactEmail?.message}>
           {(field) => (
             <Input
               {...field}
@@ -360,7 +355,7 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
                     links.remove(index);
                   }}
                 >
-                  <Trash2 aria-hidden="true" className="size-5" />
+                  <X aria-hidden="true" className="size-4" />
                 </Button>
               </li>
             ))}
@@ -369,7 +364,6 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
             <Button
               type="button"
               variant="outline"
-              size="sm"
               className="self-start"
               onClick={() => {
                 links.append({ platform: 'WEBSITE', url: '' });
@@ -380,18 +374,13 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
             </Button>
           ) : null}
         </div>
-      </section>
+      </FormSection>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur md:mx-0 md:rounded-card md:border">
+      <SaveBar status={isDirty ? t('unsaved') : t('allSaved')}>
         <Button type="submit" loading={isSubmitting} disabled={!isDirty}>
           {t('save')}
         </Button>
-        {isDirty ? (
-          <p role="status" className="text-sm text-text-muted">
-            {t('unsaved')}
-          </p>
-        ) : null}
-      </div>
+      </SaveBar>
     </form>
   );
 }
@@ -403,7 +392,7 @@ export function ProfileSettings({ welcome }: { welcome: boolean }) {
   const profile = useTutorProfile();
 
   return (
-    <PageContainer size="narrow">
+    <PageContainer>
       <PageHeader
         title={t('title')}
         description={t('subtitle')}
@@ -429,12 +418,6 @@ export function ProfileSettings({ welcome }: { welcome: boolean }) {
         />
       ) : (
         <>
-          {profile.data.approvalStatus === 'APPROVED' ? (
-            <Badge tone="success" className="self-start">
-              <BadgeCheck aria-hidden="true" className="size-4" />
-              {t('approved')}
-            </Badge>
-          ) : null}
           <PhotoCard profile={profile.data} />
           <DetailsForm key={profile.data.id} profile={profile.data} />
         </>

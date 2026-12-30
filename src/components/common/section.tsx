@@ -17,12 +17,12 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <div className="flex min-h-8 items-center gap-4">
+      <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2">
         <h2 id={id} className="text-[1.0625rem] leading-snug font-semibold">
           {title}
         </h2>
-        <span aria-hidden="true" className="h-px min-w-0 flex-1 bg-border" />
-        {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+        <span aria-hidden="true" className="h-px min-w-4 flex-1 bg-border" />
+        {actions ? <div className="flex max-w-full items-center gap-2">{actions}</div> : null}
       </div>
       {description ? <div className="text-ui text-text-muted">{description}</div> : null}
     </div>
