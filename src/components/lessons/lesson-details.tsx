@@ -135,7 +135,14 @@ export function LessonText({ form, formError, onSubmit }: LessonForm) {
         id="lesson-description"
         label={t('description')}
         optional={tc('optional')}
-        hint={t('descriptionHint', { count: description.length, max: MAX_DESCRIPTION })}
+        hint={
+          <span className="flex justify-between gap-4">
+            <span>{t('descriptionHint')}</span>
+            <span className="shrink-0 tabular-nums">
+              {t('counter', { count: description.length, max: MAX_DESCRIPTION })}
+            </span>
+          </span>
+        }
         error={errors.description?.message}
       >
         {(field) => (

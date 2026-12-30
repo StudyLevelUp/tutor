@@ -38,8 +38,18 @@ const PLATFORMS = ['WEBSITE', 'FACEBOOK', 'YOUTUBE', 'LINKEDIN', 'OTHER'] as con
 function Counter({ length, max }: { length: number; max: number }) {
   const t = useTranslations('tutorProfile');
   return (
-    <span className={cn('text-sm', length > max ? 'text-danger' : 'text-text-muted')}>
+    <span className={cn('shrink-0 tabular-nums', length > max ? 'text-danger' : 'text-text-muted')}>
       {t('counter', { count: length, max })}
+    </span>
+  );
+}
+
+/** The hint under a long text field, with how much is written at the right. */
+function HintWithCounter({ hint, length, max }: { hint?: string; length: number; max: number }) {
+  return (
+    <span className="flex justify-between gap-4">
+      <span>{hint}</span>
+      <Counter length={length} max={max} />
     </span>
   );
 }
@@ -221,13 +231,13 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
             {(field) => <Input {...field} {...form.register('displayName')} />}
           </FormField>
         </div>
-        <FormField id="bio" label={t('bio')} hint={t('bioHint')} error={errors.bio?.message}>
-          {(field) => (
-            <div className="flex flex-col gap-1">
-              <Textarea {...field} {...form.register('bio')} rows={5} />
-              <Counter length={bio.length} max={MAX_BIO} />
-            </div>
-          )}
+        <FormField
+          id="bio"
+          label={t('bio')}
+          hint={<HintWithCounter hint={t('bioHint')} length={bio.length} max={MAX_BIO} />}
+          error={errors.bio?.message}
+        >
+          {(field) => <Textarea {...field} {...form.register('bio')} rows={5} />}
         </FormField>
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium">{t('subjects')}</legend>
@@ -291,14 +301,10 @@ function DetailsForm({ profile }: { profile: TutorProfileDto }) {
         <FormField
           id="teachingExperience"
           label={t('experience')}
+          hint={<HintWithCounter length={experience.length} max={MAX_EXPERIENCE} />}
           error={errors.teachingExperience?.message}
         >
-          {(field) => (
-            <div className="flex flex-col gap-1">
-              <Textarea {...field} {...form.register('teachingExperience')} rows={4} />
-              <Counter length={experience.length} max={MAX_EXPERIENCE} />
-            </div>
-          )}
+          {(field) => <Textarea {...field} {...form.register('teachingExperience')} rows={4} />}
         </FormField>
       </FormSection>
 

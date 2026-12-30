@@ -208,6 +208,11 @@ export function StatusNotice({
 /** The next step for this course: submit it, or see how students are doing. */
 function HeaderAction({ course }: { course: TutorCourseDto }) {
   const t = useTranslations('courseEditor.header');
+  const pathname = usePathname();
+  // The page the button leads to has its own.
+  if (pathname === routes.publish(course.id) || pathname === routes.insights(course.id)) {
+    return null;
+  }
   if (course.status === 'DRAFT' || course.status === 'CHANGES_REQUESTED') {
     return (
       <Button asChild fullWidth="mobile">
@@ -248,7 +253,7 @@ function CourseHeader({ course }: { course: TutorCourseDto }) {
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
         <Link
           href={routes.courses}
-          className="inline-flex min-h-8 items-center text-[0.8125rem] text-text-muted underline underline-offset-4 hover:text-text"
+          className="inline-flex min-h-11 items-center text-[0.8125rem] text-text-muted underline underline-offset-4 hover:text-text max-md:-mt-3 md:min-h-8"
         >
           {t('courseEditor.header.courses')}
         </Link>

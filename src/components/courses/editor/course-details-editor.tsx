@@ -191,6 +191,7 @@ function DetailsForm({ course }: { course: TutorCourseDto }) {
       <FormAlert message={formError} />
       <FormSection
         id="basics-title"
+        className="border-t-0 pt-0"
         title={t('sections.basics')}
         description={t('sections.basicsHint')}
       >

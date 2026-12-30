@@ -14,8 +14,18 @@ import { COURSE_LIMITS, MEDIUMS, STREAMS, type CourseValues } from './course-for
 function Counter({ length, max }: { length: number; max: number }) {
   const t = useTranslations('courses.form');
   return (
-    <span className={cn('text-sm', length > max ? 'text-danger' : 'text-text-muted')}>
+    <span className={cn('shrink-0 tabular-nums', length > max ? 'text-danger' : 'text-text-muted')}>
       {t('counter', { count: length, max })}
+    </span>
+  );
+}
+
+/** The hint under a long text field, with how much is written at the right. */
+function HintWithCounter({ hint, length, max }: { hint?: string; length: number; max: number }) {
+  return (
+    <span className="flex justify-between gap-4">
+      <span>{hint}</span>
+      <Counter length={length} max={max} />
     </span>
   );
 }
@@ -69,19 +79,22 @@ export function BasicsFields({
       <FormField
         id="shortDescription"
         label={t('shortDescription')}
-        hint={t('shortDescriptionHint')}
+        hint={
+          <HintWithCounter
+            hint={t('shortDescriptionHint')}
+            length={short.length}
+            max={COURSE_LIMITS.shortDescription}
+          />
+        }
         error={errors.shortDescription?.message}
       >
         {(field) => (
-          <div className="flex flex-col gap-1">
-            <Textarea
-              {...field}
-              {...form.register('shortDescription')}
-              rows={2}
-              disabled={disabled}
-            />
-            <Counter length={short.length} max={COURSE_LIMITS.shortDescription} />
-          </div>
+          <Textarea
+            {...field}
+            {...form.register('shortDescription')}
+            rows={2}
+            disabled={disabled}
+          />
         )}
       </FormField>
     </>
@@ -164,19 +177,17 @@ export function DetailsFields({
       <FormField
         id="fullDescription"
         label={t('fullDescription')}
-        hint={t('fullDescriptionHint')}
+        hint={
+          <HintWithCounter
+            hint={t('fullDescriptionHint')}
+            length={full.length}
+            max={COURSE_LIMITS.fullDescription}
+          />
+        }
         error={errors.fullDescription?.message}
       >
         {(field) => (
-          <div className="flex flex-col gap-1">
-            <Textarea
-              {...field}
-              {...form.register('fullDescription')}
-              rows={8}
-              disabled={disabled}
-            />
-            <Counter length={full.length} max={COURSE_LIMITS.fullDescription} />
-          </div>
+          <Textarea {...field} {...form.register('fullDescription')} rows={8} disabled={disabled} />
         )}
       </FormField>
 

@@ -82,7 +82,7 @@ function Checklist({ course, items }: { course: TutorCourseDto; items: Readiness
             >
               {item.passed ? <Check className="size-3" strokeWidth={3} /> : null}
             </span>
-            <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex min-w-0 flex-1 basis-36 flex-col">
               <span className="text-ui font-semibold">
                 <span className="sr-only">{item.passed ? t('done') : t('todo')}: </span>
                 {t(`labels.${item.key}`)}
@@ -90,7 +90,11 @@ function Checklist({ course, items }: { course: TutorCourseDto; items: Readiness
               <span className={cn('text-sm', item.key !== next && 'text-text-muted')}>{text}</span>
             </div>
             {href ? (
-              <Button asChild variant={item.key === next ? 'primary' : 'outline'}>
+              <Button
+                asChild
+                variant={item.key === next ? 'primary' : 'outline'}
+                className="ml-auto"
+              >
                 <Link href={href} aria-label={`${t('fix')}: ${t(`labels.${item.key}`)}`}>
                   {t('fix')}
                   <ArrowRight aria-hidden="true" className="size-4" />

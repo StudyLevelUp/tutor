@@ -203,7 +203,7 @@ function SubunitBlock({
     <div>
       <div className="flex items-center gap-2 border-b border-border bg-background py-1.5 pr-2 pl-2 md:pl-3">
         {handle}
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 pl-1">
           <InlineRename
             value={subunit.title}
             label={subunit.title}
@@ -349,7 +349,7 @@ function UnitCard({
           />
         </Button>
       </div>
-      <div id={bodyId} hidden={!open} className="border-t border-border">
+      <div id={bodyId} hidden={!open} className="-mb-px border-t border-border">
         {unit.subunits.length ? (
           <SortableList
             items={unit.subunits}
@@ -655,12 +655,14 @@ function Tree({
                 })
               : t('title')}
           </h2>
-          <p className="text-ui text-text-muted">
+          <p className="text-ui text-text-muted empty:hidden">
             {!curriculum.units.length
               ? t('subtitle')
               : withoutVideo.length
                 ? t('withoutVideo', { count: withoutVideo.length })
-                : t('allHaveVideo')}
+                : rules.canRestructure
+                  ? t('allHaveVideo')
+                  : null}
           </p>
         </div>
         {rules.canRestructure && curriculum.units.length ? (

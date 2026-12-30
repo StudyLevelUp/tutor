@@ -69,7 +69,14 @@ export function FocusFrame({
         </Link>
       </Button>
     ) : (
-      <Button type="button" variant="outline" size="icon" className="max-md:hidden" disabled>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        className="max-md:hidden"
+        disabled
+        aria-hidden="true"
+      >
         {icon}
       </Button>
     );

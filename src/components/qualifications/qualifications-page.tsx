@@ -112,7 +112,7 @@ function QualificationRow({
       {handle}
       <div className="flex min-w-0 flex-1 flex-col gap-2 pl-1 lg:flex-row lg:items-center lg:gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <h3 className="text-ui font-semibold break-words">{qualification.title}</h3>
+          <h2 className="text-ui font-semibold break-words">{qualification.title}</h2>
           <p className={cn('text-sm', !isNext && 'text-text-muted')}>
             {[
               t(`types.${qualification.qualificationType}`),
@@ -162,12 +162,12 @@ function AchievementRow({
     <article className="flex items-center gap-2 border-b border-border py-3.5 pr-2 pl-2 md:pl-3">
       {handle}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 pl-1">
-        <h3 className="text-ui font-semibold break-words">
+        <h2 className="text-ui font-semibold break-words">
           {achievement.title}
           {achievement.achievedYear ? (
             <span className="font-normal text-text-muted"> ({achievement.achievedYear})</span>
           ) : null}
-        </h3>
+        </h2>
         {achievement.description ? (
           <p className="text-sm whitespace-pre-line text-text-muted">{achievement.description}</p>
         ) : null}

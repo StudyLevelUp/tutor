@@ -22,7 +22,7 @@ export const buttonVariants = cva(
         link: 'min-h-0 px-0 text-primary underline underline-offset-4 hover:no-underline',
       },
       size: {
-        sm: 'min-h-9 px-3 text-sm md:min-h-8 md:text-sm',
+        sm: 'min-h-11 px-3 text-sm md:min-h-8 md:text-sm',
         md: '',
         lg: 'min-h-12 px-6 text-lg md:min-h-12 md:text-base',
         icon: 'size-11 px-0',

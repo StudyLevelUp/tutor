@@ -177,7 +177,7 @@ function AccountMenu({
           ) : (
             <DropdownMenuTrigger
               aria-label={tn('account')}
-              className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-border-strong"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-surface-muted"
             >
               <TutorAvatar name={name} photoUrl={photo} size="xs" />
             </DropdownMenuTrigger>
@@ -296,8 +296,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header
           className={cn(
             'sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b border-border bg-surface px-2 md:px-8 lg:static lg:mx-auto lg:mt-6 lg:min-h-0 lg:w-full lg:max-w-[71rem] lg:border-0 lg:bg-transparent',
-            // Desktop: only pages inside another page say where they are; a course has its own way back.
-            (pathname.split('/').filter(Boolean).length < 2 || /^\/courses\/\d/.test(pathname)) &&
+            // Desktop: only pages inside another page say where they are; these have their own way back.
+            (pathname.split('/').filter(Boolean).length < 2 ||
+              /^\/(courses\/(\d|new)|profile\/preview)/.test(pathname)) &&
               'lg:hidden',
           )}
         >
@@ -317,7 +318,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <BrandLink />
           </div>
           <Breadcrumbs className="hidden min-w-0 flex-1 lg:block" />
-          <div className="ml-auto pr-2 lg:hidden">
+          <div className="ml-auto flex lg:hidden">
             <AccountMenu variant="avatar" />
           </div>
         </header>

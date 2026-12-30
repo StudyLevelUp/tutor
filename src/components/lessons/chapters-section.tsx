@@ -334,10 +334,10 @@ function ChapterEditor({
                   }}
                 />
               ) : (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className="flex items-center gap-x-2 md:gap-x-3">
                   <button
                     type="button"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 font-mono text-sm hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control px-2 font-mono text-sm hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     aria-label={t('playFrom', { time: formatClock(chapter.startSeconds) })}
                     onClick={() => {
                       seek(chapter.startSeconds);
@@ -346,20 +346,22 @@ function ChapterEditor({
                     <Play aria-hidden="true" className="size-4" />
                     {formatClock(chapter.startSeconds)}
                   </button>
-                  <span className="min-w-0 flex-1 text-ui font-medium">{chapter.title}</span>
-                  <span className="flex flex-wrap items-center gap-1.5">
-                    {chapter.syllabusSubunit ? (
-                      <SyllabusTag label={chapter.syllabusSubunit} />
-                    ) : null}
-                    {chapter.pastPaperQuestionId ? (
-                      <Badge tone="neutral">
-                        <Link2 aria-hidden="true" className="size-3.5" />
-                        {t('linkedQuestion')}
-                      </Badge>
-                    ) : null}
+                  <span className="flex min-w-0 flex-1 flex-col gap-1 py-1.5 md:flex-row md:items-center md:justify-between md:gap-3">
+                    <span className="min-w-0 text-ui font-medium break-words">{chapter.title}</span>
+                    <span className="flex flex-wrap items-center gap-1.5 empty:hidden md:shrink-0">
+                      {chapter.syllabusSubunit ? (
+                        <SyllabusTag label={chapter.syllabusSubunit} />
+                      ) : null}
+                      {chapter.pastPaperQuestionId ? (
+                        <Badge tone="neutral">
+                          <Link2 aria-hidden="true" className="size-3.5" />
+                          {t('linkedQuestion')}
+                        </Badge>
+                      ) : null}
+                    </span>
                   </span>
                   {rules.canEdit ? (
-                    <span className="flex">
+                    <span className="flex shrink-0">
                       <Button
                         type="button"
                         variant="ghost"

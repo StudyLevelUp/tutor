@@ -99,7 +99,7 @@ function QuizRow({
             .join('. ')}
         </span>
       </div>
-      <QuizStatusBadge status={quiz.status} className="w-24" />
+      <QuizStatusBadge status={quiz.status} className="w-24 max-sm:flex-1" />
       <Button asChild variant={isNext ? 'primary' : 'outline'} className="min-w-24">
         <Link href={href} aria-label={`${t(isNext ? 'finish' : 'edit')}: ${quiz.title}`}>
           {t(isNext ? 'finish' : 'edit')}

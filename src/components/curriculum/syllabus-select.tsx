@@ -82,7 +82,7 @@ export function SyllabusSubunitSelect({
 export function SyllabusTag({ label }: { label: SyllabusLabelDto }) {
   const locale = useLocale();
   return (
-    <span className="inline-block max-w-full self-start truncate rounded-chip border border-border px-1.5 py-px text-xs text-text-muted">
+    <span className="inline-block max-w-full truncate rounded-chip border border-border px-1.5 py-px text-xs text-text-muted">
       {`${label.code} · ${syllabusTitle(label, locale)}`}
     </span>
   );

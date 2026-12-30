@@ -283,8 +283,8 @@ export function CourseList() {
               }
             />
           ) : null}
-          <div className="flex flex-col-reverse gap-3">
-            <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
+          <div className="flex flex-col-reverse gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="-mx-4 min-w-0 overflow-x-auto px-4 md:mx-0 md:px-0">
               <div role="group" aria-label={t('filterLabel')} className="flex w-max gap-1">
                 {(['ALL', ...COURSE_STATUSES] as const).map((status) => {
                   const count = status === 'ALL' ? all.length : (counts.get(status) ?? 0);
@@ -314,7 +314,7 @@ export function CourseList() {
                 })}
               </div>
             </div>
-            <div className="relative md:w-96">
+            <div className="relative shrink-0 md:w-96 lg:w-80">
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-muted"
@@ -383,8 +383,8 @@ export function CourseList() {
                                 {course.title}
                               </Link>
                               <span className="text-sm text-text-muted">
-                                {subjectName(course.subject, locale)} ·{' '}
-                                {t('lessons', { count: course.lessonCount })} ·{' '}
+                                {subjectName(course.subject, locale)},{' '}
+                                {t('lessons', { count: course.lessonCount })},{' '}
                                 <CoursePrice price={course.price} />
                               </span>
                             </div>
@@ -438,12 +438,12 @@ export function CourseList() {
                       <p className="text-sm text-text-muted">
                         {course.ratingCount > 0 ? (
                           <>
-                            {t('enrolled', { count: course.enrolmentCount })} ·{' '}
+                            {t('enrolled', { count: course.enrolmentCount })},{' '}
                             <Rating course={course} />
                           </>
                         ) : (
                           <>
-                            {t('lessons', { count: course.lessonCount })} ·{' '}
+                            {t('lessons', { count: course.lessonCount })},{' '}
                             <CoursePrice price={course.price} />
                           </>
                         )}

@@ -450,8 +450,8 @@ function BuilderLoaded({
         <StatusNotice course={course} />
         <EditNotice />
         <PublishNote quiz={quiz} problems={problems} />
-        <p className="text-sm text-text-muted">
-          {quiz.isRequired ? `${t('required')}. ` : ''}
+        <h1 className="sr-only">{quiz.title}</h1>
+        <p className="text-sm text-text-muted empty:hidden">
           {quiz.lessonId ? `${t('practice')}. ` : ''}
           {lesson ? (
             <>

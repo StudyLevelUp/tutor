@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useCoursesApi, useStoreCourse } from '@/api/courses';
 import { FormAlert } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { Button } from '@/ui/components/button';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
@@ -39,7 +39,7 @@ function Stepper({ step }: { step: number }) {
         return (
           <li
             key={key}
-            className="flex flex-1 items-center gap-2 sm:gap-3"
+            className="flex flex-1 items-center gap-2 last:flex-none sm:gap-3"
             aria-current={current ? 'step' : undefined}
           >
             <span
@@ -56,7 +56,7 @@ function Stepper({ step }: { step: number }) {
             </span>
             <span
               className={cn(
-                'font-medium',
+                'font-medium whitespace-nowrap',
                 current ? 'text-text' : 'text-text-muted max-sm:sr-only',
               )}
             >
@@ -75,6 +75,7 @@ function Stepper({ step }: { step: number }) {
 /** T-CRS-01: three short steps (basics, details, price), then the course editor opens. */
 export function CreateCourse() {
   const t = useTranslations('courses.create');
+  const tn = useTranslations('nav');
   const tf = useTranslations('courses.form');
   const tc = useTranslations('common');
   const coursesApi = useCoursesApi();
@@ -121,7 +122,15 @@ export function CreateCourse() {
 
   return (
     <PageContainer size="narrow">
-      <PageHeader title={t('title')} description={t('subtitle')} />
+      <div className="flex flex-col items-start gap-1">
+        <Link
+          href={routes.courses}
+          className="inline-flex min-h-11 items-center text-[0.8125rem] text-text-muted underline underline-offset-4 hover:text-text max-md:-mt-3 md:min-h-8"
+        >
+          {tn('courses')}
+        </Link>
+        <PageHeader title={t('title')} description={t('subtitle')} />
+      </div>
       <Stepper step={step} />
       <form
         noValidate

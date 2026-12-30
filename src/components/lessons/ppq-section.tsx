@@ -118,7 +118,7 @@ export function PpqSection({
   syllabus: SyllabusUnitDto[];
 }) {
   const t = useTranslations('lessonEditor.ppq');
-  const tm = useTranslations('courseEditor.ppq.modes');
+  const tm = useTranslations('courseEditor.ppq.modeHints');
   const tc = useTranslations('common');
   const pastPapersApi = usePastPapersApi();
   const rules = useEditRules();
