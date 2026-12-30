@@ -81,6 +81,12 @@ export function ReportsPage() {
     staleTime: 0,
   });
 
+  /** No reports at all, so nothing to filter. */
+  const noReports =
+    status === '' &&
+    reports.isSuccess &&
+    !reports.isPlaceholderData &&
+    reports.data.items.length === 0;
   const insights = useCourseInsights(course.id);
   const openCount = insights.data?.openReportCount ?? 0;
   const firstOpen = reports.data?.items.find((report) => report.status === 'OPEN')?.target;
@@ -106,27 +112,29 @@ export function ReportsPage() {
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-xl text-ui text-text-muted">{t('intro')}</p>
-        <div>
-          <Label htmlFor="reports-status" className="sr-only">
-            {t('filter')}
-          </Label>
-          <Select
-            id="reports-status"
-            value={status}
-            className="w-48"
-            onChange={(event) => {
-              setStatus(event.target.value as Status | '');
-              setPage(1);
-            }}
-          >
-            <option value="">{t('allStatuses')}</option>
-            {STATUSES.map((value) => (
-              <option key={value} value={value}>
-                {t(`status.${value}`)}
-              </option>
-            ))}
-          </Select>
-        </div>
+        {noReports ? null : (
+          <div>
+            <Label htmlFor="reports-status" className="sr-only">
+              {t('filter')}
+            </Label>
+            <Select
+              id="reports-status"
+              value={status}
+              className="w-48"
+              onChange={(event) => {
+                setStatus(event.target.value as Status | '');
+                setPage(1);
+              }}
+            >
+              <option value="">{t('allStatuses')}</option>
+              {STATUSES.map((value) => (
+                <option key={value} value={value}>
+                  {t(`status.${value}`)}
+                </option>
+              ))}
+            </Select>
+          </div>
+        )}
       </div>
 
       {reports.isPending ? (

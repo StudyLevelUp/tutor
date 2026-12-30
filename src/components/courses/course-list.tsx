@@ -250,7 +250,12 @@ export function CourseList() {
 
   return (
     <PageContainer>
-      <PageHeader title={t('title')} description={t('subtitle')} actions={newButton} />
+      <PageHeader
+        title={t('title')}
+        description={t('subtitle')}
+        // With no courses yet the yellow bar below has the button.
+        actions={courses.data?.length === 0 ? undefined : newButton}
+      />
 
       {courses.isPending ? (
         <div className="flex flex-col gap-3" role="status" aria-label={tc('loading')}>

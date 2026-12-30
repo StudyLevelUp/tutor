@@ -115,11 +115,13 @@ function CreateQuizForm({
   courseId,
   curriculum,
   hasRequired,
+  initialKind,
   onDone,
 }: {
   courseId: string;
   curriculum: CurriculumDto | undefined;
   hasRequired: boolean;
+  initialKind: Kind;
   onDone: () => void;
 }) {
   const t = useTranslations('quizzes.create');
@@ -128,7 +130,7 @@ function CreateQuizForm({
   const router = useRouter();
   const queryClient = useQueryClient();
   const errorMessage = useErrorMessage();
-  const [kind, setKind] = useState<Kind>('course');
+  const [kind, setKind] = useState<Kind>(initialKind);
   const [title, setTitle] = useState('');
   const [lessonId, setLessonId] = useState('');
   const [required, setRequired] = useState(!hasRequired);
@@ -278,7 +280,8 @@ export function QuizList() {
   const rules = useEditRules();
   const quizzes = useQuizzes(course.id);
   const curriculum = useCurriculum(course.id);
-  const [creating, setCreating] = useState(false);
+  /** The kind of quiz being added; null while the dialog is closed. */
+  const [creating, setCreating] = useState<Kind | null>(null);
 
   if (quizzes.isPending) {
     return (
@@ -313,9 +316,9 @@ export function QuizList() {
   );
   const addButton = rules.canRestructure ? (
     <Button
-      variant={quizzes.data.length ? 'outline' : 'primary'}
+      variant="outline"
       onClick={() => {
-        setCreating(true);
+        setCreating('course');
       }}
     >
       <Plus aria-hidden="true" className="size-4" />
@@ -326,16 +329,54 @@ export function QuizList() {
   return (
     <div className="flex flex-col gap-7">
       <EditNotice />
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="max-w-xl text-ui text-text-muted">{t('intro')}</p>
-        {quizzes.data.length > 0 ? addButton : null}
-      </div>
+      {quizzes.data.length > 0 ? (
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <p className="max-w-xl text-ui text-text-muted">{t('intro')}</p>
+          {addButton}
+        </div>
+      ) : null}
 
       {quizzes.data.length === 0 ? (
-        <EmptyState title={t('emptyTitle')} description={t('emptyText')} action={addButton} />
+        <Section id="quiz-kinds" title={t('emptyTitle')} description={t('emptyText')}>
+          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+            {(['course', 'practice'] as const).map((kind) => {
+              const isNext = kind === 'course' && rules.canRestructure;
+              const noLessons = kind === 'practice' && titles.size === 0;
+              return (
+                <li
+                  key={kind}
+                  className={cn(
+                    'flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6',
+                    isNext && 'bg-highlight',
+                  )}
+                >
+                  <div className="flex max-w-2xl min-w-0 flex-col gap-0.5">
+                    <h3 className="text-ui font-semibold">{t(`create.kinds.${kind}`)}</h3>
+                    <p className={cn('text-sm', !isNext && 'text-text-muted')}>
+                      {noLessons ? t('create.noLessons') : t(`create.kindHints.${kind}`)}
+                    </p>
+                  </div>
+                  {rules.canRestructure ? (
+                    <Button
+                      variant={isNext ? 'primary' : 'outline'}
+                      fullWidth="mobile"
+                      disabled={noLessons}
+                      aria-label={`${t('create.submit')}: ${t(`create.kinds.${kind}`)}`}
+                      onClick={() => {
+                        setCreating(kind);
+                      }}
+                    >
+                      {t('create.submit')}
+                    </Button>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
       ) : (
         <>
-          {!requiredPublished ? (
+          {!requiredPublished && courseQuizzes.length > 0 ? (
             <p
               role="status"
               className="flex gap-3 rounded-card border border-border bg-surface px-5 py-3.5 text-ui"
@@ -346,9 +387,21 @@ export function QuizList() {
           ) : null}
           <Section id="course-quizzes" title={t('courseQuizzes')}>
             {courseQuizzes.length === 0 ? (
-              <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
-                {t('noCourseQuizzes')}
-              </p>
+              <EmptyState
+                title={t('noCourseQuizzes')}
+                description={t('emptyText')}
+                action={
+                  rules.canRestructure ? (
+                    <Button
+                      onClick={() => {
+                        setCreating('course');
+                      }}
+                    >
+                      {t('create.submit')}
+                    </Button>
+                  ) : undefined
+                }
+              />
             ) : (
               <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
                 {courseQuizzes.map((quiz) => (
@@ -385,7 +438,12 @@ export function QuizList() {
         </>
       )}
 
-      <Dialog open={creating} onOpenChange={setCreating}>
+      <Dialog
+        open={creating !== null}
+        onOpenChange={(open) => {
+          if (!open) setCreating(null);
+        }}
+      >
         <DialogContent closeLabel={tc('close')} className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{t('create.heading')}</DialogTitle>
@@ -396,8 +454,9 @@ export function QuizList() {
               courseId={course.id}
               curriculum={curriculum.data}
               hasRequired={hasRequired}
+              initialKind={creating}
               onDone={() => {
-                setCreating(false);
+                setCreating(null);
               }}
             />
           ) : null}

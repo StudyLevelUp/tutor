@@ -1,42 +1,37 @@
+import { CircleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '../lib/utils';
-import { BookSunriseIllustration, CloudIllustration } from './illustrations';
+
+const BAR =
+  'flex flex-col gap-4 rounded-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6';
 
 /**
- * Friendly empty state: illustration, title, text, an optional motivational
- * quote and an action. Text is passed in already translated.
+ * Nothing here yet. With an action it is the next thing to do, so it is a
+ * yellow bar with the button at its end; without one, a quiet white bar.
+ * Text is passed in already translated.
  */
 export function EmptyState({
   title,
   description,
-  quote,
   action,
-  illustration = <BookSunriseIllustration />,
   className,
 }: {
   title: string;
   description?: string;
-  quote?: string | null;
   action?: ReactNode;
-  illustration?: ReactNode;
   className?: string;
 }) {
   return (
     <div
-      className={cn(
-        'flex flex-col items-center gap-3 rounded-card border border-border bg-surface px-6 py-10 text-center',
-        className,
-      )}
+      className={cn(BAR, action ? 'bg-highlight' : 'border border-border bg-surface', className)}
     >
-      {illustration}
-      <h2 className="text-xl font-semibold">{title}</h2>
-      {description ? <p className="max-w-md text-text-muted">{description}</p> : null}
-      {quote ? (
-        <blockquote className="max-w-md rounded-control bg-surface-muted px-4 py-2 text-ui">
-          {quote}
-        </blockquote>
-      ) : null}
-      {action ? <div className="mt-2">{action}</div> : null}
+      <div className="flex max-w-2xl min-w-0 flex-col gap-0.5">
+        <h2 className="text-[1.0625rem] font-semibold">{title}</h2>
+        {description ? (
+          <p className={cn('text-ui', !action && 'text-text-muted')}>{description}</p>
+        ) : null}
+      </div>
+      {action ? <div className="flex shrink-0 flex-wrap gap-2">{action}</div> : null}
     </div>
   );
 }
@@ -54,17 +49,34 @@ export function ErrorState({
   className?: string;
 }) {
   return (
-    <div
-      role="alert"
-      className={cn(
-        'flex flex-col items-center gap-3 rounded-card border border-border bg-surface px-6 py-10 text-center',
-        className,
-      )}
-    >
-      <CloudIllustration />
-      <h2 className="text-xl font-semibold">{title}</h2>
-      {description ? <p className="max-w-md text-text-muted">{description}</p> : null}
-      {action ? <div className="mt-2">{action}</div> : null}
+    <div role="alert" className={cn(BAR, 'border border-border bg-surface', className)}>
+      <div className="flex min-w-0 gap-3">
+        <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 className="text-[1.0625rem] font-semibold">{title}</h2>
+          {description ? <p className="text-ui text-text-muted">{description}</p> : null}
+        </div>
+      </div>
+      {action ? <div className="flex shrink-0 flex-wrap gap-2">{action}</div> : null}
+    </div>
+  );
+}
+
+/** A whole page with one message (page not found, unexpected error): larger, no box. */
+export function MessagePage({
+  title,
+  description,
+  action,
+}: {
+  title: string;
+  description?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="mx-auto flex min-h-[60dvh] max-w-md flex-col justify-center gap-2 px-4 py-16">
+      <h1 className="text-[1.625rem] leading-tight font-semibold tracking-[-0.02em]">{title}</h1>
+      {description ? <p className="text-text-muted">{description}</p> : null}
+      {action ? <div className="mt-4 flex flex-wrap gap-2">{action}</div> : null}
     </div>
   );
 }

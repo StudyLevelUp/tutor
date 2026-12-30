@@ -247,6 +247,18 @@ export function ReviewsPage() {
   const ratingCount = summary.data?.rating.count ?? 0;
   const filtered = rating !== '' || replied !== 'all';
 
+  // No reviews at all: nothing to sum up or filter.
+  if (
+    !filtered &&
+    ratingCount === 0 &&
+    summary.isSuccess &&
+    reviews.isSuccess &&
+    !reviews.isPlaceholderData &&
+    reviews.data.meta.total === 0
+  ) {
+    return <EmptyState title={t('emptyTitle')} description={t('emptyText')} />;
+  }
+
   return (
     <div className="flex flex-col gap-8">
       <section

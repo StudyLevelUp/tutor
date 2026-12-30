@@ -267,6 +267,7 @@ export function QualificationsPage() {
     }
   };
 
+  const tabEmpty = (tab === 'qualifications' ? qualifications : achievements).data?.length === 0;
   const addButton =
     tab === 'qualifications' ? (
       <Button
@@ -290,7 +291,12 @@ export function QualificationsPage() {
 
   return (
     <PageContainer>
-      <PageHeader title={t('title')} description={t('subtitle')} actions={addButton} />
+      <PageHeader
+        title={t('title')}
+        description={t('subtitle')}
+        // On an empty tab the yellow bar has the button.
+        actions={tabEmpty ? undefined : addButton}
+      />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
           <TabsTrigger value="qualifications">
@@ -313,6 +319,7 @@ export function QualificationsPage() {
                 <EmptyState
                   title={t('emptyQualifications')}
                   description={t('emptyQualificationsText')}
+                  action={addButton}
                 />
               ) : (
                 <>
@@ -353,6 +360,7 @@ export function QualificationsPage() {
                 <EmptyState
                   title={t('emptyAchievements')}
                   description={t('emptyAchievementsText')}
+                  action={addButton}
                 />
               ) : (
                 <SortableList
