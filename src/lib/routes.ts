@@ -19,3 +19,8 @@ export const routes = {
   reports: (courseId: string) => `/courses/${courseId}/reports`,
   settings: '/settings',
 } as const;
+
+/** Lesson and quiz editors fill the screen: the side menu is hidden there. */
+export function isFullScreenPath(pathname: string): boolean {
+  return /^\/courses\/\d+\/(lessons|quizzes)\/[^/]+\/?$/.test(pathname);
+}

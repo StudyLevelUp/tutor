@@ -7,16 +7,15 @@ import { Button } from '@/ui/components/button';
 import { Skeleton } from '@/ui/components/skeleton';
 import { ErrorState } from '@/ui/components/states';
 import { cn } from '@/ui/lib/utils';
-import { ChevronLeft, CircleAlert, Lock, RefreshCcw, Send, Users } from 'lucide-react';
+import { Lock, RefreshCcw, Send, Users } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { createContext, Fragment, use, type ReactNode } from 'react';
-import { CourseThumbnail } from '@/shared/components/course-thumbnail';
 import { subjectName } from '@/shared/lib/format';
 import { NotFoundContent } from '@/components/common/not-found-content';
 import { CourseStatusBadge } from '@/components/courses/status-badge';
 import { editRules, type EditRules } from '@/lib/edit-rules';
 import { PageContainer } from '@/components/shell/page-header';
-import { routes } from '@/lib/routes';
+import { isFullScreenPath, routes } from '@/lib/routes';
 import { useMoney } from '@/lib/use-money';
 
 const CourseContext = createContext<TutorCourseDto | null>(null);
@@ -87,15 +86,15 @@ function CourseNav({ course }: { course: TutorCourseDto }) {
                   ref={active ? scrollIntoTabView : undefined}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    '-mb-px inline-flex min-h-11 items-center gap-1.5 border-b-2 px-3 text-ui whitespace-nowrap transition-colors',
+                    '-mb-px inline-flex min-h-11 items-center gap-1.5 border-b-[3px] px-3 text-sm whitespace-nowrap transition-colors',
                     active
-                      ? 'border-primary font-semibold text-primary'
-                      : 'border-transparent font-medium text-text-muted hover:text-text',
+                      ? 'border-highlight font-semibold text-text'
+                      : 'border-transparent text-text-muted hover:text-text',
                   )}
                 >
                   {t(section.key)}
                   {count > 0 ? (
-                    <span className="rounded-full bg-surface-muted px-1.5 text-xs leading-[1.125rem] font-medium text-text-muted tabular-nums">
+                    <span className="text-xs font-normal text-text-muted tabular-nums">
                       {format.number(count)}
                     </span>
                   ) : null}
@@ -109,14 +108,12 @@ function CourseNav({ course }: { course: TutorCourseDto }) {
   );
 }
 
-/** One notice style: an icon, a short title, the text and (if any) the reviewer's comment. */
+/** A quiet note: an icon, a short title and the text. */
 function Notice({
-  tone,
   icon,
   title,
   children,
 }: {
-  tone: 'primary' | 'warning';
   icon: ReactNode;
   title: string;
   children?: ReactNode;
@@ -124,18 +121,11 @@ function Notice({
   return (
     <div
       role="status"
-      className={cn(
-        'flex gap-3 rounded-card border px-4 py-3.5',
-        tone === 'primary'
-          ? 'border-primary/15 bg-primary-soft [&>svg]:text-primary'
-          : 'border-warning/25 bg-warning-soft/70 [&>svg]:text-warning',
-      )}
+      className="flex gap-3 rounded-card border border-border bg-surface px-4 py-3.5 text-ui md:px-5"
     >
       {icon}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p className={cn('font-semibold', tone === 'primary' ? 'text-primary' : 'text-warning')}>
-          {title}
-        </p>
+        <p className="font-semibold">{title}</p>
         {children}
       </div>
     </div>
@@ -143,17 +133,13 @@ function Notice({
 }
 
 /** Status notes at the top of every course page (T-PUB-02, 03, 05). */
-function StatusNotice({ course }: { course: TutorCourseDto }) {
+export function StatusNotice({ course }: { course: TutorCourseDto }) {
   const t = useTranslations('courseEditor.status');
   const format = useFormatter();
   const iconClass = 'mt-0.5 size-5 shrink-0';
   if (course.status === 'SUBMITTED') {
     return (
-      <Notice
-        tone="primary"
-        icon={<Lock aria-hidden="true" className={iconClass} />}
-        title={t('submittedTitle')}
-      >
+      <Notice icon={<Lock aria-hidden="true" className={iconClass} />} title={t('submittedTitle')}>
         <p>{t('submitted')}</p>
       </Notice>
     );
@@ -162,17 +148,16 @@ function StatusNotice({ course }: { course: TutorCourseDto }) {
     const submission = course.latestSubmission;
     const comment = submission?.reviewerComment;
     return (
-      <Notice
-        tone="warning"
-        icon={<CircleAlert aria-hidden="true" className={iconClass} />}
-        title={t('changesRequested')}
-      >
-        <p>{t('changesRequestedText')}</p>
+      <div role="status" className="overflow-hidden rounded-card border border-border bg-surface">
+        <div className="flex flex-col gap-0.5 bg-highlight px-5 py-4 md:px-6">
+          <p className="text-[1.0625rem] font-semibold">{t('changesRequested')}</p>
+          <p className="text-ui">{t('changesRequestedText')}</p>
+        </div>
         {comment ? (
-          <figure className="mt-2 rounded-control border border-warning/25 bg-surface px-3.5 py-2.5">
-            <blockquote className="whitespace-pre-line">{comment}</blockquote>
+          <figure className="px-5 py-4 md:px-6">
+            <blockquote className="text-ui whitespace-pre-line">{comment}</blockquote>
             {submission.decidedAt ? (
-              <figcaption className="mt-1 text-sm text-text-muted">
+              <figcaption className="mt-1.5 text-sm text-text-muted">
                 {t('reviewer', {
                   date: format.dateTime(new Date(submission.decidedAt), { dateStyle: 'medium' }),
                 })}
@@ -180,14 +165,13 @@ function StatusNotice({ course }: { course: TutorCourseDto }) {
             ) : null}
           </figure>
         ) : null}
-      </Notice>
+      </div>
     );
   }
   if ((course.status === 'PUBLISHED' || course.status === 'UNPUBLISHED') && course.requiresReview) {
     const published = course.status === 'PUBLISHED';
     return (
       <Notice
-        tone="primary"
         icon={<RefreshCcw aria-hidden="true" className={iconClass} />}
         title={t(published ? 'needsReReviewTitle' : 'unpublishedNeedsReviewTitle')}
       >
@@ -224,7 +208,7 @@ function HeaderAction({ course }: { course: TutorCourseDto }) {
   return null;
 }
 
-/** Picture, status, title and one line of facts, with the next step on the right. */
+/** The way back, the title, one line of facts, the status and the next step. */
 function CourseHeader({ course }: { course: TutorCourseDto }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -237,30 +221,21 @@ function CourseHeader({ course }: { course: TutorCourseDto }) {
     course.price > 0 ? money(course.price) : t('courses.list.free'),
   ].filter(Boolean);
   return (
-    <div className="flex flex-col gap-4">
-      <Link
-        href={routes.courses}
-        className="-my-1 inline-flex min-h-9 items-center gap-1 self-start text-text-muted hover:text-text lg:hidden"
-      >
-        <ChevronLeft aria-hidden="true" className="size-4" />
-        {t('courseEditor.header.backToCourses')}
-      </Link>
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-5">
-        <div className="flex min-w-0 flex-1 items-start gap-4 md:items-center">
-          <CourseThumbnail
-            url={course.thumbnailUrl}
-            subject={course.subject}
-            sizes="(min-width: 768px) 112px, 64px"
-            className="w-16 shrink-0 rounded-[0.5rem] md:w-28 md:rounded-control"
-          />
-          <div className="flex min-w-0 flex-col items-start gap-1.5">
-            <CourseStatusBadge status={course.status} />
-            <h1 className="text-xl leading-snug font-semibold tracking-[-0.02em] md:text-[1.625rem]">
-              {course.title}
-            </h1>
-            <p className="text-sm text-text-muted">{facts.join(' · ')}</p>
-          </div>
-        </div>
+    <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+        <Link
+          href={routes.courses}
+          className="inline-flex min-h-8 items-center text-[0.8125rem] text-text-muted underline underline-offset-4 hover:text-text"
+        >
+          {t('courseEditor.header.courses')}
+        </Link>
+        <h1 className="text-[1.375rem] leading-snug break-words md:text-[1.625rem]">
+          {course.title}
+        </h1>
+        <p className="text-sm text-text-muted">{facts.join(', ')}</p>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <CourseStatusBadge status={course.status} />
         <HeaderAction course={course} />
       </div>
     </div>
@@ -271,6 +246,7 @@ function CourseHeader({ course }: { course: TutorCourseDto }) {
 export function CourseFrame({ courseId, children }: { courseId: string; children: ReactNode }) {
   const t = useTranslations('courseEditor');
   const tc = useTranslations('common');
+  const pathname = usePathname();
   const course = useTutorCourse(courseId);
 
   if (!/^\d+$/.test(courseId)) return <NotFoundContent />;
@@ -294,6 +270,11 @@ export function CourseFrame({ courseId, children }: { courseId: string; children
         />
       </PageContainer>
     );
+  }
+
+  // Lesson and quiz editors bring their own top bar.
+  if (isFullScreenPath(pathname)) {
+    return <CourseContext value={course.data}>{children}</CourseContext>;
   }
 
   return (

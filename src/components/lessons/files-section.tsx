@@ -9,7 +9,6 @@ import {
 } from '@/api/lessons';
 import { useRunAction } from '@/lib/use-run-action';
 import { FormField } from '@/shared/components/form-field';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import {
@@ -30,7 +29,7 @@ import { toast } from '@/ui/components/toaster';
 import { FileText, MoreVertical, Pencil, Plus, Trash2, Upload } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { EditorSection } from '@/components/common/section';
 import { SortableList } from '@/components/common/sortable-list';
 import { useEditRules, useEditedCourse } from '@/components/courses/editor/course-frame';
 import { FILE_RULES } from '@/lib/files';
@@ -187,19 +186,19 @@ function FileRow({
   const t = useTranslations('lessonEditor.files');
   const format = useFormatter();
   return (
-    <div className="flex items-center gap-3 rounded-control border border-border bg-surface px-3 py-2">
-      <FileText aria-hidden="true" className="size-6 shrink-0 text-text-muted" />
+    <div className="flex items-center gap-3 rounded-card border border-border bg-surface py-2 pr-2 pl-4">
+      <FileText aria-hidden="true" className="size-5 shrink-0 text-text-muted" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <a
           href={attachment.downloadUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="truncate font-medium text-text underline underline-offset-4 hover:no-underline"
+          className="truncate text-ui font-semibold text-text underline underline-offset-4 hover:no-underline"
         >
           {attachment.displayName}
         </a>
         <div className="flex flex-wrap items-center gap-2 text-sm text-text-muted">
-          <Badge tone="neutral">{t(`kinds.${attachment.kind}`)}</Badge>
+          <span>{t(`kinds.${attachment.kind}`)}</span>
           <span className="truncate">{attachment.fileName}</span>
           <span>
             {attachment.sizeBytes < 1024 * 1024
@@ -341,7 +340,7 @@ export function FilesSection({ lesson }: { lesson: TutorLessonDto }) {
 
   const canAdd = rules.canEdit && files.length < MAX_FILES;
   return (
-    <SectionCard
+    <EditorSection
       id="lesson-files-title"
       title={t('title')}
       description={t('hint')}
@@ -355,7 +354,9 @@ export function FilesSection({ lesson }: { lesson: TutorLessonDto }) {
       }
     >
       {shown.length === 0 ? (
-        <p className="text-text-muted">{t('empty')}</p>
+        <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+          {t('empty')}
+        </p>
       ) : (
         <SortableList
           items={shown}
@@ -439,6 +440,6 @@ export function FilesSection({ lesson }: { lesson: TutorLessonDto }) {
         loading={busy}
         onConfirm={() => void remove()}
       />
-    </SectionCard>
+    </EditorSection>
   );
 }

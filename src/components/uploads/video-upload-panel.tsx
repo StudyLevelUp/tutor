@@ -4,7 +4,6 @@ import { ApiError } from '@/api/core';
 import { queryKeys } from '@/api/query-keys';
 import { useVideosApi, type VideoStatusDto } from '@/api/videos';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
-import { Badge } from '@/ui/components/badge';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
 import { ProgressBar } from '@/ui/components/progress-bar';
@@ -12,19 +11,10 @@ import { Spinner } from '@/ui/components/spinner';
 import { toast } from '@/ui/components/toaster';
 import { cn } from '@/ui/lib/utils';
 import { useQuery } from '@tanstack/react-query';
-import {
-  CircleAlert,
-  CircleCheck,
-  Film,
-  Pause,
-  Play,
-  RotateCcw,
-  Trash2,
-  Upload,
-  X,
-} from 'lucide-react';
+import { CircleAlert, Film, Pause, Play, RotateCcw, Trash2, Upload, X } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { StatusDot } from '@/components/common/section';
 import { FILE_RULES } from '@/lib/files';
 import { useFileCheck } from '@/lib/use-file-message';
 import { useVideoUpload } from './use-video-upload';
@@ -108,6 +98,7 @@ export function VideoUploadPanel({
   onRemove,
   onSettled,
   preview,
+  highlight = false,
 }: {
   video: VideoStatusDto | null;
   /** Remembers an interrupted upload for this slot. */
@@ -121,6 +112,8 @@ export function VideoUploadPanel({
   onSettled: (video: VideoStatusDto) => void;
   /** Shown instead of the thumbnail once the video is ready, e.g. a player. */
   preview?: ReactNode;
+  /** Adding this video is the next thing to do on the page. */
+  highlight?: boolean;
 }) {
   const t = useTranslations('upload.video');
   const tc = useTranslations('common');
@@ -177,13 +170,13 @@ export function VideoUploadPanel({
         : null,
     ].filter(Boolean);
     return (
-      <div className="flex flex-col gap-3 rounded-control border border-border p-4">
+      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
         <div className="flex items-center gap-3">
           <Film aria-hidden="true" className="size-6 shrink-0 text-primary" />
           <p className="min-w-0 flex-1 truncate font-medium">{upload.fileName}</p>
-          <Badge tone={failed ? 'danger' : paused ? 'warning' : 'primary'}>
+          <StatusDot tone={failed ? 'danger' : paused ? 'warning' : 'ink'}>
             {t(`phase.${upload.phase}`)}
-          </Badge>
+          </StatusDot>
         </div>
         <ProgressBar value={progress?.percent ?? 0} label={t('progressLabel')} />
         <p className="text-sm text-text-muted" aria-live="polite">
@@ -234,7 +227,7 @@ export function VideoUploadPanel({
     const ready = current.status === 'READY';
     const failed = current.status === 'FAILED';
     return (
-      <div className="flex flex-col gap-3 rounded-control border border-border p-4">
+      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
         {ready && preview ? preview : null}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div
@@ -254,10 +247,9 @@ export function VideoUploadPanel({
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone={ready ? 'success' : failed ? 'danger' : 'primary'}>
-                {ready ? <CircleCheck aria-hidden="true" className="size-4" /> : null}
+              <StatusDot tone={ready ? 'success' : failed ? 'danger' : 'ink'}>
                 {t(`status.${current.status}`)}
-              </Badge>
+              </StatusDot>
               {ready && current.durationSeconds ? (
                 <span className="text-sm text-text-muted">
                   <Duration seconds={current.durationSeconds} />
@@ -350,22 +342,30 @@ export function VideoUploadPanel({
           if (!disabled) pick(event.dataTransfer.files[0]);
         }}
         className={cn(
-          'flex flex-col items-center gap-3 rounded-control border-2 border-dashed px-4 py-8 text-center transition-colors',
-          dragging ? 'border-primary bg-primary-soft/40' : 'border-border',
+          'flex flex-col items-center gap-3 rounded-card border border-dashed bg-surface px-4 py-10 text-center transition-colors',
+          dragging ? 'border-primary bg-primary-soft' : 'border-text-muted/60',
           disabled && 'opacity-60',
         )}
       >
-        <Upload aria-hidden="true" className="size-8 text-text-muted" />
-        <p className="font-medium">{t('dropHere')}</p>
+        <span
+          aria-hidden="true"
+          className={cn(
+            'flex size-12 items-center justify-center rounded-full',
+            highlight ? 'bg-highlight' : 'bg-surface-muted',
+          )}
+        >
+          <Upload className="size-5" />
+        </span>
+        <p className="text-[1.0625rem] font-semibold">{t('dropHere')}</p>
         <Button
           type="button"
-          variant="outline"
+          variant={highlight ? 'primary' : 'outline'}
           disabled={disabled}
           onClick={() => input.current?.click()}
         >
           {t('choose')}
         </Button>
-        <p className="text-sm text-text-muted">{t('hint')}</p>
+        <p className="max-w-md text-sm text-text-muted">{t('hint')}</p>
       </div>
       {chooser}
     </div>

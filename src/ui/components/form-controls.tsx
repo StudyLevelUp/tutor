@@ -1,5 +1,5 @@
 import { Label as LabelPrimitive } from 'radix-ui';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../lib/utils';
 
 const controlBase =
@@ -7,13 +7,7 @@ const controlBase =
 
 /** Text input. 16px text, so iOS Safari does not zoom in on focus. */
 export function Input({ className, type = 'text', ...props }: ComponentProps<'input'>) {
-  return (
-    <input
-      type={type}
-      className={cn(controlBase, 'min-h-11 py-2', className)}
-      {...props}
-    />
-  );
+  return <input type={type} className={cn(controlBase, 'min-h-11 py-2', className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
@@ -66,5 +60,28 @@ export function Checkbox({ className, ...props }: Omit<ComponentProps<'input'>, 
       className={cn('size-5 shrink-0 cursor-pointer rounded accent-primary', className)}
       {...props}
     />
+  );
+}
+
+/** One choice of a radio group: a black dot, the label and a short hint. */
+export function RadioOption({
+  label,
+  hint,
+  className,
+  ...props
+}: Omit<ComponentProps<'input'>, 'type'> & { label: ReactNode; hint?: ReactNode }) {
+  return (
+    <label
+      className={cn(
+        'flex cursor-pointer items-start gap-3 text-ui has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70',
+        className,
+      )}
+    >
+      <input type="radio" className="ui-radio mt-[0.1875rem]" {...props} />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="font-medium">{label}</span>
+        {hint ? <span className="text-sm text-text-muted">{hint}</span> : null}
+      </span>
+    </label>
   );
 }

@@ -8,8 +8,8 @@ import { FormAlert } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { Button } from '@/ui/components/button';
 import { ConfirmDialog } from '@/ui/components/confirm-dialog';
+import { RadioOption } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
-import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { FileText, Trash2, Upload } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -22,7 +22,7 @@ import {
   PPQ_MODES,
   type CourseValues,
 } from '@/components/courses/course-form';
-import { SectionCard } from '@/components/common/section-card';
+import { FormSection, SaveBar } from '@/components/common/section';
 import { BasicsFields, DetailsFields } from '@/components/courses/course-fields';
 import { LessonPlayer } from '@/components/lessons/lesson-player';
 import { ImageUploadField } from '@/components/uploads/image-upload-field';
@@ -187,16 +187,24 @@ function DetailsForm({ course }: { course: TutorCourseDto }) {
   });
 
   return (
-    <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-6">
+    <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-7">
       <FormAlert message={formError} />
-      <SectionCard id="basics-title" title={t('sections.basics')}>
-        <BasicsFields form={form} disabled={locked} savedSubject={course.subject} />
-      </SectionCard>
-      <SectionCard id="details-title" title={t('sections.details')}>
-        <DetailsFields form={form} disabled={locked} />
-      </SectionCard>
+      <FormSection
+        id="basics-title"
+        title={t('sections.basics')}
+        description={t('sections.basicsHint')}
+      >
+        <BasicsFields form={form} disabled={locked} savedSubject={course.subject} withAudience />
+      </FormSection>
+      <FormSection
+        id="details-title"
+        title={t('sections.details')}
+        description={t('sections.detailsHint')}
+      >
+        <DetailsFields form={form} disabled={locked} withAudience={false} />
+      </FormSection>
 
-      <SectionCard id="media-title" title={t('sections.media')} description={t('mediaHint')}>
+      <FormSection id="media-title" title={t('sections.media')} description={t('mediaHint')}>
         <div className="flex flex-col gap-2">
           <p className="font-medium">{t('thumbnail')}</p>
           <ImageUploadField
@@ -277,33 +285,20 @@ function DetailsForm({ course }: { course: TutorCourseDto }) {
             }}
           />
         </div>
-      </SectionCard>
+      </FormSection>
 
-      <SectionCard id="ppq-title" title={t('ppq.title')} description={t('ppq.hint')}>
+      <FormSection id="ppq-title" title={t('ppq.title')} description={t('ppq.hint')}>
         <fieldset className="flex flex-col gap-2" disabled={locked}>
           <legend className="sr-only">{t('ppq.mode')}</legend>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="flex flex-col gap-4">
             {PPQ_MODES.map((mode) => (
-              <label
+              <RadioOption
                 key={mode}
-                className={cn(
-                  'flex cursor-pointer flex-col gap-1 rounded-control border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
-                  ppqMode === mode
-                    ? 'border-primary bg-primary-soft/60'
-                    : 'border-border hover:bg-surface-muted',
-                )}
-              >
-                <span className="flex items-center gap-2 font-medium">
-                  <input
-                    type="radio"
-                    value={mode}
-                    className="size-4 accent-primary"
-                    {...form.register('ppqDisplayMode')}
-                  />
-                  {t(`ppq.modes.${mode}`)}
-                </span>
-                <span className="text-sm text-text-muted">{t(`ppq.modeHints.${mode}`)}</span>
-              </label>
+                value={mode}
+                label={t(`ppq.modes.${mode}`)}
+                hint={t(`ppq.modeHints.${mode}`)}
+                {...form.register('ppqDisplayMode')}
+              />
             ))}
           </div>
         </fieldset>
@@ -312,17 +307,14 @@ function DetailsForm({ course }: { course: TutorCourseDto }) {
             <QuestionDocument course={course} disabled={locked} />
           </div>
         ) : null}
-      </SectionCard>
+      </FormSection>
 
       {locked ? null : (
-        <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur md:mx-0 md:rounded-card md:border">
+        <SaveBar status={isDirty ? t('unsaved') : t('allSaved')}>
           <Button type="submit" loading={isSubmitting} disabled={!isDirty}>
             {t('save')}
           </Button>
-          <p role="status" className="text-sm text-text-muted">
-            {isDirty ? t('unsaved') : t('allSaved')}
-          </p>
-        </div>
+        </SaveBar>
       )}
     </form>
   );

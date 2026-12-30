@@ -785,7 +785,8 @@
       "coursesTotal": "{count, plural, one {# course in total} other {# courses in total}}",
       "enrolmentsNote": "All courses, all time",
       "completionsNote": "{share} of enrolments",
-      "ratingNote": "{count, plural, one {From # review} other {From # reviews}}"
+      "ratingNote": "{count, plural, one {From # review} other {From # reviews}}",
+      "title": "Courses and students"
     },
     "attention": {
       "title": "Needs your attention",
@@ -1128,7 +1129,10 @@
       "search": "Search your courses",
       "searchLabel": "Search courses by title",
       "noMatch": "No courses match “{query}”.",
-      "pendingReview": "Changes waiting for review"
+      "pendingReview": "Changes waiting for review",
+      "needsChanges": "{title} needs changes",
+      "needsChangesText": "Our team left a comment. Make the changes and submit the course again.",
+      "makeChanges": "Make changes"
     }
   },
   "courseEditor": {
@@ -1160,8 +1164,10 @@
     },
     "sections": {
       "basics": "Basics",
-      "details": "Details",
-      "media": "Thumbnail and preview video"
+      "details": "Description",
+      "media": "Thumbnail and preview video",
+      "basicsHint": "Shown on the course card and in search.",
+      "detailsHint": "What the course covers and what students gain."
     },
     "mediaHint": "These are the first things students see. Both are needed to publish.",
     "thumbnail": "Thumbnail",
@@ -1205,10 +1211,10 @@
     "unsaved": "You have unsaved changes.",
     "allSaved": "All changes saved.",
     "header": {
-      "backToCourses": "Courses",
       "submit": "Submit for review",
       "submitAgain": "Submit again",
-      "students": "Students"
+      "students": "Students",
+      "courses": "Courses"
     }
   },
   "settings": {
@@ -1319,7 +1325,6 @@
     "metaTitle": "Edit lesson",
     "loadError": "We couldn't load this lesson.",
     "back": "Back to curriculum",
-    "place": "Unit {number}: {unit} › {subunit}",
     "jumpLabel": "Lesson sections",
     "jump": {
       "details": "Details",
@@ -1333,7 +1338,6 @@
       "loadError": "We couldn't load the video."
     },
     "details": {
-      "title": "Details",
       "lessonTitle": "Lesson title",
       "description": "Description",
       "descriptionHint": "What this lesson covers. {count} / {max}",
@@ -1351,7 +1355,7 @@
       "freePreviewHint": "Anyone can watch this lesson before enrolling. Choose one of your best lessons.",
       "ppqMode": "Past-paper questions display",
       "ppqModeHint": "How students see this lesson's past-paper questions.",
-      "ppqInherit": "Same as the course ({mode})",
+      "ppqInherit": "Same as the course",
       "save": "Save changes",
       "saved": "Lesson saved.",
       "unsaved": "You have unsaved changes.",
@@ -1472,6 +1476,20 @@
       "updated": "File saved.",
       "replaced": "File replaced.",
       "deleted": "File deleted."
+    },
+    "previous": "Previous lesson: {title}",
+    "next": "Next lesson: {title}",
+    "unit": "Unit {number}. {unit}",
+    "position": "Lesson {number} of {total}, in {subunit}",
+    "settings": "Lesson settings",
+    "checklist": {
+      "title": "Before it is ready",
+      "details": "Title and description",
+      "video": "Upload the video",
+      "chapters": "Mark the chapters",
+      "ppq": "Add a past-paper question",
+      "files": "Add notes or files",
+      "done": "done"
     }
   },
   "quizzes": {
@@ -2442,5 +2460,11 @@
       "free": "Free",
       "current": "Current"
     }
+  },
+  "focusFrame": {
+    "leaveTitle": "Leave without saving?",
+    "leaveText": "Your changes on this page will be lost.",
+    "leave": "Leave",
+    "stay": "Stay here"
   }
 }

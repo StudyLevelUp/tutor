@@ -26,7 +26,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Info, Link2, MoreVertical, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { EditorSection } from '@/components/common/section';
 import { useEditRules } from '@/components/courses/editor/course-frame';
 import { SyllabusTag } from '@/components/curriculum/syllabus-select';
 import { formatClock } from '@/lib/clock';
@@ -52,11 +52,11 @@ function QuestionCard({
   const t = useTranslations('lessonEditor.ppq');
   const name = t('questionName', { year: question.paperYear, number: question.questionNumber });
   return (
-    <article className="flex gap-3 rounded-control border border-border bg-surface p-3">
+    <article className="flex gap-3 rounded-card border border-border bg-surface py-3 pr-2 pl-4">
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <h4 className="font-semibold">{name}</h4>
+        <h3 className="text-ui font-semibold">{name}</h3>
         {question.questionText ? (
-          <p className="line-clamp-3 whitespace-pre-line text-text-muted">
+          <p className="line-clamp-3 text-sm whitespace-pre-line text-text-muted">
             {question.questionText}
           </p>
         ) : null}
@@ -178,7 +178,7 @@ export function PpqSection({
   const canAdd = rules.canEdit && count < MAX_QUESTIONS;
 
   return (
-    <SectionCard
+    <EditorSection
       id="lesson-ppq-title"
       title={t('title')}
       description={t('hint')}
@@ -209,7 +209,7 @@ export function PpqSection({
         />
       ) : (
         <>
-          <p className="flex gap-2 rounded-control bg-surface-muted px-4 py-3 text-sm">
+          <p className="flex gap-2 text-sm text-text-muted">
             <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-text-muted" />
             <span>
               {t('modeNote', { mode: tm(questions.data.displayMode) })}{' '}
@@ -217,7 +217,9 @@ export function PpqSection({
             </span>
           </p>
           {questions.data.questions.length === 0 ? (
-            <p className="text-text-muted">{t('empty')}</p>
+            <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
+              {t('empty')}
+            </p>
           ) : (
             <SortableList
               items={questions.data.questions}
@@ -271,6 +273,6 @@ export function PpqSection({
         loading={busy}
         onConfirm={() => void remove()}
       />
-    </SectionCard>
+    </EditorSection>
   );
 }

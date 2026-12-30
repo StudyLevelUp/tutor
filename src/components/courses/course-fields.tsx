@@ -6,7 +6,7 @@ import { subjectName } from '@/shared/lib/format';
 import { Button } from '@/ui/components/button';
 import { Input, Label, Select, Textarea } from '@/ui/components/form-controls';
 import { cn } from '@/ui/lib/utils';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useFieldArray, useWatch, type UseFormReturn } from 'react-hook-form';
 import { COURSE_LIMITS, MEDIUMS, STREAMS, type CourseValues } from './course-form';
@@ -25,11 +25,14 @@ export function BasicsFields({
   form,
   disabled = false,
   savedSubject,
+  withAudience = false,
 }: {
   form: UseFormReturn<CourseValues>;
   disabled?: boolean;
   /** The course's subject, shown until the list loads so the select keeps its value. */
   savedSubject?: SubjectDto;
+  /** Also stream, exam year and language (the editor shows them here). */
+  withAudience?: boolean;
 }) {
   const t = useTranslations('courses.form');
   const locale = useLocale();
@@ -48,18 +51,21 @@ export function BasicsFields({
           />
         )}
       </FormField>
-      <FormField id="subjectId" label={t('subject')} error={errors.subjectId?.message}>
-        {(field) => (
-          <Select {...field} {...form.register('subjectId')} disabled={disabled}>
-            <option value="">{t('subjectPlaceholder')}</option>
-            {(subjects.data ?? (savedSubject ? [savedSubject] : [])).map((subject) => (
-              <option key={subject.id} value={subject.id}>
-                {subjectName(subject, locale)}
-              </option>
-            ))}
-          </Select>
-        )}
-      </FormField>
+      <div className={cn('grid gap-4', withAudience && 'sm:grid-cols-2')}>
+        <FormField id="subjectId" label={t('subject')} error={errors.subjectId?.message}>
+          {(field) => (
+            <Select {...field} {...form.register('subjectId')} disabled={disabled}>
+              <option value="">{t('subjectPlaceholder')}</option>
+              {(subjects.data ?? (savedSubject ? [savedSubject] : [])).map((subject) => (
+                <option key={subject.id} value={subject.id}>
+                  {subjectName(subject, locale)}
+                </option>
+              ))}
+            </Select>
+          )}
+        </FormField>
+        {withAudience ? <AudienceFields form={form} disabled={disabled} /> : null}
+      </div>
       <FormField
         id="shortDescription"
         label={t('shortDescription')}
@@ -82,17 +88,73 @@ export function BasicsFields({
   );
 }
 
-/** Step 2: full description, learning outcomes, audience and language. */
-export function DetailsFields({
+/** Who the course is for: stream, exam year and language. */
+function AudienceFields({
   form,
-  disabled = false,
+  disabled,
 }: {
   form: UseFormReturn<CourseValues>;
-  disabled?: boolean;
+  disabled: boolean;
 }) {
   const t = useTranslations('courses.form');
   const ts = useTranslations('stream');
   const tm = useTranslations('medium');
+  const { errors } = form.formState;
+  return (
+    <>
+      <FormField id="targetStream" label={t('stream')}>
+        {(field) => (
+          <Select {...field} {...form.register('targetStream')} disabled={disabled}>
+            {STREAMS.map((stream) => (
+              <option key={stream} value={stream}>
+                {ts(stream)}
+              </option>
+            ))}
+          </Select>
+        )}
+      </FormField>
+      <FormField
+        id="targetExamYear"
+        label={t('examYear')}
+        hint={t('examYearHint')}
+        error={errors.targetExamYear?.message}
+      >
+        {(field) => (
+          <Input
+            {...field}
+            {...form.register('targetExamYear')}
+            inputMode="numeric"
+            maxLength={4}
+            disabled={disabled}
+          />
+        )}
+      </FormField>
+      <FormField id="medium" label={t('medium')}>
+        {(field) => (
+          <Select {...field} {...form.register('medium')} disabled={disabled}>
+            {MEDIUMS.map((medium) => (
+              <option key={medium} value={medium}>
+                {tm(medium)}
+              </option>
+            ))}
+          </Select>
+        )}
+      </FormField>
+    </>
+  );
+}
+
+/** Step 2: full description, learning outcomes, audience and language. */
+export function DetailsFields({
+  form,
+  disabled = false,
+  withAudience = true,
+}: {
+  form: UseFormReturn<CourseValues>;
+  disabled?: boolean;
+  withAudience?: boolean;
+}) {
+  const t = useTranslations('courses.form');
   const { errors } = form.formState;
   const outcomes = useFieldArray({ control: form.control, name: 'learningOutcomes' });
   const full = useWatch({ control: form.control, name: 'fullDescription' });
@@ -126,7 +188,6 @@ export function DetailsFields({
             const error = errors.learningOutcomes?.[index]?.value?.message;
             return (
               <li key={outcome.id} className="flex items-start gap-2">
-                <span className="mt-3 w-6 shrink-0 text-right text-text-muted">{index + 1}.</span>
                 <div className="flex flex-1 flex-col gap-1">
                   <Input
                     aria-label={t('outcomeLabel', { number: index + 1 })}
@@ -145,7 +206,7 @@ export function DetailsFields({
                     outcomes.remove(index);
                   }}
                 >
-                  <Trash2 aria-hidden="true" className="size-5" />
+                  <X aria-hidden="true" className="size-4" />
                 </Button>
               </li>
             );
@@ -155,7 +216,6 @@ export function DetailsFields({
           <Button
             type="button"
             variant="outline"
-            size="sm"
             className="self-start"
             onClick={() => {
               outcomes.append({ value: '' });
@@ -167,51 +227,16 @@ export function DetailsFields({
         ) : null}
       </fieldset>
 
-      <div className="flex flex-col gap-3">
-        <Label asChild>
-          <span>{t('audience')}</span>
-        </Label>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <FormField id="targetStream" label={t('stream')}>
-            {(field) => (
-              <Select {...field} {...form.register('targetStream')} disabled={disabled}>
-                {STREAMS.map((stream) => (
-                  <option key={stream} value={stream}>
-                    {ts(stream)}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </FormField>
-          <FormField
-            id="targetExamYear"
-            label={t('examYear')}
-            hint={t('examYearHint')}
-            error={errors.targetExamYear?.message}
-          >
-            {(field) => (
-              <Input
-                {...field}
-                {...form.register('targetExamYear')}
-                inputMode="numeric"
-                maxLength={4}
-                disabled={disabled}
-              />
-            )}
-          </FormField>
-          <FormField id="medium" label={t('medium')}>
-            {(field) => (
-              <Select {...field} {...form.register('medium')} disabled={disabled}>
-                {MEDIUMS.map((medium) => (
-                  <option key={medium} value={medium}>
-                    {tm(medium)}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </FormField>
+      {withAudience ? (
+        <div className="flex flex-col gap-3">
+          <Label asChild>
+            <span>{t('audience')}</span>
+          </Label>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <AudienceFields form={form} disabled={disabled} />
+          </div>
         </div>
-      </div>
+      ) : null}
     </>
   );
 }

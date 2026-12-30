@@ -38,7 +38,7 @@ import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { useSignOut } from '@/components/auth/use-sign-out';
 import { LanguageRow } from '@/components/language-switcher';
-import { routes } from '@/lib/routes';
+import { isFullScreenPath, routes } from '@/lib/routes';
 import { Breadcrumbs } from './breadcrumbs';
 
 interface NavItem {
@@ -110,10 +110,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                       : 'text-text-muted hover:bg-surface-muted hover:text-text',
                   )}
                 >
-                  <Icon
-                    aria-hidden="true"
-                    className="size-[1.125rem]"
-                  />
+                  <Icon aria-hidden="true" className="size-[1.125rem]" />
                   <span className="flex-1">{t(`nav.${item.label}`)}</span>
                   {item.label === 'courses' && courseCount ? (
                     <span className="text-xs font-normal tabular-nums">{courseCount}</span>
@@ -176,7 +173,7 @@ function AccountMenu({
       {variant === 'sidebar' ? (
         <DropdownMenuTrigger
           aria-label={tn('account')}
-          className="flex w-full items-center mt-2 gap-3 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+          className="mt-2 flex w-full items-center gap-3 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
         >
           <TutorAvatar name={name} photoUrl={photo} size="xs" />
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -261,6 +258,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  if (isFullScreenPath(pathname)) {
+    return (
+      <>
+        <PendingApprovalBanner />
+        <main id="main" tabIndex={-1} className="focus:outline-none">
+          {children}
+        </main>
+      </>
+    );
+  }
+
   return (
     <div className="flex min-h-dvh">
       <a
@@ -288,8 +296,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header
           className={cn(
             'sticky top-0 z-30 flex min-h-14 items-center gap-2 border-b border-border bg-surface px-2 md:px-8 lg:static lg:mx-auto lg:mt-6 lg:min-h-0 lg:w-full lg:max-w-[71rem] lg:border-0 lg:bg-transparent',
-            // Desktop: only pages inside another page say where they are.
-            pathname.split('/').filter(Boolean).length < 2 && 'lg:hidden',
+            // Desktop: only pages inside another page say where they are; a course has its own way back.
+            (pathname.split('/').filter(Boolean).length < 2 || /^\/courses\/\d/.test(pathname)) &&
+              'lg:hidden',
           )}
         >
           <Button

@@ -45,7 +45,11 @@ function Stepper({ step }: { step: number }) {
             <span
               className={cn(
                 'inline-flex size-9 shrink-0 items-center justify-center rounded-full font-semibold',
-                done || current ? 'bg-primary text-on-primary' : 'bg-surface-muted text-text-muted',
+                current
+                  ? 'bg-highlight text-text'
+                  : done
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-muted text-text-muted',
               )}
             >
               {done ? <Check aria-hidden="true" className="size-5" /> : index + 1}
@@ -136,7 +140,7 @@ export function CreateCourse() {
             void onSubmit(event);
           }
         }}
-        className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-soft"
+        className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 md:p-6"
       >
         <h2 ref={headingRef} tabIndex={-1} className="text-lg font-semibold focus:outline-none">
           {t(`steps.${STEPS[step] ?? 'basics'}`)}

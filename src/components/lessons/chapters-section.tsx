@@ -18,7 +18,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Clock, Link2, Pencil, Play, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState, type RefObject } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { EditorSection } from '@/components/common/section';
 import { useEditRules } from '@/components/courses/editor/course-frame';
 import { SyllabusSubunitSelect, SyllabusTag } from '@/components/curriculum/syllabus-select';
 import { formatClock, parseClock } from '@/lib/clock';
@@ -125,7 +125,7 @@ function ChapterForm({
               placeholder="0:00"
               aria-invalid={errors.time ? true : undefined}
               aria-describedby={errors.time ? `${id}-time-error` : undefined}
-              className="min-w-0 flex-1 tabular-nums"
+              className="min-w-0 flex-1 font-mono"
               onChange={(event) => {
                 setTime(event.target.value);
               }}
@@ -297,7 +297,7 @@ function ChapterEditor({
   return (
     <div className="flex flex-col gap-4">
       {rules.canEdit && !full ? (
-        <div className="rounded-control border border-dashed border-border p-4">
+        <div className="rounded-card border border-border bg-surface p-4 md:p-5">
           <ChapterForm
             initial={null}
             durationSeconds={durationSeconds}
@@ -316,10 +316,10 @@ function ChapterEditor({
       ) : (
         <ol
           aria-label={t('listLabel')}
-          className="flex flex-col divide-y divide-border rounded-control border border-border"
+          className="flex flex-col divide-y divide-border rounded-card border border-border bg-surface"
         >
           {list.map((chapter) => (
-            <li key={chapter.id} className="px-3 py-2">
+            <li key={chapter.id} className="px-3 py-1.5 md:px-4">
               {editingId === chapter.id ? (
                 <ChapterForm
                   initial={chapter}
@@ -337,7 +337,7 @@ function ChapterEditor({
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <button
                     type="button"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 font-medium text-primary tabular-nums hover:bg-primary-soft focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 font-mono text-sm hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     aria-label={t('playFrom', { time: formatClock(chapter.startSeconds) })}
                     onClick={() => {
                       seek(chapter.startSeconds);
@@ -346,7 +346,7 @@ function ChapterEditor({
                     <Play aria-hidden="true" className="size-4" />
                     {formatClock(chapter.startSeconds)}
                   </button>
-                  <span className="min-w-0 flex-1 font-medium">{chapter.title}</span>
+                  <span className="min-w-0 flex-1 text-ui font-medium">{chapter.title}</span>
                   <span className="flex flex-wrap items-center gap-1.5">
                     {chapter.syllabusSubunit ? (
                       <SyllabusTag label={chapter.syllabusSubunit} />
@@ -418,7 +418,7 @@ export function ChaptersSection({
   const video = lesson.video;
   const ready = video?.status === 'READY' && video.durationSeconds !== null;
   return (
-    <SectionCard id="lesson-chapters-title" title={t('title')} description={t('hint')}>
+    <EditorSection id="lesson-chapters-title" title={t('title')} description={t('hint')}>
       {ready ? (
         <ChapterEditor
           videoId={video.id}
@@ -427,10 +427,10 @@ export function ChaptersSection({
           videoRef={videoRef}
         />
       ) : (
-        <p className="rounded-control bg-surface-muted px-4 py-3 text-text-muted">
+        <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
           {video ? t('needReady') : t('needVideo')}
         </p>
       )}
-    </SectionCard>
+    </EditorSection>
   );
 }

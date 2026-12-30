@@ -11,11 +11,13 @@ import { Button } from '@/ui/components/button';
 import { RatingStars } from '@/ui/components/rating';
 import { Skeleton } from '@/ui/components/skeleton';
 import { ErrorState } from '@/ui/components/states';
+import { cn } from '@/ui/lib/utils';
 import { useQueries } from '@tanstack/react-query';
-import { CircleAlert, CircleCheck, Plus, Star } from 'lucide-react';
+import { Check, CircleCheck, Pencil, Plus, Star } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { useEarnings } from '@/api/pricing';
+import { Section, StatBox, StatBoxes } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { routes } from '@/lib/routes';
 import { IncomeByCourseCard, IncomeCard, TopCoursesCard } from './earnings';
@@ -24,21 +26,6 @@ import { OnboardingChecklist } from './onboarding-checklist';
 /** A course published this recently counts as news on the dashboard. */
 const NEWLY_PUBLISHED_DAYS = 14;
 const RECENT_REVIEWS = 3;
-
-/** One cell of the stat strip: label, value, and a short line of context. */
-function Stat({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1 px-5 py-4">
-      <dt className="text-[0.8125rem] text-text-muted">{label}</dt>
-      <dd className="flex flex-col gap-1">
-        <span className="text-2xl leading-tight font-semibold tracking-tight" data-numeric>
-          {value}
-        </span>
-        {note ? <span className="text-xs text-text-muted">{note}</span> : null}
-      </dd>
-    </div>
-  );
-}
 
 function Stats() {
   const t = useTranslations('dashboard.stats');
@@ -62,14 +49,18 @@ function Stats() {
         ratingCount;
 
   return (
-    <dl className="grid grid-cols-2 overflow-hidden rounded-card border border-border bg-surface xl:grid-cols-4 [&>*]:border-border xl:[&>*:not(:last-child)]:border-r max-xl:[&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r">
-      <Stat
+    <StatBoxes>
+      <StatBox
         label={t('published')}
         value={format.number(published)}
         note={t('coursesTotal', { count: courses.data.length })}
       />
-      <Stat label={t('enrolments')} value={format.number(enrolments)} note={t('enrolmentsNote')} />
-      <Stat
+      <StatBox
+        label={t('enrolments')}
+        value={format.number(enrolments)}
+        note={t('enrolmentsNote')}
+      />
+      <StatBox
         label={t('completions')}
         value={format.number(completions)}
         note={
@@ -83,7 +74,7 @@ function Stats() {
             : undefined
         }
       />
-      <Stat
+      <StatBox
         label={t('rating')}
         value={
           average === null ? (
@@ -97,35 +88,42 @@ function Stats() {
         }
         note={ratingCount > 0 ? t('ratingNote', { count: ratingCount }) : undefined}
       />
-    </dl>
+    </StatBoxes>
   );
 }
 
-/** A white card with a heading, used for every dashboard section. */
-function Card({
-  id,
+/** One thing to look at: icon, what happened, and the button that opens it. */
+function AttentionRow({
+  icon,
   title,
+  highlighted = false,
   action,
   children,
 }: {
-  id: string;
+  icon: ReactNode;
   title: string;
-  action?: ReactNode;
-  children: ReactNode;
+  highlighted?: boolean;
+  action: ReactNode;
+  children?: ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5"
-    >
-      <div className="flex items-center justify-between gap-3">
-        <h2 id={id} className="font-semibold">
-          {title}
-        </h2>
-        {action}
+    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface px-4 py-4 sm:flex-row sm:items-center md:px-5">
+      <div className="flex min-w-0 flex-1 items-center gap-4">
+        <span
+          className={cn(
+            'flex size-10 shrink-0 items-center justify-center rounded-full',
+            highlighted ? 'bg-highlight' : 'bg-surface-muted',
+          )}
+        >
+          {icon}
+        </span>
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <p className="text-ui font-semibold break-words">{title}</p>
+          <div className="text-sm text-text-muted">{children}</div>
+        </div>
       </div>
-      {children}
-    </section>
+      {action}
+    </li>
   );
 }
 
@@ -152,7 +150,7 @@ function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
 
   if (changes.length === 0 && fresh.length === 0) {
     return (
-      <p className="flex items-center gap-3 text-sm">
+      <p className="flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-4 text-sm md:px-5">
         <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-success" />
         <span className="flex flex-col">
           <span className="font-semibold">{t('allClear')}</span>
@@ -163,57 +161,45 @@ function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-border">
+    <ul className="flex flex-col gap-3">
       {changes.map((course, index) => {
         const comment = details[index]?.data?.latestSubmission?.reviewerComment;
         return (
-          <li key={course.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-            <CircleAlert
-              aria-hidden="true"
-              className="mt-0.5 size-[1.125rem] shrink-0 text-warning"
-            />
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <p className="text-sm font-semibold">{t('changesRequestedShort')}</p>
-              <p className="truncate text-xs text-text-muted">{course.title}</p>
-              {comment ? (
-                <p className="mt-1 line-clamp-3 border-l-2 border-warning/50 pl-2 text-xs whitespace-pre-line text-text">
-                  {comment}
-                </p>
-              ) : details[index]?.isPending ? (
-                <Skeleton className="mt-1 h-4 w-2/3" />
-              ) : null}
-            </div>
-            <Link
-              href={routes.course(course.id)}
-              className="shrink-0 text-sm font-semibold text-text underline underline-offset-4 hover:no-underline"
-            >
-              {t('fix')}
-            </Link>
-          </li>
+          <AttentionRow
+            key={course.id}
+            icon={<Pencil aria-hidden="true" className="size-4" />}
+            // One yellow mark per page: the first course to fix.
+            highlighted={index === 0}
+            title={`${t('changesRequestedShort')}: ${course.title}`}
+            action={
+              <Button asChild variant={index === 0 ? 'primary' : 'outline'} fullWidth="mobile">
+                <Link href={routes.course(course.id)}>{t('fix')}</Link>
+              </Button>
+            }
+          >
+            {comment ? (
+              <span className="line-clamp-3 whitespace-pre-line">{comment}</span>
+            ) : details[index]?.isPending ? (
+              <Skeleton className="h-4 w-2/3" />
+            ) : null}
+          </AttentionRow>
         );
       })}
       {fresh.map((course) => (
-        <li key={course.id} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
-          <CircleCheck
-            aria-hidden="true"
-            className="mt-0.5 size-[1.125rem] shrink-0 text-success"
-          />
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <p className="text-sm font-semibold">{t('publishedShort')}</p>
-            <p className="truncate text-xs text-text-muted">
-              {course.title}
-              {course.publishedAt
-                ? ` · ${format.relativeTime(new Date(course.publishedAt), new Date())}`
-                : null}
-            </p>
-          </div>
-          <Link
-            href={routes.course(course.id)}
-            className="shrink-0 text-sm font-semibold text-text underline underline-offset-4 hover:no-underline"
-          >
-            {t('open')}
-          </Link>
-        </li>
+        <AttentionRow
+          key={course.id}
+          icon={<Check aria-hidden="true" className="size-4" />}
+          title={`${t('publishedShort')}: ${course.title}`}
+          action={
+            <Button asChild variant="outline" fullWidth="mobile">
+              <Link href={routes.course(course.id)}>{t('open')}</Link>
+            </Button>
+          }
+        >
+          {course.publishedAt
+            ? format.relativeTime(new Date(course.publishedAt), new Date())
+            : null}
+        </AttentionRow>
       ))}
     </ul>
   );
@@ -234,7 +220,11 @@ function RecentReviews({ courses }: { courses: TutorCourseSummaryDto[] }) {
   });
 
   if (rated.length === 0) {
-    return <p className="text-sm text-text-muted">{t('empty')}</p>;
+    return (
+      <p className="rounded-card border border-border bg-surface p-5 text-sm text-text-muted">
+        {t('empty')}
+      </p>
+    );
   }
   if (results.some((result) => result.isPending)) {
     return <Skeleton className="h-32 rounded-control" />;
@@ -250,9 +240,9 @@ function RecentReviews({ courses }: { courses: TutorCourseSummaryDto[] }) {
     .slice(0, RECENT_REVIEWS);
 
   return (
-    <ul className="flex flex-col divide-y divide-border">
+    <ul className="flex flex-col divide-y divide-border rounded-card border border-border bg-surface px-5">
       {reviews.map((review) => (
-        <li key={review.id} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+        <li key={review.id} className="flex flex-col gap-1 py-4">
           <div className="flex items-center gap-2">
             <RatingStars
               value={review.rating}
@@ -301,17 +291,17 @@ export function Dashboard() {
     </Button>
   );
   const attention = (
-    <Card id="attention-title" title={t('attention.title')}>
+    <Section id="attention-title" title={t('attention.title')}>
       {courses.data ? (
         <NeedsAttention courses={courses.data} />
       ) : (
         <Skeleton className="h-20 rounded-control" />
       )}
-    </Card>
+    </Section>
   );
 
   return (
-    <PageContainer className="max-w-[74rem] gap-5">
+    <PageContainer>
       <PageHeader
         title={name ? t(`greeting.${greeting}`, { name }) : t('title')}
         description={t('subtitle')}
@@ -332,24 +322,21 @@ export function Dashboard() {
       ) : (
         <>
           <OnboardingChecklist />
-          <Stats />
-          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_21.5rem]">
-            {/* Phones: one column, with what needs attention first. */}
-            <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
-              <IncomeCard earnings={earnings} onYearChange={setYear} />
-              {earnings.data ? <IncomeByCourseCard data={earnings.data} /> : null}
-            </div>
-            <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
-              <div className="min-w-0 max-lg:-order-1">{attention}</div>
-              {earnings.data ? <TopCoursesCard data={earnings.data} /> : null}
-              <Card id="reviews-title" title={t('reviews.title')}>
-                {courses.data ? (
-                  <RecentReviews courses={courses.data} />
-                ) : (
-                  <Skeleton className="h-32 rounded-control" />
-                )}
-              </Card>
-            </div>
+          {attention}
+          <IncomeCard earnings={earnings} onYearChange={setYear} />
+          {earnings.data ? <IncomeByCourseCard data={earnings.data} /> : null}
+          <Section id="stats-title" title={t('stats.title')}>
+            <Stats />
+          </Section>
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+            {earnings.data ? <TopCoursesCard data={earnings.data} /> : null}
+            <Section id="reviews-title" title={t('reviews.title')}>
+              {courses.data ? (
+                <RecentReviews courses={courses.data} />
+              ) : (
+                <Skeleton className="h-32 rounded-card" />
+              )}
+            </Section>
           </div>
         </>
       )}

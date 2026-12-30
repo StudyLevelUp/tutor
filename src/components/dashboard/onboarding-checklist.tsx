@@ -45,7 +45,7 @@ export function OnboardingChecklist({
       <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center md:px-6">
         <span
           aria-hidden="true"
-          className="flex size-11 shrink-0 items-center justify-center rounded-control bg-primary-soft text-primary"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-highlight"
         >
           <BookOpen className="size-5" />
         </span>
@@ -61,9 +61,7 @@ export function OnboardingChecklist({
       </div>
       <div className="border-t border-border bg-surface-muted/60 px-5 py-4 md:px-6">
         <div className="flex items-baseline justify-between gap-3">
-          <p className="text-xs font-semibold tracking-[0.08em] text-text-muted uppercase">
-            {t('title')}
-          </p>
+          <p className="text-sm font-semibold">{t('title')}</p>
           <p className="text-xs text-text-muted">
             {t('progress', { done: doneCount, total: steps.length })}
           </p>

@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { ActionBanner, TABLE_HEAD } from '@/components/common/section';
 import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { COURSE_STATUSES, type CourseStatus } from '@/lib/course-status';
 import { routes } from '@/lib/routes';
@@ -162,9 +163,7 @@ function CoursePrice({ price }: { price: number }) {
   const t = useTranslations('courses.list');
   const money = useMoney();
   return (
-    <span className="font-medium whitespace-nowrap text-text tabular-nums">
-      {price > 0 ? money(price) : t('free')}
-    </span>
+    <span className="whitespace-nowrap tabular-nums">{price > 0 ? money(price) : t('free')}</span>
   );
 }
 
@@ -236,6 +235,10 @@ export function CourseList() {
   );
 
   const all = courses.data ?? [];
+  /** The longest-waiting course the team sent back: the next thing to do. */
+  const toFix = all
+    .filter((course) => course.status === 'CHANGES_REQUESTED')
+    .sort((a, b) => a.updatedAt.localeCompare(b.updatedAt))[0];
   const counts = new Map<CourseStatus, number>();
   for (const course of all) counts.set(course.status, (counts.get(course.status) ?? 0) + 1);
   const needle = query.trim().toLocaleLowerCase(locale);
@@ -264,13 +267,20 @@ export function CourseList() {
         <EmptyState title={t('emptyTitle')} description={t('emptyText')} action={newButton} />
       ) : (
         <>
-          <div className="flex flex-col-reverse gap-3 md:flex-row md:items-center md:justify-between">
+          {toFix ? (
+            <ActionBanner
+              title={t('needsChanges', { title: toFix.title })}
+              text={t('needsChangesText')}
+              action={
+                <Button asChild fullWidth="mobile">
+                  <Link href={routes.course(toFix.id)}>{t('makeChanges')}</Link>
+                </Button>
+              }
+            />
+          ) : null}
+          <div className="flex flex-col-reverse gap-3">
             <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-              <div
-                role="group"
-                aria-label={t('filterLabel')}
-                className="flex w-max gap-0.5 rounded-control bg-surface-muted p-[3px]"
-              >
+              <div role="group" aria-label={t('filterLabel')} className="flex w-max gap-1">
                 {(['ALL', ...COURSE_STATUSES] as const).map((status) => {
                   const count = status === 'ALL' ? all.length : (counts.get(status) ?? 0);
                   if (status !== 'ALL' && count === 0) return null;
@@ -284,14 +294,14 @@ export function CourseList() {
                         setFilter(status);
                       }}
                       className={cn(
-                        'inline-flex min-h-9 items-center gap-1.5 rounded-[0.5rem] px-3 text-sm whitespace-nowrap transition-colors',
+                        'inline-flex min-h-11 items-center gap-1.5 rounded-control border px-3 text-sm whitespace-nowrap transition-colors',
                         on
-                          ? 'bg-surface font-semibold text-text shadow-soft'
-                          : 'font-medium text-text-muted hover:text-text',
+                          ? 'border-text bg-surface font-semibold text-text'
+                          : 'border-transparent text-text hover:bg-surface-muted',
                       )}
                     >
                       {status === 'ALL' ? t('all') : tStatus(status)}
-                      <span className="text-xs font-medium text-text-muted tabular-nums">
+                      <span className="text-sm font-normal text-text-muted tabular-nums">
                         {count}
                       </span>
                     </button>
@@ -299,7 +309,7 @@ export function CourseList() {
                 })}
               </div>
             </div>
-            <div className="relative md:w-64">
+            <div className="relative md:w-96">
               <Search
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-muted"
@@ -327,21 +337,21 @@ export function CourseList() {
               <div className="hidden overflow-x-auto rounded-card border border-border bg-surface md:block">
                 <table className="w-full text-left">
                   <caption className="sr-only">{t('title')}</caption>
-                  <thead className="border-b border-border bg-surface-muted/50 text-xs text-text-muted">
+                  <thead className={TABLE_HEAD}>
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-medium">
+                      <th scope="col" className="px-4 py-3">
                         {t('colCourse')}
                       </th>
-                      <th scope="col" className="px-4 py-3 font-medium">
+                      <th scope="col" className="px-4 py-3">
                         {t('colStatus')}
                       </th>
-                      <th scope="col" className="px-4 py-3 text-right font-medium">
+                      <th scope="col" className="px-4 py-3 text-right">
                         {t('colEnrolments')}
                       </th>
-                      <th scope="col" className="px-4 py-3 font-medium">
+                      <th scope="col" className="px-4 py-3">
                         {t('colRating')}
                       </th>
-                      <th scope="col" className="px-4 py-3 font-medium">
+                      <th scope="col" className="px-4 py-3">
                         {t('colUpdated')}
                       </th>
                       <th scope="col" className="w-14 px-2 py-3">
@@ -358,12 +368,12 @@ export function CourseList() {
                               url={course.thumbnailUrl}
                               subject={course.subject}
                               sizes="80px"
-                              className="w-20 shrink-0 rounded-control"
+                              className="w-16 shrink-0 rounded-chip"
                             />
                             <div className="flex min-w-0 flex-col gap-0.5">
                               <Link
                                 href={routes.course(course.id)}
-                                className="line-clamp-2 font-semibold underline-offset-4 hover:underline"
+                                className="line-clamp-2 text-ui font-semibold underline-offset-4 hover:underline"
                               >
                                 {course.title}
                               </Link>
@@ -379,7 +389,7 @@ export function CourseList() {
                           <CourseStatusBadge status={course.status} />
                           <PendingReview course={course} />
                         </td>
-                        <td className="px-4 py-3 text-right tabular-nums">
+                        <td className="px-4 py-3 text-right text-sm tabular-nums">
                           {format.number(course.enrolmentCount)}
                         </td>
                         <td className="px-4 py-3 text-sm">

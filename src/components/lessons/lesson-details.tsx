@@ -9,15 +9,13 @@ import {
 } from '@/api/lessons';
 import { FormAlert, FormField } from '@/shared/components/form-field';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
-import { Button } from '@/ui/components/button';
-import { Checkbox, Input, Select, Textarea } from '@/ui/components/form-controls';
+import { Checkbox, Input, RadioOption, Textarea } from '@/ui/components/form-controls';
 import { toast } from '@/ui/components/toaster';
-import { cn } from '@/ui/lib/utils';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
-import { SectionCard } from '@/components/common/section-card';
+import { AsideGroup } from '@/components/common/focus-frame';
 import { useEditRules, useEditedCourse } from '@/components/courses/editor/course-frame';
 import { PPQ_MODES } from '@/components/courses/course-form';
 import { useLeaveWarning } from '@/lib/use-leave-warning';
@@ -44,15 +42,16 @@ function valuesOf(lesson: TutorLessonDto): {
   };
 }
 
-/** Lesson details (T-STR-03, 06, 07, T-PPQ-01): title, description, visibility, free preview, display mode. */
-export function LessonDetails({ lesson }: { lesson: TutorLessonDto }) {
+type Values = ReturnType<typeof valuesOf>;
+/** The save button sits in the top bar, outside the form element. */
+export const LESSON_FORM_ID = 'lesson-form';
+
+/** The lesson's own fields: title, description, visibility, free preview, display mode. */
+export function useLessonForm(lesson: TutorLessonDto) {
   const t = useTranslations('lessonEditor.details');
-  const tm = useTranslations('courseEditor.ppq.modes');
   const ta = useTranslations('auth');
-  const tc = useTranslations('common');
   const lessonsApi = useLessonsApi();
   const course = useEditedCourse();
-  const rules = useEditRules();
   const storeLesson = useStoreLesson(course.id);
   const errorMessage = useErrorMessage();
   const [formError, setFormError] = useState<string | null>(null);
@@ -67,11 +66,13 @@ export function LessonDetails({ lesson }: { lesson: TutorLessonDto }) {
     isFreePreview: z.boolean(),
     ppqDisplayMode: z.enum([INHERIT, ...PPQ_MODES]),
   });
-  type Values = z.infer<typeof schema>;
-  const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: valuesOf(lesson) });
-  const { errors, isSubmitting, isDirty, dirtyFields } = form.formState;
-  const visibility = useWatch({ control: form.control, name: 'visibility' });
-  const description = useWatch({ control: form.control, name: 'description' });
+  const form = useForm<Values>({
+    resolver: zodResolver(schema),
+    values: valuesOf(lesson),
+    // A background refresh must not undo what the tutor is typing.
+    resetOptions: { keepDirtyValues: true },
+  });
+  const { isSubmitting, isDirty, dirtyFields } = form.formState;
   useLeaveWarning(isDirty);
 
   const onSubmit = form.handleSubmit(async (values) => {
@@ -91,114 +92,115 @@ export function LessonDetails({ lesson }: { lesson: TutorLessonDto }) {
     };
     try {
       const next = await lessonsApi.update(lesson.id, body);
-      storeLesson(next);
       form.reset(valuesOf(next));
+      storeLesson(next);
       toast.success(t('saved'));
     } catch (error) {
       setFormError(errorMessage(error));
     }
   });
 
-  const textLocked = !rules.canEdit;
-  const structureLocked = !rules.canRestructure;
+  return { form, formError, onSubmit, isSubmitting, isDirty };
+}
 
+type LessonForm = ReturnType<typeof useLessonForm>;
+
+/** Title and description, at the top of the content (T-STR-03). */
+export function LessonText({ form, formError, onSubmit }: LessonForm) {
+  const t = useTranslations('lessonEditor.details');
+  const tc = useTranslations('common');
+  const rules = useEditRules();
+  const { errors } = form.formState;
+  const description = useWatch({ control: form.control, name: 'description' });
   return (
-    <SectionCard id="lesson-details-title" title={t('title')}>
-      <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4">
-        <FormAlert message={formError} />
-        <FormField id="lesson-title" label={t('lessonTitle')} error={errors.title?.message}>
-          {(field) => (
-            <Input
-              {...field}
-              {...form.register('title')}
-              maxLength={MAX_TITLE}
-              disabled={textLocked}
-            />
-          )}
-        </FormField>
-        <FormField
-          id="lesson-description"
-          label={t('description')}
-          optional={tc('optional')}
-          hint={t('descriptionHint', { count: description.length, max: MAX_DESCRIPTION })}
-          error={errors.description?.message}
-        >
-          {(field) => (
-            <Textarea {...field} {...form.register('description')} rows={4} disabled={textLocked} />
-          )}
-        </FormField>
-
-        <fieldset className="flex flex-col gap-2" disabled={structureLocked}>
-          <legend className="mb-1 font-medium">{t('visibility')}</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {(['DRAFT', 'READY'] as const).map((option) => (
-              <label
-                key={option}
-                className={cn(
-                  'flex cursor-pointer flex-col gap-1 rounded-control border p-4 transition-colors has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring',
-                  visibility === option
-                    ? 'border-primary bg-primary-soft/60'
-                    : 'border-border hover:bg-surface-muted',
-                )}
-              >
-                <span className="flex items-center gap-2 font-medium">
-                  <input
-                    type="radio"
-                    value={option}
-                    className="size-4 accent-primary"
-                    {...form.register('visibility')}
-                  />
-                  {t(`visibilityOptions.${option}`)}
-                </span>
-                <span className="text-sm text-text-muted">{t(`visibilityHints.${option}`)}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <label className="flex items-start gap-3 has-[:disabled]:opacity-70">
-          <Checkbox
-            {...form.register('isFreePreview')}
-            disabled={structureLocked}
-            className="mt-0.5"
+    <form
+      id={LESSON_FORM_ID}
+      noValidate
+      onSubmit={(event) => void onSubmit(event)}
+      className="flex flex-col gap-4"
+    >
+      <FormAlert message={formError} />
+      <FormField id="lesson-title" label={t('lessonTitle')} error={errors.title?.message}>
+        {(field) => (
+          <Input
+            {...field}
+            {...form.register('title')}
+            maxLength={MAX_TITLE}
+            disabled={!rules.canEdit}
+            className="min-h-14 text-xl font-semibold tracking-[-0.02em] md:text-2xl"
           />
-          <span className="flex flex-col gap-0.5">
-            <span className="font-medium">{t('freePreview')}</span>
-            <span className="text-sm text-text-muted">{t('freePreviewHint')}</span>
-          </span>
-        </label>
-
-        <FormField
-          id="lesson-ppq-mode"
-          label={t('ppqMode')}
-          hint={t('ppqModeHint')}
-          className="sm:max-w-md"
-        >
-          {(field) => (
-            <Select {...field} {...form.register('ppqDisplayMode')} disabled={structureLocked}>
-              <option value={INHERIT}>
-                {t('ppqInherit', { mode: tm(course.ppqDisplayMode) })}
-              </option>
-              {PPQ_MODES.map((mode) => (
-                <option key={mode} value={mode}>
-                  {tm(mode)}
-                </option>
-              ))}
-            </Select>
-          )}
-        </FormField>
-
-        {textLocked ? null : (
-          <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-            <Button type="submit" loading={isSubmitting} disabled={!isDirty}>
-              {t('save')}
-            </Button>
-            <p role="status" className="text-sm text-text-muted">
-              {isDirty ? t('unsaved') : t('allSaved')}
-            </p>
-          </div>
         )}
-      </form>
-    </SectionCard>
+      </FormField>
+      <FormField
+        id="lesson-description"
+        label={t('description')}
+        optional={tc('optional')}
+        hint={t('descriptionHint', { count: description.length, max: MAX_DESCRIPTION })}
+        error={errors.description?.message}
+      >
+        {(field) => (
+          <Textarea
+            {...field}
+            {...form.register('description')}
+            rows={4}
+            disabled={!rules.canEdit}
+          />
+        )}
+      </FormField>
+    </form>
+  );
+}
+
+/** Visibility, free preview and question display, in the left column (T-STR-06, 07, T-PPQ-01). */
+export function LessonSettings({ form }: LessonForm) {
+  const t = useTranslations('lessonEditor.details');
+  const tm = useTranslations('courseEditor.ppq.modes');
+  const th = useTranslations('courseEditor.ppq.modeHints');
+  const course = useEditedCourse();
+  const rules = useEditRules();
+  const locked = !rules.canRestructure;
+  return (
+    <>
+      <AsideGroup title={t('visibility')}>
+        <fieldset className="flex flex-col gap-3" disabled={locked}>
+          <legend className="sr-only">{t('visibility')}</legend>
+          {(['DRAFT', 'READY'] as const).map((option) => (
+            <RadioOption
+              key={option}
+              value={option}
+              label={t(`visibilityOptions.${option}`)}
+              hint={t(`visibilityHints.${option}`)}
+              {...form.register('visibility')}
+            />
+          ))}
+        </fieldset>
+      </AsideGroup>
+      <AsideGroup title={t('freePreview')}>
+        <label className="flex cursor-pointer items-start gap-3 text-sm has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-70">
+          <Checkbox {...form.register('isFreePreview')} disabled={locked} />
+          <span>{t('freePreviewHint')}</span>
+        </label>
+      </AsideGroup>
+      <AsideGroup title={t('ppqMode')}>
+        <fieldset className="flex flex-col gap-3" disabled={locked}>
+          <legend className="sr-only">{t('ppqModeHint')}</legend>
+          <RadioOption
+            value={INHERIT}
+            label={t('ppqInherit')}
+            hint={tm(course.ppqDisplayMode)}
+            {...form.register('ppqDisplayMode')}
+          />
+          {PPQ_MODES.map((mode) => (
+            <RadioOption
+              key={mode}
+              value={mode}
+              label={tm(mode)}
+              hint={th(mode)}
+              {...form.register('ppqDisplayMode')}
+            />
+          ))}
+        </fieldset>
+      </AsideGroup>
+    </>
   );
 }

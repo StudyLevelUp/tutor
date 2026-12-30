@@ -7,7 +7,7 @@ import { toast } from '@/ui/components/toaster';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
-import { SectionCard } from '@/components/common/section-card';
+import { EditorSection } from '@/components/common/section';
 import { useEditRules, useEditedCourse } from '@/components/courses/editor/course-frame';
 import { VideoUploadPanel } from '@/components/uploads/video-upload-panel';
 import { LessonPlayer } from './lesson-player';
@@ -37,7 +37,7 @@ export function LessonVideo({
   };
 
   return (
-    <SectionCard
+    <EditorSection
       id="lesson-video-title"
       title={t('title')}
       description={rules.canRestructure ? t('hint') : t('lockedHint')}
@@ -46,6 +46,7 @@ export function LessonVideo({
         video={lesson.video}
         storageKey={`lesson-video:${lesson.id}`}
         disabled={!rules.canRestructure}
+        highlight={rules.canRestructure}
         preview={
           lesson.video ? <LessonPlayer videoId={lesson.video.id} videoRef={videoRef} /> : undefined
         }
@@ -67,6 +68,6 @@ export function LessonVideo({
           void refresh();
         }}
       />
-    </SectionCard>
+    </EditorSection>
   );
 }
