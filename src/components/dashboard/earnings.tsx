@@ -454,7 +454,8 @@ export function IncomeCard({
       title={t('title')}
       description={t('subtitle')}
       actions={
-        earnings.data ? (
+        // One year only: nothing to choose, and the headings below name the year.
+        earnings.data && earnings.data.availableYears.length > 1 ? (
           <div className="shrink-0">
             <Label htmlFor="earnings-year" className="sr-only">
               {t('year')}
