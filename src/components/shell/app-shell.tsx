@@ -104,7 +104,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative flex min-h-11 items-center gap-3 px-3 transition-colors md:text-sm',
+                    'relative flex min-h-11 items-center gap-3 overflow-hidden rounded-inner px-3 transition-colors md:text-sm',
                     active
                       ? 'bg-surface-muted font-semibold text-text'
                       : 'text-text-muted hover:bg-surface-muted hover:text-text',
@@ -165,7 +165,7 @@ function AccountMenu({
           {variant === 'sidebar' ? (
             <DropdownMenuTrigger
               aria-label={tn('account')}
-              className="flex min-h-12 w-full items-center gap-2.5 px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+              className="flex min-h-12 w-full items-center gap-2.5 rounded-inner px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
             >
               <TutorAvatar name={name} photoUrl={photo} size="xs" />
               {/* The short name students see; the full name and email are in the menu. */}
