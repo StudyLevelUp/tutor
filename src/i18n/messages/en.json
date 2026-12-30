@@ -826,7 +826,6 @@
         "title": "Income by month, {year}",
         "subtitle": "{total} in total · amounts in LKR",
         "tooltip": "{month}: {income} · {sales, plural, one {# sale} other {# sales}}",
-        "empty": "No income in {year} yet.",
         "showTable": "Show as a table",
         "month": "Month",
         "sales": "Sold",

@@ -827,7 +827,6 @@
         "title": "{year} මාසික ආදායම",
         "subtitle": "මුළු {total} · මුදල් රුපියල් වලින්",
         "tooltip": "{month}: {income} · විකුණුම් {sales}",
-        "empty": "{year} වසරේ තවම ආදායමක් නැහැ.",
         "showTable": "වගුවක් ලෙස පෙන්වන්න",
         "month": "මාසය",
         "sales": "විකුණුම්",

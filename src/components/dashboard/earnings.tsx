@@ -121,101 +121,92 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
         </span>
       </figcaption>
 
-      {latest === null ? (
-        <p className="rounded-control bg-background px-4 py-3 text-sm text-text-muted">
-          {t('empty', { year: data.year })}
-        </p>
-      ) : (
-        <div aria-hidden="true" className="flex gap-2">
-          {/* y axis (amounts in LKR) */}
-          <div className="relative h-44 w-10 shrink-0 text-right text-xs text-text-muted tabular-nums">
+      <div aria-hidden="true" className="flex gap-2">
+        {/* y axis (amounts in LKR) */}
+        <div className="relative h-44 w-10 shrink-0 text-right text-xs text-text-muted tabular-nums">
+          {ticks.map((tick) => (
+            <span
+              key={tick}
+              className="absolute right-0"
+              style={{ bottom: `${String((tick / top) * 100)}%`, transform: 'translateY(50%)' }}
+            >
+              {format.number(tick, { notation: 'compact', maximumFractionDigits: 1 })}
+            </span>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="relative h-44">
             {ticks.map((tick) => (
               <span
                 key={tick}
-                className="absolute right-0"
-                style={{ bottom: `${String((tick / top) * 100)}%`, transform: 'translateY(50%)' }}
+                className={cn(
+                  'absolute inset-x-0 border-t',
+                  tick === 0 ? 'border-text-muted/50' : 'border-border/70',
+                )}
+                style={{ bottom: `${String((tick / top) * 100)}%` }}
+              />
+            ))}
+            <div className="absolute inset-0 flex items-end gap-[2px]">
+              {data.monthly.map((month, index) => (
+                <div
+                  key={month.month}
+                  className="relative flex h-full flex-1 items-end"
+                  onPointerEnter={() => {
+                    setActive(index);
+                  }}
+                  onPointerLeave={() => {
+                    setActive(null);
+                  }}
+                >
+                  <span
+                    className={cn(
+                      'mx-auto block w-3/5 max-w-7 rounded-t-inner transition-opacity',
+                      month.month === latest
+                        ? 'border border-b-0 border-text bg-highlight'
+                        : 'bg-chart',
+                      active !== null && active !== index && 'opacity-50',
+                    )}
+                    style={{
+                      height: month.income ? `${String((month.income / top) * 100)}%` : '0',
+                    }}
+                  />
+                  {active === index ? (
+                    <span
+                      className={cn(
+                        'pointer-events-none absolute bottom-full z-10 mb-1 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface',
+                        // keep the first and last months' tooltips inside the card
+                        index < 2 ? 'left-0' : index > 9 ? 'right-0' : 'left-1/2 -translate-x-1/2',
+                      )}
+                    >
+                      {t('tooltip', {
+                        month: monthName(month.month, 'long'),
+                        income: money(month.income),
+                        sales: month.sales,
+                      })}
+                    </span>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* x axis: every month on wider screens, every other month on phones */}
+          <div className="flex gap-[2px] text-center text-xs text-text-muted">
+            {data.monthly.map((month, index) => (
+              <span
+                key={month.month}
+                className={cn(
+                  'flex min-w-0 flex-1 justify-center whitespace-nowrap',
+                  index % 2 === 1 && 'max-sm:invisible',
+                  month.month === latest && 'font-semibold text-text',
+                )}
               >
-                {format.number(tick, { notation: 'compact', maximumFractionDigits: 1 })}
+                {monthName(month.month, 'short')}
               </span>
             ))}
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div className="relative h-44">
-              {ticks.map((tick) => (
-                <span
-                  key={tick}
-                  className={cn(
-                    'absolute inset-x-0 border-t',
-                    tick === 0 ? 'border-text-muted/50' : 'border-border/70',
-                  )}
-                  style={{ bottom: `${String((tick / top) * 100)}%` }}
-                />
-              ))}
-              <div className="absolute inset-0 flex items-end gap-[2px]">
-                {data.monthly.map((month, index) => (
-                  <div
-                    key={month.month}
-                    className="relative flex h-full flex-1 items-end"
-                    onPointerEnter={() => {
-                      setActive(index);
-                    }}
-                    onPointerLeave={() => {
-                      setActive(null);
-                    }}
-                  >
-                    <span
-                      className={cn(
-                        'mx-auto block w-3/5 max-w-7 rounded-t-inner transition-opacity',
-                        month.month === latest
-                          ? 'border border-b-0 border-text bg-highlight'
-                          : 'bg-chart',
-                        active !== null && active !== index && 'opacity-50',
-                      )}
-                      style={{
-                        height: month.income ? `${String((month.income / top) * 100)}%` : '0',
-                      }}
-                    />
-                    {active === index ? (
-                      <span
-                        className={cn(
-                          'pointer-events-none absolute bottom-full z-10 mb-1 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface',
-                          // keep the first and last months' tooltips inside the card
-                          index < 2
-                            ? 'left-0'
-                            : index > 9
-                              ? 'right-0'
-                              : 'left-1/2 -translate-x-1/2',
-                        )}
-                      >
-                        {t('tooltip', {
-                          month: monthName(month.month, 'long'),
-                          income: money(month.income),
-                          sales: month.sales,
-                        })}
-                      </span>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* x axis: every month on wider screens, every other month on phones */}
-            <div className="flex gap-[2px] text-center text-xs text-text-muted">
-              {data.monthly.map((month, index) => (
-                <span
-                  key={month.month}
-                  className={cn(
-                    'flex min-w-0 flex-1 justify-center whitespace-nowrap',
-                    index % 2 === 1 && 'max-sm:invisible',
-                    month.month === latest && 'font-semibold text-text',
-                  )}
-                >
-                  {monthName(month.month, 'short')}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
-      )}
+      </div>
+
       <details className="border-t border-border pt-3 text-sm">
         <summary className="cursor-pointer font-medium text-text underline underline-offset-4 hover:no-underline">
           {t('showTable')}
