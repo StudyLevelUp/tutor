@@ -35,9 +35,9 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useSignOut } from '@/components/auth/use-sign-out';
-import { LanguageRow } from '@/components/language-switcher';
+import { LanguageMenuItem } from '@/components/language-switcher';
 import { isFullScreenPath, routes } from '@/lib/routes';
 import { Breadcrumbs } from './breadcrumbs';
 
@@ -76,10 +76,6 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
     </Link>
   );
 }
-
-/** Links at the foot of the side menu. */
-const FOOT_ROW =
-  'flex min-h-11 w-full items-center gap-3 rounded-control px-3 text-left text-base text-text-muted transition-colors hover:bg-surface-muted hover:text-text md:text-sm';
 
 /** Rows of the account menu: the same text, icons and height as the side menu. */
 const MENU_ROW =
@@ -131,30 +127,16 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           })}
         </ul>
       </nav>
-      <div className="flex flex-col gap-0.5">
-        <Link href={routes.profilePreview} onClick={onNavigate} className={FOOT_ROW}>
-          <ExternalLink aria-hidden="true" className="size-[1.125rem]" />
-          {t('publicProfile')}
-        </Link>
-        <FeedbackDialog
-          trigger={(open) => (
-            <button type="button" onClick={open} className={FOOT_ROW}>
-              <MessageSquare aria-hidden="true" className="size-[1.125rem]" />
-              {t('feedback')}
-            </button>
-          )}
-        />
-        <LanguageRow />
-        <div className="mt-2 border-t border-border pt-2">
-          <AccountMenu variant="sidebar" onNavigate={onNavigate} />
-        </div>
+      <div className="border-t border-border pt-2">
+        <AccountMenu variant="sidebar" onNavigate={onNavigate} />
       </div>
     </div>
   );
 }
 
 /**
- * The account menu: Profile, public profile, Settings, Log out. In the side
+ * The account menu: only what the side menu does not have (public profile,
+ * feedback, language, log out). In the side
  * menu it opens from the name row; on phones from the avatar in the top bar.
  */
 function AccountMenu({
@@ -168,73 +150,83 @@ function AccountMenu({
   const tn = useTranslations('nav');
   const { user } = useAuth();
   const signOut = useSignOut();
+  // The dialog opens once the menu has closed and handed focus back; both at once fight over it.
+  const wantsFeedback = useRef(false);
   // The profile query is the one the photo upload updates, so a new photo shows here at once.
   const profile = useTutorProfile();
   const name = displayName(user);
   const contact = user?.email ?? user?.phone ?? null;
   const photo = profile.data?.photoUrl ?? null;
-  const go = () => onNavigate?.();
   return (
-    <DropdownMenu>
-      {variant === 'sidebar' ? (
-        <DropdownMenuTrigger
-          aria-label={tn('account')}
-          className="flex min-h-12 w-full items-center gap-2.5 rounded-control px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
-        >
-          <TutorAvatar name={name} photoUrl={photo} size="xs" />
-          {/* The short name students see; the full name and email are in the menu. */}
-          <span className="min-w-0 flex-1 truncate text-base font-medium md:text-sm">
-            {profile.data?.displayName ?? name}
-          </span>
-          <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-text-muted" />
-        </DropdownMenuTrigger>
-      ) : (
-        <DropdownMenuTrigger
-          aria-label={tn('account')}
-          className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-border-strong"
-        >
-          <TutorAvatar name={name} photoUrl={photo} size="xs" />
-        </DropdownMenuTrigger>
+    <FeedbackDialog
+      trigger={(openFeedback) => (
+        <DropdownMenu>
+          {variant === 'sidebar' ? (
+            <DropdownMenuTrigger
+              aria-label={tn('account')}
+              className="flex min-h-12 w-full items-center gap-2.5 rounded-control px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+            >
+              <TutorAvatar name={name} photoUrl={photo} size="xs" />
+              {/* The short name students see; the full name and email are in the menu. */}
+              <span className="min-w-0 flex-1 truncate text-base font-medium md:text-sm">
+                {profile.data?.displayName ?? name}
+              </span>
+              <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-text-muted" />
+            </DropdownMenuTrigger>
+          ) : (
+            <DropdownMenuTrigger
+              aria-label={tn('account')}
+              className="inline-flex shrink-0 rounded-full ring-offset-2 transition-shadow hover:ring-2 hover:ring-border-strong"
+            >
+              <TutorAvatar name={name} photoUrl={photo} size="xs" />
+            </DropdownMenuTrigger>
+          )}
+          <DropdownMenuContent
+            side={variant === 'sidebar' ? 'top' : 'bottom'}
+            align={variant === 'sidebar' ? 'start' : 'end'}
+            onCloseAutoFocus={() => {
+              if (!wantsFeedback.current) return;
+              wantsFeedback.current = false;
+              openFeedback();
+            }}
+            className={cn(
+              'p-1.5 shadow-none',
+              // As wide as the row it opens from, so it reads as part of the side menu.
+              variant === 'sidebar' ? 'w-(--radix-dropdown-menu-trigger-width)' : 'w-64',
+            )}
+          >
+            <DropdownMenuLabel className="flex flex-col gap-0.5 px-2.5 py-2 font-normal">
+              <span className="text-sm font-semibold break-words text-text">{name}</span>
+              {contact ? (
+                <span className="text-xs break-all text-text-muted">{contact}</span>
+              ) : null}
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild className={MENU_ROW}>
+              <Link href={routes.profilePreview} onClick={() => onNavigate?.()}>
+                <ExternalLink aria-hidden="true" />
+                {t('publicProfile')}
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className={MENU_ROW}
+              onSelect={() => {
+                wantsFeedback.current = true;
+              }}
+            >
+              <MessageSquare aria-hidden="true" />
+              {t('feedback')}
+            </DropdownMenuItem>
+            <LanguageMenuItem className={MENU_ROW} />
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className={MENU_ROW} onSelect={() => void signOut()}>
+              <LogOut aria-hidden="true" />
+              {tn('logOut')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       )}
-      <DropdownMenuContent
-        side={variant === 'sidebar' ? 'top' : 'bottom'}
-        align={variant === 'sidebar' ? 'start' : 'end'}
-        className={cn(
-          'p-1.5 shadow-none',
-          // As wide as the row it opens from, so it reads as part of the side menu.
-          variant === 'sidebar' ? 'w-(--radix-dropdown-menu-trigger-width)' : 'w-64',
-        )}
-      >
-        <DropdownMenuLabel className="flex flex-col gap-0.5 px-2.5 py-2 font-normal">
-          <span className="text-sm font-semibold break-words text-text">{name}</span>
-          {contact ? <span className="text-xs break-all text-text-muted">{contact}</span> : null}
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild className={MENU_ROW}>
-          <Link href={routes.profile} onClick={go}>
-            <UserRound aria-hidden="true" />
-            {t('nav.profile')}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={MENU_ROW}>
-          <Link href={routes.profilePreview} onClick={go}>
-            <ExternalLink aria-hidden="true" />
-            {t('publicProfile')}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={MENU_ROW}>
-          <Link href={routes.settings} onClick={go}>
-            <Settings aria-hidden="true" />
-            {t('nav.settings')}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className={MENU_ROW} onSelect={() => void signOut()}>
-          <LogOut aria-hidden="true" />
-          {tn('logOut')}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    />
   );
 }
 
