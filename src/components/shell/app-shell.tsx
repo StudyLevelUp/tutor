@@ -141,7 +141,9 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           )}
         />
         <LanguageRow />
-        <AccountMenu variant="sidebar" onNavigate={onNavigate} />
+        <div className="mt-2 border-t border-border pt-2">
+          <AccountMenu variant="sidebar" onNavigate={onNavigate} />
+        </div>
       </div>
     </div>
   );
@@ -149,7 +151,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
 /**
  * The account menu: Profile, public profile, Settings, Log out. In the side
- * menu it opens from the name card; on phones from the avatar in the top bar.
+ * menu it opens from the name row; on phones from the avatar in the top bar.
  */
 function AccountMenu({
   variant,
@@ -173,12 +175,12 @@ function AccountMenu({
       {variant === 'sidebar' ? (
         <DropdownMenuTrigger
           aria-label={tn('account')}
-          className="mt-2 flex w-full items-center gap-3 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+          className="flex min-h-12 w-full items-center gap-2.5 rounded-control px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
         >
           <TutorAvatar name={name} photoUrl={photo} size="xs" />
-          <span className="flex min-w-0 flex-1 flex-col leading-tight">
-            <span className="truncate text-sm font-semibold">{name}</span>
-            {contact ? <span className="truncate text-xs text-text-muted">{contact}</span> : null}
+          {/* The short name students see; the full name and email are in the menu. */}
+          <span className="min-w-0 flex-1 truncate text-base font-medium md:text-sm">
+            {profile.data?.displayName ?? name}
           </span>
           <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-text-muted" />
         </DropdownMenuTrigger>
@@ -193,13 +195,13 @@ function AccountMenu({
       <DropdownMenuContent
         side={variant === 'sidebar' ? 'top' : 'bottom'}
         align={variant === 'sidebar' ? 'start' : 'end'}
-        className="w-60 p-1.5"
+        className="w-64 p-1.5"
       >
         <DropdownMenuLabel className="flex items-center gap-2.5 px-2 py-2 font-normal">
           <TutorAvatar name={name} photoUrl={photo} size="xs" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-sm font-semibold text-text">{name}</span>
-            {contact ? <span className="truncate text-xs text-text-muted">{contact}</span> : null}
+            <span className="text-sm font-semibold break-words text-text">{name}</span>
+            {contact ? <span className="text-xs break-all text-text-muted">{contact}</span> : null}
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -248,7 +250,7 @@ function PendingApprovalBanner() {
 }
 
 /**
- * Tutor App layout (§7.3): a left side menu on desktop (with the account card
+ * Tutor App layout (§7.3): a left side menu on desktop (with the account row
  * at its foot), a slim top bar with the breadcrumb, and on phones a top bar
  * with the menu button, logo and account avatar, the side menu in a drawer.
  */
