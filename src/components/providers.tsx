@@ -11,6 +11,7 @@ import { env } from '@/env';
 /** Client-side providers: API client + session + TanStack Query, and toasts. */
 export function Providers({ children }: { children: ReactNode }) {
   const t = useTranslations('errors');
+  const tc = useTranslations('common');
   const router = useRouter();
   const pathname = usePathname();
   const pathnameRef = useRef(pathname);
@@ -28,7 +29,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <ApiProvider apiUrl={env.NEXT_PUBLIC_API_URL} app="tutor" onSessionLost={onSessionLost}>
       {children}
-      <Toaster />
+      <Toaster closeLabel={tc('close')} />
     </ApiProvider>
   );
 }

@@ -114,7 +114,7 @@ export function ScoreChart({
                     }}
                   />
                   {active === index ? (
-                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface shadow-raised">
+                    <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface">
                       {tooltipOf(index)}
                     </span>
                   ) : null}

@@ -173,7 +173,7 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
                   {active === index ? (
                     <span
                       className={cn(
-                        'pointer-events-none absolute bottom-full z-10 mb-1 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface shadow-raised',
+                        'pointer-events-none absolute bottom-full z-10 mb-1 rounded-control bg-text px-2 py-1 text-xs whitespace-nowrap text-surface',
                         // keep the first and last months' tooltips inside the card
                         index < 2 ? 'left-0' : index > 9 ? 'right-0' : 'left-1/2 -translate-x-1/2',
                       )}

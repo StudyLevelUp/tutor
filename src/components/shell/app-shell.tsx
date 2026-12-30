@@ -190,7 +190,7 @@ function AccountMenu({
               openFeedback();
             }}
             className={cn(
-              'p-1.5 shadow-none',
+              'p-1.5',
               // As wide as the row it opens from, so it reads as part of the side menu.
               variant === 'sidebar' ? 'w-(--radix-dropdown-menu-trigger-width)' : 'w-64',
             )}
