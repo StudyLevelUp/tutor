@@ -104,22 +104,23 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors md:text-sm',
+                    'relative flex min-h-11 items-center gap-3 rounded-control px-3 transition-colors md:text-sm',
                     active
-                      ? 'bg-highlight font-semibold text-text lg:bg-surface lg:ring-1 lg:ring-border'
+                      ? 'bg-surface-muted font-semibold text-text'
                       : 'text-text-muted hover:bg-surface-muted hover:text-text',
                   )}
                 >
+                  {/* Where you are: a yellow line, like the one under the open tab. */}
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-2 left-0 w-1 rounded-full bg-highlight"
+                    />
+                  ) : null}
                   <Icon aria-hidden="true" className="size-[1.125rem]" />
                   <span className="flex-1">{t(`nav.${item.label}`)}</span>
                   {item.label === 'courses' && courseCount ? (
                     <span className="text-xs font-normal tabular-nums">{courseCount}</span>
-                  ) : null}
-                  {active ? (
-                    <span
-                      aria-hidden="true"
-                      className="hidden size-2 rounded-full bg-highlight ring-1 ring-text lg:block"
-                    />
                   ) : null}
                 </Link>
               </li>
