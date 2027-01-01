@@ -14,10 +14,12 @@ export function TutorAvatar({
 }: {
   name: string | null;
   photoUrl: string | null;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  /** `menu`: centred on the icon column of the side menu. */
+  size?: 'menu' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   priority?: boolean;
 }) {
   const box = {
+    menu: 'size-7 text-[0.625rem]',
     xs: 'size-9 text-sm',
     sm: 'size-11 text-base',
     md: 'size-16 text-xl',
@@ -36,7 +38,9 @@ export function TutorAvatar({
           src={photoUrl}
           alt=""
           fill
-          sizes={{ xs: '36px', sm: '44px', md: '64px', lg: '96px', xl: '112px' }[size]}
+          sizes={
+            { menu: '28px', xs: '36px', sm: '44px', md: '64px', lg: '96px', xl: '112px' }[size]
+          }
           preload={priority}
           unoptimized
           className="object-cover"

@@ -69,8 +69,8 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
       aria-label={brand.apps.tutor}
       className="flex min-h-11 items-center gap-2 rounded-control"
     >
-      <Logo name={brand.name} className="h-6" />
-      <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium text-text">
+      <Logo name={brand.name} className="h-6 lg:h-5" />
+      <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium text-text lg:px-1.5 lg:text-xs">
         {t('tutorBadge')}
       </span>
     </Link>
@@ -81,7 +81,10 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
 const MENU_ROW =
   'min-h-11 gap-3 px-2.5 text-base text-text-muted focus:bg-surface-muted focus:text-text md:min-h-11 md:text-sm [&_svg]:size-[1.125rem] [&_svg]:shrink-0 [&_svg]:text-current';
 
-/** Sidebar content, shared by the desktop column and the phone drawer. */
+/**
+ * Sidebar content, shared by the desktop column and the phone drawer. One measure in the three apps:
+ * icons at 28 px, words at 58 px, numbers and arrows end at 220 px; the account row follows it.
+ */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('shell');
   const pathname = usePathname();
@@ -104,7 +107,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative flex min-h-11 items-center gap-3 overflow-hidden rounded-inner px-3 transition-colors md:text-sm',
+                    'relative flex min-h-11 items-center gap-3 overflow-hidden rounded-inner px-3 transition-colors md:text-sm lg:min-h-10',
                     active
                       ? 'bg-surface-muted font-semibold text-text'
                       : 'text-text-muted hover:bg-surface-muted hover:text-text',
@@ -165,9 +168,9 @@ function AccountMenu({
           {variant === 'sidebar' ? (
             <DropdownMenuTrigger
               aria-label={tn('account')}
-              className="flex min-h-12 w-full items-center gap-2.5 rounded-inner px-2 text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
+              className="flex min-h-11 w-full items-center gap-[7px] rounded-inner pr-3 pl-[7px] text-left transition-colors hover:bg-surface-muted data-[state=open]:bg-surface-muted"
             >
-              <TutorAvatar name={name} photoUrl={photo} size="xs" />
+              <TutorAvatar name={name} photoUrl={photo} size="menu" />
               {/* The short name students see; the full name and email are in the menu. */}
               <span className="min-w-0 flex-1 truncate text-base font-medium md:text-sm">
                 {profile.data?.displayName ?? name}
