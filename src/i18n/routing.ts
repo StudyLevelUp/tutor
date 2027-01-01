@@ -15,9 +15,3 @@ export const routing = defineRouting({
 });
 
 export type Locale = (typeof routing.locales)[number];
-
-/** BCP 47 tags for dates and numbers. */
-export const intlLocale: Record<Locale, string> = {
-  si: 'si-LK',
-  en: 'en-LK',
-};

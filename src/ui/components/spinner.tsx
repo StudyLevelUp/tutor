@@ -65,12 +65,3 @@ export function LoadingState({
     </div>
   );
 }
-
-/** Full-page loader shown while the session is restored on app start. */
-export function FullPageLoader({ label }: { label: string }) {
-  return (
-    <div className="flex min-h-dvh items-center justify-center">
-      <LoadingState label={label} />
-    </div>
-  );
-}

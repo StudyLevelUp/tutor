@@ -6,8 +6,6 @@ import type { ComponentProps } from 'react';
 import { cn } from '../lib/utils';
 
 export const Sheet = DialogPrimitive.Root;
-export const SheetTrigger = DialogPrimitive.Trigger;
-export const SheetClose = DialogPrimitive.Close;
 export const SheetTitle = DialogPrimitive.Title;
 
 const SIDES = {

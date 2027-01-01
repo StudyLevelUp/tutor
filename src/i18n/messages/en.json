@@ -1,9 +1,7 @@
 {
   "common": {
     "loading": "Loading…",
-    "restoringSession": "Getting things ready…",
     "retry": "Try again",
-    "goHome": "Go to home",
     "save": "Save",
     "cancel": "Cancel",
     "close": "Close",
@@ -25,16 +23,13 @@
   },
   "nav": {
     "home": "Home",
-    "myCourses": "My Courses",
     "profile": "Profile",
     "dashboard": "Dashboard",
     "courses": "Courses",
-    "logIn": "Log in",
     "register": "Register",
     "logOut": "Log out",
     "main": "Main",
     "search": "Search",
-    "searchPlaceholder": "Search courses, tutors, topics",
     "account": "Account menu",
     "signedInAs": "Signed in as {name}"
   },
@@ -115,23 +110,6 @@
       "QUIZ_QUESTION_LOCKED": "Students have already answered this question, so its answers can't be added, removed or changed. You can still fix their wording, or delete the question and add a new one."
     }
   },
-  "footer": {
-    "about": "About",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "copyright": "© {year} {name}. Made in Sri Lanka for A/L students.",
-    "label": "Footer",
-    "subjects": "Subjects",
-    "allCourses": "All courses",
-    "getStarted": "Get started",
-    "register": "Create a free account",
-    "logIn": "Log in",
-    "contact": "Contact us",
-    "backToTop": "Back to top"
-  },
-  "subjects": {
-    "all": "All"
-  },
   "medium": {
     "SINHALA": "Sinhala medium",
     "ENGLISH": "English medium",
@@ -150,43 +128,6 @@
     "minutes": "{minutes} min",
     "clock": "{minutes}:{seconds}"
   },
-  "home": {
-    "metaTitle": "Courses",
-    "greeting": "Welcome to {app}",
-    "greetingNamed": "Welcome back, {name}",
-    "intro": "Clear video lessons from Sri Lankan A/L teachers, with past-paper questions and quizzes. Learn at your own pace.",
-    "quotesLabel": "Motivational quotes",
-    "nextQuote": "Next quote",
-    "coursesTitle": "Courses",
-    "comingSoonTitle": "Coming soon",
-    "comingSoonLaunch": "Expected {date}"
-  },
-  "catalogue": {
-    "filterLabel": "Filter by subject",
-    "sortLabel": "Sort by",
-    "sortNewest": "Newest",
-    "sortRating": "Highest rated",
-    "count": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
-    "emptyTitle": "No courses here yet",
-    "emptyText": "New courses are on the way. Try another subject, or check back soon.",
-    "showAll": "Show all courses",
-    "pagination": "Pages",
-    "previousPage": "Previous",
-    "nextPage": "Next",
-    "pageOf": "Page {page} of {total}",
-    "loadError": "We couldn't load the courses."
-  },
-  "search": {
-    "metaTitle": "Search",
-    "title": "Search",
-    "resultsFor": "Results for “{query}”",
-    "label": "Search courses",
-    "submit": "Search",
-    "promptTitle": "What do you want to learn?",
-    "promptText": "Search by course title, tutor or topic, in Sinhala or English.",
-    "emptyTitle": "No courses match “{query}”",
-    "emptyText": "Check the spelling, try fewer words, or browse all courses."
-  },
   "courseCard": {
     "lessons": "{count, plural, one {# lesson} other {# lessons}}",
     "rating": "Rated {rating} out of 5",
@@ -195,65 +136,26 @@
     "by": "by {tutor}",
     "examYear": "{year} A/L"
   },
-  "continueLearning": {
-    "title": "Continue learning",
-    "resume": "Resume",
-    "progress": "Course progress",
-    "percent": "{percent}% complete",
-    "review": "Open lesson",
-    "lessonLabel": "Lesson"
-  },
   "course": {
     "breadcrumb": "Courses",
     "preview": "Course preview",
-    "playPreview": "Play the preview video",
-    "previewExpired": "The preview link has expired. Loading a new one…",
-    "previewError": "This video can't be played right now.",
     "lessons": "{count, plural, one {# lesson} other {# lessons}}",
-    "totalTime": "{duration} of video",
     "examYear": "For the {year} A/L",
-    "aboutTitle": "About this course",
-    "outcomesTitle": "What you'll learn",
-    "contentTitle": "Course content",
-    "contentSummary": "{units, plural, one {# unit} other {# units}} · {lessons, plural, one {# lesson} other {# lessons}}",
-    "contentEmpty": "Lessons are being added. Check back soon.",
     "lockedHint": "Enrol for free to open every lesson.",
     "locked": "Locked",
     "freePreview": "Free preview",
-    "watchFreePreview": "Watch free preview: {title}",
-    "noVideo": "Video coming soon",
-    "quizzesTitle": "Quizzes",
-    "quizQuestions": "{count, plural, one {# question} other {# questions}}",
-    "quizRequired": "Required to complete the course",
-    "tutorTitle": "Your tutor",
     "experience": "{years, plural, one {# year} other {# years}} of teaching experience",
-    "viewTutor": "View full profile",
-    "reviewsTitle": "Ratings and reviews",
-    "averageOutOf": "{rating} out of 5",
     "ratingCount": "{count, plural, =0 {No ratings yet} one {# rating} other {# ratings}}",
-    "starsRow": "{stars} stars: {count, plural, one {# review} other {# reviews}}",
-    "noReviews": "No reviews yet. Students who finish the course can leave one.",
-    "loadMoreReviews": "Show more reviews",
     "edited": "edited",
-    "tutorReply": "Reply from the tutor",
     "share": "Share",
-    "shareText": "Learn “{title}” on {app}",
-    "linkCopied": "Link copied",
-    "shareFailed": "Couldn't share. Copy the address from your browser instead.",
-    "enrolFree": "Enrol for free",
-    "enrolHint": "Free during the pilot. No payment needed.",
     "continue": "Continue learning",
-    "startLearning": "Start learning",
     "enrolled": "You're enrolled",
-    "enrolError": "We couldn't enrol you. Please try again.",
     "successTitle": "You're enrolled!",
     "successText": "“{title}” is now in My Courses. Let's start with the first lesson.",
-    "notAvailable": "This course is not available right now.",
     "wasPrice": "Was"
   },
   "tutor": {
     "metaTitle": "{name}, tutor",
-    "subjectsTitle": "Teaches",
     "experienceTitle": "Teaching experience",
     "achievementsTitle": "Achievements",
     "noCourses": "No published courses yet.",
@@ -292,35 +194,21 @@
       "password": "Password",
       "rememberMe": "Stay logged in on this device",
       "forgot": "Forgot password?",
-      "submit": "Log in",
-      "noAccount": "New to {app}?",
-      "createAccount": "Create a free account",
-      "enrolNotice": "Log in or create a free account to enrol in this course."
+      "submit": "Log in"
     },
     "register": {
       "metaTitle": "Create an account",
       "title": "Create a free account",
       "subtitle": "It takes less than a minute.",
       "fullName": "Full name",
-      "contactMethod": "Sign up with",
-      "useEmail": "Email",
-      "useMobile": "Mobile number",
       "email": "Email address",
       "mobile": "Mobile number",
       "password": "Password",
       "passwordHint": "At least 8 characters, with a letter and a number.",
-      "optionalTitle": "More about you (optional)",
-      "optionalHint": "Helps us suggest the right courses. You can add this later.",
       "district": "District",
-      "districtPlaceholder": "Choose your district",
       "school": "School",
-      "schoolHint": "Choose a district first, then start typing.",
       "alYear": "A/L exam year",
-      "alYearPlaceholder": "Choose a year",
-      "submit": "Create account",
-      "haveAccount": "Already have an account?",
-      "logIn": "Log in",
-      "privacyNote": "By creating an account you agree to our <terms>Terms</terms> and <privacy>Privacy policy</privacy>. We never share your details."
+      "submit": "Create account"
     },
     "forgot": {
       "metaTitle": "Forgot password",
@@ -379,21 +267,16 @@
     "email": "Email",
     "mobile": "Mobile",
     "language": "App language",
-    "memberSince": "Member since {date}",
     "logOut": "Log out",
     "detailsTitle": "Your details",
     "detailsHint": "Helps us suggest the right courses.",
     "fullName": "Full name",
     "district": "District",
-    "districtPlaceholder": "Choose your district",
     "school": "School",
-    "schoolHint": "Choose a district first, then start typing.",
     "alYear": "A/L exam year",
-    "alYearPlaceholder": "Choose a year",
     "medium": "Medium",
     "stream": "Stream",
     "contactTitle": "Contact",
-    "contactHint": "To change your email or mobile number, contact us.",
     "save": "Save changes",
     "saved": "Your details are saved.",
     "photoTitle": "Profile photo",
@@ -401,14 +284,9 @@
     "photoChange": "Change photo",
     "photoRemove": "Remove photo",
     "photoHint": "JPG, PNG or WebP, up to 5 MB.",
-    "photoTooLarge": "This photo is bigger than 5 MB. Choose a smaller one.",
-    "photoWrongType": "Choose a JPG, PNG or WebP image.",
     "photoSaved": "Photo updated.",
     "photoRemoved": "Photo removed.",
-    "photoAlt": "Your profile photo",
     "languageHint": "Saved to your account, so it follows you to other devices.",
-    "languageSaved": "Language saved.",
-    "securityTitle": "Password and security",
     "changePassword": "Change password",
     "currentPassword": "Current password",
     "newPassword": "New password",
@@ -428,61 +306,8 @@
     "deleteSubmit": "Delete forever",
     "deleted": "Your account has been deleted. Take care!",
     "loadError": "We couldn't load your profile.",
-    "feedbackTitle": "Help us improve",
-    "feedbackText": "Something confusing, missing or great? Tell us.",
-    "feedbackButton": "Send feedback",
     "passwordTitle": "Password",
     "passwordHint": "Use at least 8 characters, with a letter and a number."
-  },
-  "myCourses": {
-    "metaTitle": "My Courses",
-    "title": "My Courses",
-    "browse": "Browse courses",
-    "tabs": "Filter my courses",
-    "tabInProgress": "In progress",
-    "tabCompleted": "Completed",
-    "tabAll": "All",
-    "status": {
-      "NOT_STARTED": "Not started",
-      "IN_PROGRESS": "In progress",
-      "COMPLETED": "Completed"
-    },
-    "progress": "{completed} of {total} lessons",
-    "progressLabel": "Progress in {title}",
-    "continue": "Continue",
-    "start": "Start",
-    "review": "Watch again",
-    "lastStudied": "Last studied {when}",
-    "unpublished": "No longer listed. You keep your access.",
-    "options": "More options for {title}",
-    "viewCourse": "Course page",
-    "unenrol": "Unenrol",
-    "unenrolTitle": "Unenrol from this course?",
-    "unenrolText": "“{title}” will leave My Courses. Your progress is kept, so if you enrol again you can carry on where you stopped.",
-    "unenrolConfirm": "Yes, unenrol",
-    "unenrolled": "You have unenrolled from “{title}”.",
-    "emptyTitle": "No courses yet",
-    "emptyText": "Enrol in a free course and it will appear here.",
-    "emptyInProgressTitle": "Nothing in progress",
-    "emptyInProgressText": "Start a course from the catalogue, or open one you finished to watch again.",
-    "emptyCompletedTitle": "No completed courses yet",
-    "emptyCompletedText": "Keep going. Every lesson brings you closer.",
-    "loadError": "We couldn't load your courses."
-  },
-  "pages": {
-    "placeholder": "Placeholder: the final text is coming before launch.",
-    "about": {
-      "title": "About {app}",
-      "text": "{app} helps A/L students in Sri Lanka learn with clear video lessons, past-paper questions and quizzes from experienced teachers."
-    },
-    "privacy": {
-      "title": "Privacy policy",
-      "text": "This page will explain what we collect, why, and how we protect it. Many of our students are under 18, so we collect as little as possible."
-    },
-    "terms": {
-      "title": "Terms of use",
-      "text": "This page will set out the rules for using {app} during the pilot."
-    }
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -493,104 +318,11 @@
     "title": "Something went wrong",
     "text": "This is on our side. Please try again in a moment."
   },
-  "offline": {
-    "banner": "You're offline. Some things won't load until you reconnect."
-  },
-  "player": {
-    "metaTitle": "Lesson",
-    "backToCourses": "My Courses",
-    "courseContent": "Course content",
-    "showOutline": "Show course content",
-    "hideOutline": "Hide course content",
-    "progressSummary": "{completed} of {total} lessons completed",
-    "lessonStatus": {
-      "NOT_STARTED": "Not started",
-      "IN_PROGRESS": "In progress",
-      "COMPLETED": "Completed"
-    },
-    "current": "Now playing",
-    "quizzesTitle": "Quizzes",
-    "quizStatus": {
-      "NOT_ATTEMPTED": "Not attempted",
-      "IN_PROGRESS": "In progress",
-      "PASSED": "Passed",
-      "FAILED": "Not passed yet"
-    },
-    "noVideo": "The video for this lesson is not ready yet.",
-    "videoError": "This video can't be played right now.",
-    "reconnecting": "Reconnecting the video…",
-    "retry": "Try again",
-    "speed": "Speed",
-    "quality": "Quality",
-    "qualityAuto": "Auto",
-    "qualityHeight": "{height}p",
-    "markComplete": "Mark as complete",
-    "completed": "Completed",
-    "markIncomplete": "Mark as not complete",
-    "lessonCompleted": "Lesson completed. Well done!",
-    "courseCompleted": "You finished the course! 🎉",
-    "tabsLabel": "Lesson materials",
-    "tabQuestion": "Question",
-    "tabChapters": "Chapters",
-    "tabFiles": "Files",
-    "tabAbout": "About",
-    "questionHeading": "{year} paper, question {number}",
-    "questionFollows": "The question changes as the video moves to the next chapter.",
-    "jumpToExplanation": "Watch the explanation",
-    "zoomImage": "Open the image larger",
-    "noQuestions": "There are no past-paper questions on screen for this lesson.",
-    "seeDocument": "The questions for this series are in the PDF under Files.",
-    "chapterAt": "Go to {time}: {title}",
-    "noChapters": "This lesson has no chapters.",
-    "filesEmpty": "No files for this lesson.",
-    "questionDocument": "Series question paper",
-    "download": "Download {name}",
-    "fileKind": {
-      "QUESTION_DOCUMENT": "Questions",
-      "NOTES": "Notes",
-      "FORMULA_SHEET": "Formula sheet",
-      "OTHER": "File"
-    },
-    "fileSize": "{size} MB",
-    "previous": "Previous",
-    "next": "Next",
-    "previousLesson": "Previous lesson: {title}",
-    "nextLesson": "Next lesson: {title}",
-    "lessonNav": "Lesson navigation",
-    "unpublished": "The tutor has unpublished this course. You keep access to it.",
-    "notEnrolledTitle": "Enrol to watch this lesson",
-    "notEnrolledText": "This lesson is part of a course you are not enrolled in.",
-    "goToCourse": "Go to the course",
-    "notFoundTitle": "We couldn't find this lesson",
-    "loadError": "We couldn't load this lesson.",
-    "report": {
-      "open": "Report a problem",
-      "title": "Report a problem",
-      "description": "Tell us what is wrong with this lesson. The team will check it.",
-      "category": "What kind of problem?",
-      "categories": {
-        "VIDEO_ISSUE": "The video doesn't play well",
-        "WRONG_ANSWER": "A wrong answer or explanation",
-        "CONTENT_ERROR": "A mistake in the lesson",
-        "OTHER": "Something else"
-      },
-      "message": "What happened?",
-      "messageHint": "For example the time in the video and what you saw.",
-      "messageInvalid": "Write at least 5 characters.",
-      "submit": "Send report",
-      "sent": "Thank you. We'll look into it."
-    }
-  },
-  "relativeTime": {
-    "justNow": "just now"
-  },
   "quiz": {
     "metaTitle": "Quiz",
-    "backToCourse": "Back to the course",
     "questions": "{count, plural, one {# question} other {# questions}}",
     "passMark": "You need {percent}% to pass",
     "timeLimit": "Time limit: {minutes, plural, one {# minute} other {# minutes}}",
-    "noTimeLimit": "No time limit. Take your time.",
     "required": "Needed to complete the course",
     "practice": "Practice quiz",
     "instructions": "Before you start",
@@ -598,105 +330,38 @@
     "start": "Start quiz",
     "resume": "Resume attempt",
     "retry": "Try again",
-    "attemptsTitle": "Your attempts",
-    "attemptRow": "Attempt {number}",
-    "attemptOpen": "Not submitted yet",
-    "scoreShort": "{score}%",
     "passed": "Passed",
     "notPassed": "Not passed yet",
-    "viewResult": "See result",
-    "bestScore": "Best score: {score}%",
     "empty": "This quiz has no questions yet. Check back soon.",
     "questionOf": "Question {number} of {total}",
     "progressLabel": "Quiz progress",
     "timeLeft": "Time left {time}",
-    "timeLeftLabel": "Time left: {minutes} minutes {seconds} seconds",
     "saved": "Saved",
     "saving": "Saving…",
     "retrying": "Not saved – retrying",
     "optionLabel": "Option {letter}",
-    "zoomImage": "Open the image larger",
     "questionImage": "Image for question {number}",
     "previous": "Previous",
     "next": "Next",
     "submit": "Submit",
-    "navigator": "All questions",
-    "navigatorTitle": "Jump to a question",
-    "navigatorLegend": "{answered} of {total} answered",
-    "goToQuestion": "Question {number}, {state}",
     "answered": "answered",
     "unanswered": "not answered",
-    "keyboardHint": "Tip: press 1–5 or A–E to choose, and the arrow keys to move.",
-    "confirmTitle": "Submit your answers?",
-    "confirmAll": "You have answered every question. You can't change your answers after submitting.",
-    "confirmUnanswered": "{count, plural, one {# question is} other {# questions are}} not answered yet. Unanswered questions count as wrong.",
-    "confirmSubmit": "Submit",
-    "keepGoing": "Keep answering",
     "submitting": "Submitting…",
-    "timeUp": "Time is up. Your answers were submitted.",
-    "alreadySubmitted": "This attempt is already submitted.",
-    "resultTitle": "Your result",
-    "scoreOf": "{correct} / {total}",
-    "scoreLabel": "Score {percent}%",
-    "youPassed": "You passed!",
-    "passedText": "Great work. You know this section well.",
     "courseCompleted": "Course completed",
-    "courseCompletedText": "You finished every lesson and the required quizzes. Tell other students what you thought.",
-    "rateCourse": "Rate this course",
-    "almostThere": "Almost there",
-    "notPassedText": "You scored {percent}%. You need {pass}% to pass. Watch the lessons below again, then try once more.",
-    "reviewVideos": "Review videos",
-    "suggestedTitle": "Lessons to watch again",
-    "noSuggestions": "Go over the lessons for this quiz, then try again.",
-    "seeAnswers": "See the answers",
-    "answersTitle": "Answers",
-    "yourAnswer": "Your answer",
     "correctAnswer": "Correct answer",
-    "notAnswered": "You didn't answer this question.",
     "correct": "Correct",
     "wrong": "Wrong",
     "explanation": "Explanation",
-    "watchLesson": "Watch the related lesson: {title}",
-    "toResult": "Back to the result",
     "loadError": "We couldn't load this quiz."
-  },
-  "courseProgress": {
-    "metaTitle": "Course progress",
-    "title": "Your progress",
-    "open": "View progress",
-    "backToMyCourses": "My Courses",
-    "ringLabel": "{percent}% of lessons completed",
-    "lessons": "{completed} of {total} lessons",
-    "requiredQuizzes": "{passed} of {total} required quizzes passed",
-    "continue": "Continue learning",
-    "unitsTitle": "Units",
-    "quizzesTitle": "Quiz results",
-    "noQuizzes": "This course has no quizzes.",
-    "notAttempted": "Not attempted",
-    "attempts": "{count, plural, one {# attempt} other {# attempts}}",
-    "best": "Best {score}%",
-    "openQuiz": "Open quiz",
-    "weakTitle": "Areas to revise",
-    "weakIntro": "Based on your latest quiz answers.",
-    "weakCount": "{count, plural, one {# question} other {# questions}} wrong",
-    "weakNone": "No weak areas. Nice work!",
-    "weakNoAttempts": "Take a quiz to see which topics to revise.",
-    "completedTitle": "Course completed!",
-    "completedText": "You completed this course on {date}.",
-    "loadError": "We couldn't load your progress."
   },
   "review": {
     "title": "Rate this course",
     "editTitle": "Edit your review",
-    "yourReview": "Your review",
     "write": "Write a review",
     "edit": "Edit review",
     "rating": "Your rating",
     "star": "{count, plural, one {# star} other {# stars}}",
-    "ratingRequired": "Choose a rating.",
     "comment": "Comment",
-    "commentHint": "What did you like? What could be better?",
-    "commentTooLong": "Keep it under 1000 characters.",
     "save": "Post review",
     "update": "Save changes",
     "delete": "Delete my review",
@@ -704,9 +369,7 @@
     "saved": "Thank you for your review!",
     "updated": "Review updated.",
     "deleted": "Review deleted.",
-    "hidden": "Your review is hidden from other students by the team.",
-    "notYet": "You can review this course after you complete it.",
-    "tutorReply": "Reply from the tutor"
+    "hidden": "Your review is hidden from other students by the team."
   },
   "shell": {
     "tutorBadge": "Tutor",
@@ -1997,455 +1660,6 @@
     "wrote": "What the student wrote",
     "problem": "Problem",
     "reported": "Reported"
-  },
-  "allCourses": {
-    "metaTitle": "All courses",
-    "title": "All courses",
-    "lead": "Video courses for the A/L, from verified Sri Lankan teachers."
-  },
-  "landing": {
-    "metaTitle": "eLearner: A/L video lessons and past-paper practice",
-    "metaDescription": "Learn A/L from verified Sri Lankan teachers through clear video lessons. Practise with past-paper questions after every lesson and track your progress through the syllabus.",
-    "hero": {
-      "title": "Master A/L, one lesson at a time.",
-      "lead": "Learn from verified Sri Lankan teachers through clear video lessons. Practise with past-paper questions after every lesson and track your progress through the syllabus.",
-      "searchLabel": "Find a course",
-      "searchPlaceholder": "Try “Newton's laws” or “differentiation”",
-      "searchButton": "Search",
-      "subjects": "Browse by subject",
-      "register": "Create a free account",
-      "or": "or"
-    },
-    "stats": {
-      "label": "eLearner in numbers",
-      "students": "students learning",
-      "lessons": "video lessons",
-      "questions": "past-paper questions",
-      "teachers": "verified teachers"
-    },
-    "how": {
-      "title": "How eLearner works",
-      "lead": "Three steps for every lesson: the same rhythm a good teacher follows in class.",
-      "sample": "Sample",
-      "stepsLabel": "Steps",
-      "watch": {
-        "title": "Watch the lesson",
-        "text": "Short, focused videos that follow the syllabus. Pause, slow down, rewatch, or jump to the part you need."
-      },
-      "practise": {
-        "title": "Practise with past-paper questions",
-        "text": "Answer exam-style questions right after the lesson and see the worked answer straight away."
-      },
-      "track": {
-        "title": "See your progress",
-        "text": "Know what you have finished, what you passed and which areas to revise before the exam."
-      },
-      "demo": {
-        "course": "Mechanics · A/L Physics",
-        "lesson1": "Lesson 1: Displacement, velocity and acceleration",
-        "lesson2": "Lesson 2: Equations of motion",
-        "lesson3": "Lesson 3: Force and acceleration",
-        "lesson4": "Lesson 4: Momentum",
-        "nowPlaying": "Now playing",
-        "time": "12:40 / 28:00",
-        "question": "A 2 kg block accelerates at 3 m s⁻². What is the resultant force on it?",
-        "questionOf": "Question 2 of 10",
-        "pick": "Pick an answer to check it.",
-        "correct": "Correct.",
-        "wrong": "Not quite. The answer is C.",
-        "explanation": "F = ma = 2 kg × 3 m s⁻² = 6 N",
-        "tryAgain": "Try again",
-        "progressTitle": "Your progress",
-        "courseProgress": "Course progress",
-        "unit1": "Kinematics",
-        "unit2": "Newton's laws",
-        "unit3": "Momentum",
-        "quiz": "Required quiz",
-        "quizPassed": "Passed · 85%",
-        "revise": "Revise next",
-        "reviseTopic": "Projectile motion"
-      }
-    },
-    "subjects": {
-      "title": "Choose your subject",
-      "lead": "Courses for the A/L, taught in Sinhala and English medium.",
-      "view": "View courses"
-    },
-    "courses": {
-      "title": "Start with a top-rated course",
-      "browseAll": "Browse all courses"
-    },
-    "trust": {
-      "title": "Made for the Sri Lankan A/L",
-      "verifiedTitle": "Verified teachers",
-      "verifiedText": "Every teacher's degrees and teaching experience are checked by the eLearner team before their course goes live.",
-      "syllabusTitle": "Follows the syllabus",
-      "syllabusText": "Units and topics are mapped to the A/L syllabus, so you always know where a lesson fits.",
-      "languageTitle": "Sinhala first",
-      "languageText": "Learn in Sinhala or English medium, with the whole site in your language.",
-      "phoneTitle": "Works on your phone",
-      "phoneText": "Video adapts to your connection, and you pick up exactly where you stopped."
-    },
-    "faq": {
-      "title": "Questions students ask",
-      "freeQ": "Is eLearner free?",
-      "freeA": "Yes. Every course is free during the pilot. No card or payment details are needed.",
-      "accountQ": "Do I need an account?",
-      "accountA": "You can browse courses and watch free preview lessons without one. Create a free account to enrol, track your progress and take quizzes.",
-      "subjectsQ": "Which subjects are there?",
-      "subjectsA": "Courses are listed by subject on the courses page. New courses are added as verified teachers publish them.",
-      "teachersQ": "Who are the teachers?",
-      "teachersA": "Experienced Sri Lankan A/L teachers. You can read each teacher's profile and checked qualifications before you enrol.",
-      "deviceQ": "Can I study on my phone?",
-      "deviceA": "Yes. eLearner works in the browser on phones, tablets and computers. There is nothing to install."
-    },
-    "cta": {
-      "title": "Your next lesson is free.",
-      "text": "Create an account in a minute and start from where your class is.",
-      "register": "Create a free account",
-      "browse": "Browse courses"
-    }
-  },
-  "admin": {
-    "shell": {
-      "badge": "Admin",
-      "mainNav": "Main",
-      "openMenu": "Open menu",
-      "nav": {
-        "dashboard": "Dashboard",
-        "tutors": "Tutors",
-        "courses": "Course reviews",
-        "reviews": "Student reviews",
-        "reports": "Problem reports",
-        "feedback": "Feedback"
-      },
-      "waiting": "{count} waiting",
-      "goToDashboard": "Go to dashboard"
-    },
-    "login": {
-      "metaTitle": "Sign in",
-      "title": "Sign in to {app}",
-      "subtitle": "For the eLearner team only.",
-      "footer": "Admin accounts are created by the team. Ask a team member if you need access.",
-      "rememberMe": "Stay signed in on this device"
-    },
-    "list": {
-      "previous": "Previous",
-      "next": "Next",
-      "pages": "Pages",
-      "pageOf": "Page {page} of {total}",
-      "loadError": "We couldn't load this list."
-    },
-    "dashboard": {
-      "metaTitle": "Dashboard",
-      "greeting": "Hello, {name}",
-      "greetingNoName": "Hello",
-      "intro": "Here's what is waiting for the team.",
-      "allClear": "Nothing is waiting. Everything is up to date.",
-      "tiles": {
-        "tutors": "Tutors to approve",
-        "courses": "Courses to review",
-        "qualifications": "Qualifications to verify",
-        "reports": "Open problem reports"
-      },
-      "tileError": "Couldn't load",
-      "queueTitle": "Oldest course submissions",
-      "queueEmpty": "No courses are waiting for review.",
-      "tutorsTitle": "Tutors waiting for approval",
-      "tutorsEmpty": "No tutors are waiting for approval.",
-      "viewAll": "View all",
-      "waitingSince": "Waiting since {date}"
-    },
-    "tutorStatus": {
-      "PENDING": "Waiting for approval",
-      "APPROVED": "Approved",
-      "SUSPENDED": "Suspended"
-    },
-    "tutors": {
-      "metaTitle": "Tutors",
-      "title": "Tutors",
-      "intro": "Approve new tutors, verify their qualifications and suspend accounts when needed.",
-      "tabs": {
-        "PENDING": "Waiting",
-        "APPROVED": "Approved",
-        "SUSPENDED": "Suspended",
-        "ALL": "All"
-      },
-      "filterLabel": "Show tutors",
-      "columns": {
-        "tutor": "Tutor",
-        "joined": "Joined",
-        "courses": "Courses",
-        "qualifications": "Qualifications",
-        "status": "Status"
-      },
-      "toVerify": "{count} to verify",
-      "open": "Open {name}",
-      "empty": {
-        "PENDING": "No tutors are waiting for approval.",
-        "APPROVED": "No approved tutors yet.",
-        "SUSPENDED": "No suspended tutors.",
-        "ALL": "No tutors yet. Invite one to get started."
-      },
-      "invite": {
-        "button": "Invite a tutor",
-        "title": "Invite a tutor",
-        "text": "We create a sign-up link for this email address. Send it to the tutor yourself. It works once.",
-        "email": "Tutor's email address",
-        "submit": "Create invitation",
-        "doneTitle": "Invitation ready",
-        "doneText": "Send this link to {email}. It works once and expires on {date}.",
-        "link": "Invitation link",
-        "copy": "Copy link",
-        "copied": "Link copied.",
-        "copyFailed": "Couldn't copy. Select the link and copy it yourself.",
-        "another": "Invite another tutor",
-        "done": "Done"
-      }
-    },
-    "tutor": {
-      "loadError": "We couldn't load this tutor.",
-      "joined": "Joined {date}",
-      "approvedOn": "Approved on {date}",
-      "back": "All tutors",
-      "actions": {
-        "approve": "Approve tutor",
-        "reinstate": "Reinstate tutor",
-        "suspend": "Suspend tutor"
-      },
-      "confirm": {
-        "approveTitle": "Approve {name}?",
-        "approveText": "They can submit courses for review straight away.",
-        "reinstateTitle": "Reinstate {name}?",
-        "reinstateText": "Their published courses and public profile return to the catalogue at once.",
-        "suspendTitle": "Suspend {name}?",
-        "suspendText": "Their courses and public profile leave the catalogue at once, and they can't submit or publish. They can still sign in, and students who already enrolled keep access."
-      },
-      "done": {
-        "approved": "{name} is approved.",
-        "reinstated": "{name} is reinstated.",
-        "suspended": "{name} is suspended."
-      },
-      "sections": {
-        "profile": "Profile",
-        "qualifications": "Qualifications",
-        "courses": "Courses"
-      },
-      "fields": {
-        "displayName": "Shown to students as",
-        "email": "Login email",
-        "contactEmail": "Contact email",
-        "experience": "Teaching experience",
-        "subjects": "Subjects",
-        "bio": "Bio",
-        "links": "Links"
-      },
-      "experienceYears": "{count, plural, one {# year} other {# years}}",
-      "notProvided": "Not provided",
-      "noQualifications": "No qualifications added yet.",
-      "noCourses": "No courses yet.",
-      "qualification": {
-        "status": {
-          "UNVERIFIED": "Not checked",
-          "PENDING": "Waiting for check",
-          "VERIFIED": "Verified",
-          "REJECTED": "Not verified"
-        },
-        "documents": "Documents",
-        "noDocuments": "No documents uploaded.",
-        "verifiedOn": "Verified on {date}",
-        "verify": "Verify",
-        "reject": "Reject",
-        "rejectTitle": "Reject this qualification?",
-        "rejectText": "Students won't see a verified badge for it, and the tutor sees that it wasn't verified. You can verify it later.",
-        "verified": "Qualification verified.",
-        "rejected": "Qualification marked as not verified."
-      }
-    },
-    "queue": {
-      "metaTitle": "Course reviews",
-      "title": "Course reviews",
-      "intro": "Courses that tutors submitted for review, oldest first.",
-      "columns": {
-        "course": "Course",
-        "tutor": "Tutor",
-        "submitted": "Submitted"
-      },
-      "update": "Update to a published course",
-      "newCourse": "New course",
-      "tutorNotApproved": "Tutor not approved",
-      "review": "Review {title}",
-      "emptyTitle": "No courses to review",
-      "emptyText": "When a tutor submits a course, it appears here."
-    },
-    "review": {
-      "loadError": "We couldn't load this course.",
-      "back": "All course reviews",
-      "by": "By {name}",
-      "tutorProfile": "Tutor profile",
-      "sections": {
-        "decision": "Your decision",
-        "readiness": "Checklist",
-        "details": "Course details",
-        "curriculum": "Curriculum",
-        "history": "Review history"
-      },
-      "update": "This course is already published. The tutor submitted changes.",
-      "readinessPassed": "Every check passed.",
-      "readinessFailed": "{count, plural, one {# check} other {# checks}} not passed",
-      "fields": {
-        "subject": "Subject",
-        "medium": "Medium",
-        "stream": "Stream",
-        "examYear": "Exam year",
-        "ppqMode": "Past-paper questions",
-        "shortDescription": "Short description",
-        "fullDescription": "Full description",
-        "outcomes": "What students will learn",
-        "thumbnail": "Thumbnail",
-        "preview": "Preview video",
-        "questionDocument": "Question document",
-        "students": "Students enrolled",
-        "rating": "Rating"
-      },
-      "none": "Not set",
-      "noRating": "No ratings yet",
-      "previewNotReady": "The preview video isn't ready ({status}).",
-      "curriculum": {
-        "empty": "No lessons yet.",
-        "lessons": "{count, plural, one {# lesson} other {# lessons}}",
-        "free": "Free preview",
-        "draft": "Draft",
-        "noVideo": "No video",
-        "play": "Play {title}",
-        "quizzes": "{count, plural, one {# quiz} other {# quizzes}}",
-        "questions": "{count, plural, one {# past-paper question} other {# past-paper questions}}",
-        "files": "{count, plural, one {# file} other {# files}}"
-      },
-      "player": {
-        "label": "Lesson video",
-        "loadError": "We couldn't load this video."
-      },
-      "decision": {
-        "notPending": "This course isn't waiting for a decision.",
-        "legend": "Decision",
-        "options": {
-          "APPROVED": {
-            "label": "Approve and publish",
-            "hint": "Students can find it and enrol straight away.",
-            "hintUpdate": "Students see the updated course straight away."
-          },
-          "CHANGES_REQUESTED": {
-            "label": "Request changes",
-            "hint": "The tutor reads your comment, makes the changes and submits again."
-          },
-          "REJECTED": {
-            "label": "Reject",
-            "hint": "The course goes back to draft.",
-            "hintUpdate": "The course is unpublished and leaves the catalogue."
-          }
-        },
-        "notReady": "Approve becomes available when every check passes.",
-        "comment": "Comment for the tutor",
-        "commentHint": "Say what to change and where. The tutor sees this comment.",
-        "commentRequired": "Write a comment for the tutor.",
-        "submit": "Send decision",
-        "done": {
-          "APPROVED": "Course published.",
-          "CHANGES_REQUESTED": "Changes requested.",
-          "REJECTED": "Course rejected."
-        }
-      },
-      "history": {
-        "empty": "No submissions yet.",
-        "submitted": "Submitted {date}",
-        "pending": "Waiting for a decision",
-        "decided": "{decision}, {date}",
-        "decision": {
-          "APPROVED": "Approved and published",
-          "CHANGES_REQUESTED": "Changes requested",
-          "REJECTED": "Rejected"
-        }
-      }
-    },
-    "reviews": {
-      "metaTitle": "Student reviews",
-      "title": "Student reviews",
-      "intro": "Hide reviews that break the rules. A hidden review leaves the course page and the course rating.",
-      "tabs": {
-        "visible": "Visible",
-        "hidden": "Hidden",
-        "all": "All"
-      },
-      "filterLabel": "Show reviews",
-      "rating": "{rating} out of 5",
-      "noComment": "Rating only, no comment.",
-      "tutorReply": "Tutor's reply",
-      "hiddenOn": "Hidden on {date}",
-      "reason": "Reason: {reason}",
-      "hide": "Hide",
-      "show": "Show again",
-      "hideTitle": "Hide this review?",
-      "hideText": "It leaves the course page and the rating is recalculated. You can show it again later.",
-      "reasonLabel": "Reason (only the team sees this)",
-      "reasonRequired": "Write a reason.",
-      "hideConfirm": "Hide review",
-      "hidden": "Review hidden.",
-      "shown": "Review shown again.",
-      "empty": {
-        "visible": "No reviews yet.",
-        "hidden": "No hidden reviews.",
-        "all": "No reviews yet."
-      }
-    },
-    "reports": {
-      "metaTitle": "Problem reports",
-      "title": "Problem reports",
-      "intro": "Problems students reported in lessons and questions. Tutors also see the reports for their own courses.",
-      "tabs": {
-        "OPEN": "Open",
-        "IN_REVIEW": "In review",
-        "RESOLVED": "Resolved",
-        "DISMISSED": "Dismissed",
-        "ALL": "All"
-      },
-      "filterLabel": "Show reports",
-      "actions": {
-        "IN_REVIEW": "Start review",
-        "RESOLVED": "Mark resolved",
-        "DISMISSED": "Dismiss",
-        "OPEN": "Reopen"
-      },
-      "changed": "Report moved to {status}.",
-      "closedOn": "Closed on {date}",
-      "empty": {
-        "OPEN": "No open reports.",
-        "IN_REVIEW": "No reports in review.",
-        "RESOLVED": "No resolved reports.",
-        "DISMISSED": "No dismissed reports.",
-        "ALL": "No reports yet."
-      }
-    },
-    "feedback": {
-      "metaTitle": "Feedback",
-      "title": "Feedback",
-      "intro": "What students and tutors told us about the pilot.",
-      "tabs": {
-        "ALL": "All",
-        "STUDENT": "Students",
-        "TUTOR": "Tutors"
-      },
-      "filterLabel": "Show feedback from",
-      "role": {
-        "STUDENT": "Student",
-        "TUTOR": "Tutor",
-        "ADMIN": "Team",
-        "unknown": "Deleted account"
-      },
-      "rating": "Rated {rating} out of 5",
-      "page": "Sent from: {page}",
-      "empty": "No feedback yet."
-    }
   },
   "pricing": {
     "field": {
