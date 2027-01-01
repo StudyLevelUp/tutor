@@ -1,3 +1,4 @@
+import { authUrl } from './auth-url';
 import createClient, { type Client } from 'openapi-fetch';
 import type { SessionManager } from './session';
 import { ApiError, NetworkError, type ErrorBody } from './errors';
@@ -23,6 +24,13 @@ const NO_REFRESH_PATHS = [
 function skipsRefresh(url: string): boolean {
   const { pathname } = new URL(url);
   return NO_REFRESH_PATHS.some((path) => pathname.endsWith(path));
+}
+
+/** A request whose address is the right one for auth calls (see authUrl). */
+class ApiRequest extends Request {
+  constructor(input: RequestInfo | URL, init?: RequestInit) {
+    super(input instanceof Request ? input : authUrl(String(input)), init);
+  }
 }
 
 /**
@@ -71,6 +79,7 @@ export function createApiClient(options: {
 
   return createClient<paths>({
     baseUrl: options.apiUrl,
+    Request: ApiRequest,
     credentials: 'include',
     fetch: authFetch,
   });

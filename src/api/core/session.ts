@@ -1,3 +1,4 @@
+import { authUrl } from './auth-url';
 import type { AuthResponseDto, MeResponseDto } from './generated/schema';
 
 /**
@@ -156,7 +157,7 @@ export class SessionManager {
     const doFetch = this.options.fetch ?? globalThis.fetch.bind(globalThis);
     let res: Response;
     try {
-      res = await doFetch(`${this.options.apiUrl}/api/v1/auth/refresh`, {
+      res = await doFetch(authUrl(`${this.options.apiUrl}/api/v1/auth/refresh`), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', 'X-App': this.options.app },
