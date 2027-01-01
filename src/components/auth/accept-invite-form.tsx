@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { routes } from '@/lib/routes';
+import { SubmitButton } from '@/shared/components/submit-button';
 
 /**
  * T-AUTH-01: the link from the invitation email. The tutor picks a name and a
@@ -92,7 +93,12 @@ export function AcceptInviteForm({ token }: { token: string | null }) {
 
   return (
     <AuthShell title={tt('inviteTitle', { app: brand.name })} subtitle={tt('inviteSubtitle')}>
-      <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4">
+      <form
+        method="post"
+        noValidate
+        onSubmit={(event) => void onSubmit(event)}
+        className="flex flex-col gap-4"
+      >
         <FormAlert message={formError} />
         <FormField id="fullName" label={t('register.fullName')} error={errors.fullName?.message}>
           {(field) => <Input {...field} {...form.register('fullName')} autoComplete="name" />}
@@ -143,9 +149,9 @@ export function AcceptInviteForm({ token }: { token: string | null }) {
             />
           )}
         </FormField>
-        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
+        <SubmitButton variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {tt('inviteSubmit')}
-        </Button>
+        </SubmitButton>
       </form>
     </AuthShell>
   );

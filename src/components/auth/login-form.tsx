@@ -9,7 +9,6 @@ import { isEmail } from '@/shared/lib/contact';
 import { useErrorMessage } from '@/shared/lib/use-error-message';
 import { firstName } from '@/shared/lib/user';
 import { Link } from '@/i18n/navigation';
-import { Button } from '@/ui/components/button';
 import { Checkbox, Input } from '@/ui/components/form-controls';
 import { PasswordInput } from '@/ui/components/password-input';
 import { toast } from '@/ui/components/toaster';
@@ -18,6 +17,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRedirectIfSignedIn } from './use-redirect-if-signed-in';
+import { SubmitButton } from '@/shared/components/submit-button';
 
 /** Tutor login with email and password (T-AUTH-02). Accounts come from an invitation. */
 export function LoginForm({ returnTo }: { returnTo: string }) {
@@ -60,7 +60,12 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
 
   return (
     <AuthShell title={tt('loginTitle')} subtitle={tt('loginSubtitle')} footer={tt('inviteOnly')}>
-      <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4">
+      <form
+        method="post"
+        noValidate
+        onSubmit={(event) => void onSubmit(event)}
+        className="flex flex-col gap-4"
+      >
         <FormAlert message={formError} />
         <FormField id="email" label={t('register.email')} error={errors.email?.message}>
           {(field) => (
@@ -97,9 +102,9 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
             {t('login.forgot')}
           </Link>
         </div>
-        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
+        <SubmitButton variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {t('login.submit')}
-        </Button>
+        </SubmitButton>
       </form>
     </AuthShell>
   );

@@ -3,7 +3,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuthApi } from '@/api/auth';
 import { Link, useRouter } from '@/i18n/navigation';
-import { Button } from '@/ui/components/button';
 import { Input } from '@/ui/components/form-controls';
 import { MailCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -14,6 +13,7 @@ import { FormAlert, FormField } from './form-field';
 import { isIdentifier, normalizeMobile } from '../lib/contact';
 import { useErrorMessage } from '../lib/use-error-message';
 import { AuthShell } from './auth-shell';
+import { SubmitButton } from './submit-button';
 
 /**
  * S-AUTH-04, step 1. Email: a reset link is sent. Mobile: an SMS code is
@@ -74,7 +74,12 @@ export function ForgotPasswordForm() {
 
   return (
     <AuthShell title={t('forgot.title')} subtitle={t('forgot.subtitle')} footer={backToLogin}>
-      <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4">
+      <form
+        method="post"
+        noValidate
+        onSubmit={(event) => void onSubmit(event)}
+        className="flex flex-col gap-4"
+      >
         <FormAlert message={formError} />
         <FormField id="identifier" label={t('login.identifier')} error={errors.identifier?.message}>
           {(field) => (
@@ -88,9 +93,9 @@ export function ForgotPasswordForm() {
             />
           )}
         </FormField>
-        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
+        <SubmitButton variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {t('forgot.submit')}
-        </Button>
+        </SubmitButton>
       </form>
     </AuthShell>
   );

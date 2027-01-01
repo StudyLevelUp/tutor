@@ -17,6 +17,7 @@ import { formatMobile, meetsPasswordRule } from '../lib/contact';
 import { useErrorMessage } from '../lib/use-error-message';
 import { AuthShell } from './auth-shell';
 import { PasswordChecklist } from './password-checklist';
+import { SubmitButton } from './submit-button';
 
 /**
  * S-AUTH-04, step 2: a new password with the token from the email link, or
@@ -128,7 +129,12 @@ export function ResetPasswordForm({
           : t('reset.subtitleToken')
       }
     >
-      <form noValidate onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4">
+      <form
+        method="post"
+        noValidate
+        onSubmit={(event) => void onSubmit(event)}
+        className="flex flex-col gap-4"
+      >
         <FormAlert message={formError} />
         {usesCode ? (
           <FormField id="code" label={t('reset.code')} error={errors.code?.message}>
@@ -177,9 +183,9 @@ export function ResetPasswordForm({
             />
           )}
         </FormField>
-        <Button type="submit" variant="highlight" size="lg" fullWidth loading={isSubmitting}>
+        <SubmitButton variant="highlight" size="lg" fullWidth loading={isSubmitting}>
           {t('reset.submit')}
-        </Button>
+        </SubmitButton>
       </form>
     </AuthShell>
   );
