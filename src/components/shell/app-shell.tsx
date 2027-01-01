@@ -69,7 +69,7 @@ function BrandLink({ onNavigate }: { onNavigate?: () => void }) {
       aria-label={brand.apps.tutor}
       className="flex min-h-11 items-center gap-2 rounded-control"
     >
-      <Logo name={brand.name} className="[&>span]:text-lg [&>svg]:size-8" />
+      <Logo name={brand.name} className="h-6" />
       <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium text-text">
         {t('tutorBadge')}
       </span>

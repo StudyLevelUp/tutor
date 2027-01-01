@@ -18,7 +18,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             className="inline-flex min-h-11 items-center gap-2.5"
             aria-label={brand.apps.tutor}
           >
-            <Logo name={brand.name} className="[&>span]:text-lg [&>svg]:size-8" />
+            <Logo name={brand.name} />
             <span className="rounded-chip border border-border-strong px-2 py-px text-[0.8125rem] font-medium">
               {t('tutorBadge')}
             </span>
