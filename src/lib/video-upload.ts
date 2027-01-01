@@ -89,7 +89,7 @@ export interface VideoUploadOptions {
 const URL_BATCH = 20;
 const SPEED_WINDOW_MS = 8000;
 
-export const STORAGE_PREFIX = 'sisu.video-upload.';
+export const STORAGE_PREFIX = 'elearner.video-upload.';
 
 /** Same file = same name, size and modified time. */
 export function fileFingerprint(file: File): string {

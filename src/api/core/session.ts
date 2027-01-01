@@ -68,7 +68,7 @@ export class SessionManager {
   private readonly hintStorage: HintStorage | null;
 
   private get hintKey(): string {
-    return `sisu.session.${this.options.app}`;
+    return `elearner.session.${this.options.app}`;
   }
 
   /** True unless this browser is known to have no session (see the class comment). */

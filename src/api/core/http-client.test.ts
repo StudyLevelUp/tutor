@@ -188,7 +188,7 @@ describe('session restore hint', () => {
     first.setFromAuthResponse(
       authBody('login') as Parameters<SessionManager['setFromAuthResponse']>[0],
     );
-    expect(storage.data.get('sisu.session.student')).toBe('1');
+    expect(storage.data.get('elearner.session.student')).toBe('1');
 
     // A new page load: the hint says there may be a session, so restore asks the API.
     const second = new SessionManager({
@@ -201,12 +201,12 @@ describe('session restore hint', () => {
     expect(calls.refresh).toBe(1);
 
     second.clear();
-    expect(storage.data.has('sisu.session.student')).toBe(false);
+    expect(storage.data.has('elearner.session.student')).toBe(false);
   });
 
   it('drops the hint when the refresh cookie is no longer valid', async () => {
     const storage = memoryStorage();
-    storage.setItem('sisu.session.student', '1');
+    storage.setItem('elearner.session.student', '1');
     const { fetchMock } = fakeApi(() => json(401, { code: 'AUTH_REFRESH_TOKEN_INVALID' }));
     const session = new SessionManager({
       apiUrl: API,
@@ -216,6 +216,6 @@ describe('session restore hint', () => {
     });
     // A new page load with a stale hint: the failed restore forgets it.
     await expect(session.restore()).resolves.toBe(false);
-    expect(storage.data.has('sisu.session.student')).toBe(false);
+    expect(storage.data.has('elearner.session.student')).toBe(false);
   });
 });
