@@ -22,6 +22,8 @@ import { PageContainer, PageHeader } from '@/components/shell/page-header';
 import { routes } from '@/lib/routes';
 import { IncomeByCourseCard, IncomeCard, TopCoursesCard } from './earnings';
 import { OnboardingChecklist } from './onboarding-checklist';
+import { useDayAgo } from '@/lib/use-day-ago';
+import { useDateFormat } from '@/lib/use-date-format';
 
 /** A course published this recently counts as news on the dashboard. */
 const NEWLY_PUBLISHED_DAYS = 14;
@@ -130,7 +132,7 @@ function AttentionRow({
 /** Changes requested (with the team's comment) and newly published courses (T-PUB-03). */
 function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
   const t = useTranslations('dashboard.attention');
-  const format = useFormatter();
+  const dayAgo = useDayAgo();
   const coursesApi = useCoursesApi();
   const changes = courses.filter((course) => course.status === 'CHANGES_REQUESTED');
   // eslint-disable-next-line react-hooks/purity -- "recent" is relative to now, re-evaluated on every load
@@ -196,9 +198,7 @@ function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
             </Button>
           }
         >
-          {course.publishedAt
-            ? format.relativeTime(new Date(course.publishedAt), new Date())
-            : null}
+          {course.publishedAt ? dayAgo(course.publishedAt) : null}
         </AttentionRow>
       ))}
     </ul>
@@ -208,7 +208,7 @@ function NeedsAttention({ courses }: { courses: TutorCourseSummaryDto[] }) {
 /** The newest reviews across published courses (T-INS-01). */
 function RecentReviews({ courses }: { courses: TutorCourseSummaryDto[] }) {
   const t = useTranslations('dashboard.reviews');
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const reviewsApi = useReviewsApi();
   const rated = courses.filter((course) => course.ratingCount > 0);
   const results = useQueries({
@@ -251,7 +251,7 @@ function RecentReviews({ courses }: { courses: TutorCourseSummaryDto[] }) {
             />
             <span className="truncate text-sm font-semibold">{review.reviewerName}</span>
             <span className="ml-auto shrink-0 text-xs text-text-muted">
-              {format.dateTime(new Date(review.createdAt), { month: 'short', day: 'numeric' })}
+              {formatDate(review.createdAt, { month: 'short', day: 'numeric' })}
             </span>
           </div>
           {review.comment ? (

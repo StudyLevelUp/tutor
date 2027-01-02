@@ -22,6 +22,7 @@ import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { parsePrice, priceDraft, type PriceDraft, type PriceProblem } from '@/lib/price';
 import { useMoney } from '@/lib/use-money';
 import { PriceAmount } from './price-field';
+import { useDateFormat } from '@/lib/use-date-format';
 
 /** "20% off" or "LKR 500 off". */
 function useSaleValue() {
@@ -42,7 +43,7 @@ function PriceEditor({ pricing }: { pricing: CoursePricingDto }) {
   const storePricing = useStorePricing();
   const errorMessage = useErrorMessage();
   const money = useMoney();
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const saleValue = useSaleValue();
   const [draft, setDraft] = useState<PriceDraft>(() => ({
     free: false,
@@ -155,7 +156,7 @@ function PriceEditor({ pricing }: { pricing: CoursePricingDto }) {
                   {t('onSale', {
                     label: sale.label ?? t('saleFallback'),
                     value: saleValue(sale),
-                    end: format.dateTime(new Date(sale.endsAt), { dateStyle: 'medium' }),
+                    end: formatDate(sale.endsAt, { dateStyle: 'medium' }),
                   })}
                 </span>
               </p>
@@ -275,10 +276,10 @@ function CourseIncome() {
 
 function History({ pricing }: { pricing: CoursePricingDto }) {
   const t = useTranslations('pricing.history');
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const money = useMoney();
   if (pricing.history.length === 0) return null;
-  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+  const date = (value: string) => formatDate(value, { dateStyle: 'medium' });
   return (
     <Section id="history-title" title={t('title')}>
       <div className="relative overflow-x-auto rounded-card border border-border bg-surface">

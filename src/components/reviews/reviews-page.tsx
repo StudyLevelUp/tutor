@@ -12,11 +12,12 @@ import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight, Pencil, Reply, Trash2 } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { EditorSection } from '@/components/common/section';
 import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { useDialogTarget } from '@/lib/use-dialog-target';
+import { useDateFormat } from '@/lib/use-date-format';
 
 const PAGE_SIZE = 10;
 const REPLY_MAX = 2000;
@@ -109,9 +110,9 @@ function ReviewItem({
   onDeleteReply: () => void;
 }) {
   const t = useTranslations('reviews');
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const [editing, setEditing] = useState(false);
-  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+  const date = (value: string) => formatDate(value, { dateStyle: 'medium' });
   const edited = review.updatedAt !== review.createdAt;
   return (
     <li className="flex flex-col items-start gap-2.5 px-5 py-5 md:px-6">

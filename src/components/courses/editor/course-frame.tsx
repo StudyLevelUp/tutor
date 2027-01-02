@@ -17,6 +17,7 @@ import { editRules, type EditRules } from '@/lib/edit-rules';
 import { PageContainer } from '@/components/shell/page-header';
 import { isFullScreenPath, routes } from '@/lib/routes';
 import { useMoney } from '@/lib/use-money';
+import { useDateFormat } from '@/lib/use-date-format';
 
 const CourseContext = createContext<TutorCourseDto | null>(null);
 
@@ -142,7 +143,7 @@ export function StatusNotice({
   prominent?: boolean;
 }) {
   const t = useTranslations('courseEditor.status');
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const iconClass = 'mt-0.5 size-5 shrink-0';
   if (course.status === 'SUBMITTED') {
     return (
@@ -182,7 +183,7 @@ export function StatusNotice({
             {submission.decidedAt ? (
               <figcaption className="mt-1.5 text-sm text-text-muted">
                 {t('reviewer', {
-                  date: format.dateTime(new Date(submission.decidedAt), { dateStyle: 'medium' }),
+                  date: formatDate(submission.decidedAt, { dateStyle: 'medium' }),
                 })}
               </figcaption>
             ) : null}

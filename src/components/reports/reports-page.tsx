@@ -9,12 +9,13 @@ import { Skeleton } from '@/ui/components/skeleton';
 import { EmptyState, ErrorState } from '@/ui/components/states';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useCourseInsights } from '@/api/insights';
 import { ActionBanner, StatusDot, TABLE_HEAD } from '@/components/common/section';
 import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { routes } from '@/lib/routes';
+import { useDateFormat } from '@/lib/use-date-format';
 
 const PAGE_SIZE = 50;
 const STATUSES = ['OPEN', 'IN_REVIEW', 'RESOLVED', 'DISMISSED'] as const;
@@ -68,7 +69,7 @@ function TargetLink({ courseId, target }: { courseId: string; target: ReportTarg
 export function ReportsPage() {
   const t = useTranslations('reports');
   const tc = useTranslations('common');
-  const format = useFormatter();
+  const formatDate = useDateFormat();
   const reportsApi = useReportsApi();
   const course = useEditedCourse();
   const [status, setStatus] = useState<Status | ''>('');
@@ -91,7 +92,7 @@ export function ReportsPage() {
   const openCount = insights.data?.openReportCount ?? 0;
   const firstOpen = reports.data?.items.find((report) => report.status === 'OPEN')?.target;
   const firstHref = firstOpen ? targetHref(course.id, firstOpen) : null;
-  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+  const date = (value: string) => formatDate(value, { dateStyle: 'medium' });
 
   return (
     <div className="flex flex-col gap-5">

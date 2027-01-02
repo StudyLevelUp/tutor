@@ -1727,5 +1727,10 @@
     "leaveText": "Your changes on this page will be lost.",
     "leave": "Leave",
     "stay": "Stay here"
+  },
+  "dayAgo": {
+    "days": "{count, plural, =0 {Today} =1 {Yesterday} other {# days ago}}",
+    "weeks": "{count, plural, one {# week ago} other {# weeks ago}}",
+    "months": "{count, plural, one {# month ago} other {# months ago}}"
   }
 }

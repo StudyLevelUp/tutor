@@ -16,6 +16,7 @@ import { niceAxis } from '@/lib/chart-axis';
 import { percentChange } from '@/lib/price';
 import { routes } from '@/lib/routes';
 import { useMoney } from '@/lib/use-money';
+import { useDateFormat } from '@/lib/use-date-format';
 
 const TOP_COURSES = 5;
 
@@ -99,6 +100,7 @@ function Figures({ data }: { data: TutorEarningsDto }) {
 function IncomeChart({ data }: { data: TutorEarningsDto }) {
   const t = useTranslations('dashboard.earnings.chart');
   const format = useFormatter();
+  const formatDate = useDateFormat();
   const money = useMoney();
   const [active, setActive] = useState<number | null>(null);
   const values = data.monthly.map((month) => month.income);
@@ -107,7 +109,7 @@ function IncomeChart({ data }: { data: TutorEarningsDto }) {
   const { top, step } = niceAxis(Math.max(...values, 0));
   const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, index) => index * step);
   const monthName = (month: number, style: 'short' | 'long') =>
-    format.dateTime(new Date(Date.UTC(data.year, month - 1, 15)), {
+    formatDate(new Date(Date.UTC(data.year, month - 1, 15)), {
       month: style,
       timeZone: 'UTC',
     });

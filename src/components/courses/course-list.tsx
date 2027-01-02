@@ -45,6 +45,7 @@ import { COURSE_STATUSES, type CourseStatus } from '@/lib/course-status';
 import { routes } from '@/lib/routes';
 import { useMoney } from '@/lib/use-money';
 import { CourseStatusBadge } from './status-badge';
+import { useDateFormat } from '@/lib/use-date-format';
 
 interface Action {
   kind: 'unpublish' | 'delete';
@@ -173,6 +174,7 @@ export function CourseList() {
   const tc = useTranslations('common');
   const tStatus = useTranslations('courseStatus');
   const format = useFormatter();
+  const formatDate = useDateFormat();
   const locale = useLocale();
   const coursesApi = useCoursesApi();
   const router = useRouter();
@@ -402,7 +404,7 @@ export function CourseList() {
                           <Rating course={course} />
                         </td>
                         <td className="px-4 py-3 text-sm whitespace-nowrap text-text-muted">
-                          {format.dateTime(new Date(course.updatedAt), { dateStyle: 'medium' })}
+                          {formatDate(course.updatedAt, { dateStyle: 'medium' })}
                         </td>
                         <td className="px-2 py-3 text-right">
                           <RowMenu

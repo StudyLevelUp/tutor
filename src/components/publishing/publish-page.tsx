@@ -19,12 +19,13 @@ import { ErrorState } from '@/ui/components/states';
 import { cn } from '@/ui/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Check, EyeOff, RotateCcw, Send, Undo2 } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { Section, StatusDot } from '@/components/common/section';
 import { useEditedCourse } from '@/components/courses/editor/course-frame';
 import { routes } from '@/lib/routes';
 import { useDialogTarget } from '@/lib/use-dialog-target';
+import { useDateFormat } from '@/lib/use-date-format';
 
 type ItemKey = ReadinessItemDto['key'];
 
@@ -151,8 +152,8 @@ function StatusSteps({ status }: { status: Step }) {
 
 function History({ submissions }: { submissions: CourseSubmissionDto[] }) {
   const t = useTranslations('publishing.history');
-  const format = useFormatter();
-  const date = (value: string) => format.dateTime(new Date(value), { dateStyle: 'medium' });
+  const formatDate = useDateFormat();
+  const date = (value: string) => formatDate(value, { dateStyle: 'medium' });
   if (submissions.length === 0) {
     return (
       <p className="rounded-card border border-border bg-surface px-5 py-4 text-ui text-text-muted">
