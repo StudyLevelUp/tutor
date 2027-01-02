@@ -27,6 +27,7 @@ import { FilesSection } from './files-section';
 import { LESSON_FORM_ID, LessonSettings, LessonText, useLessonForm } from './lesson-details';
 import { LessonVideo } from './lesson-video';
 import { PpqSection } from './ppq-section';
+import { VideoQuestionsSection } from './video-questions-section';
 
 const JUMPS = [
   { id: 'lesson-title', key: 'details' },
@@ -164,6 +165,7 @@ function Editor({
         <LessonText {...lessonForm} />
       </div>
       <LessonVideo lesson={lesson} videoRef={videoRef} />
+      <VideoQuestionsSection lesson={lesson} videoRef={videoRef} />
       <ChaptersSection lesson={lesson} syllabus={tags} videoRef={videoRef} />
       <PpqSection lesson={lesson} syllabus={tags} />
       <FilesSection lesson={lesson} />

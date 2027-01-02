@@ -13,6 +13,7 @@ import { qualificationKeys } from './qualifications/qualifications.keys';
 import { quizKeys } from './quizzes/quizzes.keys';
 import { reportKeys } from './reports/reports.keys';
 import { reviewKeys } from './reviews/reviews.keys';
+import { videoQuestionKeys } from './video-questions/video-questions.keys';
 import { videoKeys } from './videos/videos.keys';
 
 /**
@@ -30,6 +31,7 @@ export const queryKeys = {
   ...insightKeys,
   ...pricingKeys,
   ...videoKeys,
+  ...videoQuestionKeys,
   ...curriculumKeys,
   ...lessonKeys,
   chapters: chapterKeys.chapters,
